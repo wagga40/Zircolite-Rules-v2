@@ -1,7 +1,7 @@
 {
   "artifacts": {
     "experimental/rules_hayabusa_windows_native_correlation.json": 3,
-    "rules_hayabusa_windows_native.json": 188
+    "rules_hayabusa_windows_native.json": 189
   },
   "exclusions": [
     {
@@ -47,7 +47,7 @@
     }
   ],
   "ignored": [],
-  "input_documents": 199,
+  "input_documents": 200,
   "official_baseline": {
     "artifacts": {
       "rules_linux.json": "e6e0b0cf82f352037a5e4bc271d089ca37ad3ebf10f34302e3cefd47a9898a7e",
@@ -63,10 +63,10 @@
   },
   "profiles": {
     "native": {
-      "converted": 194,
+      "converted": 195,
       "correlations": 3,
-      "eligible": 194,
-      "events": 188,
+      "eligible": 195,
+      "events": 189,
       "reference_only": 3
     }
   },
@@ -273,6 +273,13 @@
       "id": "d9f336ea-bb16-4a35-8a9c-183216b8d59c",
       "path": "hayabusa/builtin/Security/AccountLogon/KerberosAuthenticationService/Sec_4768_Info_KrbTGT-Req.yml",
       "sha256": "6e5dfcb79182622ea002f12ca028a071b0ce5981a5aef9da15feb2bc0825c5e8"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "bf1f5d78-f393-42ae-9fb2-ab942461f98a",
+      "path": "hayabusa/builtin/Security/AccountLogon/KerberosAuthenticationService/Sec_4768_Info_KrbTGT-Req_CertificateBased.yml",
+      "sha256": "aef0dd2e6483015437fb303039acba1b4a36183d22431272aee7511242f473e0"
     },
     {
       "adaptations": {},
@@ -2400,7 +2407,7 @@
     }
   ],
   "repository": "Yamato-Security/hayabusa-rules",
-  "revision": "fefb31c530e554116041ae106a5d40304fd9d251",
+  "revision": "23de87308a70660f87430ba99be48d940d9778b8",
   "source": "hayabusa",
   "status": "validated",
   "tools": {

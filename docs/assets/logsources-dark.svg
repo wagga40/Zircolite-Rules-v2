@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="456" viewBox="0 0 860 456" role="img" aria-labelledby="title desc">
 <title id="title">Log sources</title>
-<desc id="desc">Unique detections in rules_windows_all.json per Sigma category or service, top 15. process_creation: 2,305; service: security: 467; file_event: 383; network_connection: 311; registry_set: 248; ps_script: 224; image_load: 140; registry_event: 115; service: sysmon: 115; service: system: 115; ps_module: 70; process_access: 42; service: application: 37; dns_query: 36; ps_classic_script: 35.</desc>
+<desc id="desc">Unique detections in rules_windows_all.json per Sigma category or service, top 15. process_creation: 2,305; service: security: 468; file_event: 383; network_connection: 311; registry_set: 248; ps_script: 224; image_load: 140; registry_event: 115; service: sysmon: 115; service: system: 115; ps_module: 70; process_access: 42; service: application: 37; dns_query: 36; ps_classic_script: 35.</desc>
 <style>
 text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0efec; }
 .secondary { fill: #c3c2b7; }
@@ -25,8 +25,8 @@ text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans
 <path class="grow" style="animation-delay:120ms" fill="#3987e5" d="M224.0 82.0H784.0Q788.0 82.0 788.0 86.0V92.0Q788.0 96.0 784.0 96.0H224.0Z"/>
 <text class="fade secondary" style="animation-delay:700ms" x="796.0" y="93" font-size="12">2,305</text>
 <text x="214" y="117" font-size="12" text-anchor="end" class="secondary">service: security</text>
-<path class="grow" style="animation-delay:165ms" fill="#3987e5" d="M224.0 106.0H334.3Q338.3 106.0 338.3 110.0V116.0Q338.3 120.0 334.3 120.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:745ms" x="346.3" y="117" font-size="12">467</text>
+<path class="grow" style="animation-delay:165ms" fill="#3987e5" d="M224.0 106.0H334.5Q338.5 106.0 338.5 110.0V116.0Q338.5 120.0 334.5 120.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:745ms" x="346.5" y="117" font-size="12">468</text>
 <text x="214" y="141" font-size="12" text-anchor="end" class="secondary">file_event</text>
 <path class="grow" style="animation-delay:210ms" fill="#3987e5" d="M224.0 130.0H313.7Q317.7 130.0 317.7 134.0V140.0Q317.7 144.0 313.7 144.0H224.0Z"/>
 <text class="fade secondary" style="animation-delay:790ms" x="325.7" y="141" font-size="12">383</text>
