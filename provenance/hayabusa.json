@@ -2407,7 +2407,7 @@
     }
   ],
   "repository": "Yamato-Security/hayabusa-rules",
-  "revision": "23de87308a70660f87430ba99be48d940d9778b8",
+  "revision": "128ca643072760fb694c91d239ab78803bf1b36c",
   "source": "hayabusa",
   "status": "validated",
   "tools": {
