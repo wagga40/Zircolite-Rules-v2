@@ -55,7 +55,7 @@
       "rules_windows_sysmon.json": "4f42370999a6f24be9e8e41835ae4c45431eae2643e301123173b32a19db455e"
     },
     "repository": "SigmaHQ/sigma",
-    "revision": "ddf1d4f87fd283513ac1dbf7e178c8a4064047df"
+    "revision": "5fe667d1135e87fd0172173004ef7de4199927e4"
   },
   "official_duplicates_removed": {
     "native/correlations": 0,
@@ -1980,7 +1980,7 @@
       "document": "0",
       "id": "6a633cec-1e7b-4c34-903e-d5afceba585b",
       "path": "hayabusa/sysmon/Sysmon_22_Med_DNS-Query_RuleAlert.yml",
-      "sha256": "0a376df96c48cb2221cf7e666a66cfc0996cee59954e0b2a7aff4ba41ee264e8"
+      "sha256": "1ca771c357843f7e2daa9a4c53690143fb2977724776459010044317163ebab2"
     },
     {
       "adaptations": {
@@ -2156,7 +2156,7 @@
       "document": "0",
       "id": "f03e34c4-6432-4a30-9ae2-76ae6329399a",
       "path": "hayabusa/sysmon/Sysmon_2_Low_PossibleTimestomping.yml",
-      "sha256": "615685877b9e00838c07cd4d4cbe971ea0d1e65a17f219626ab6a0a8a9c84403"
+      "sha256": "11d7dd77557db6b55c6b1fe74fd9591d3f32776a56f43b181eeb598bec536ca1"
     },
     {
       "adaptations": {
@@ -2184,7 +2184,7 @@
       "document": "0",
       "id": "e13c5fe0-73f1-4c0f-aef5-1bab99b4237b",
       "path": "hayabusa/sysmon/Sysmon_3_Med_NetConn_RuleAlert.yml",
-      "sha256": "9cc3bdf197cc9f188a4ea915e6f6396aacc3645e72bfba101a72fe1ce40be577"
+      "sha256": "21d7dfbc2666bc8b30332e62f97173c9a0e3710bb9bedac731fe2e9ab326c8fd"
     },
     {
       "adaptations": {
@@ -2407,7 +2407,7 @@
     }
   ],
   "repository": "Yamato-Security/hayabusa-rules",
-  "revision": "128ca643072760fb694c91d239ab78803bf1b36c",
+  "revision": "c09d0a483448bbbe4ea91d1d7a91828973a10cc5",
   "source": "hayabusa",
   "status": "validated",
   "tools": {

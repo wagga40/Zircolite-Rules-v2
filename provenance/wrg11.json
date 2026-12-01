@@ -5144,7 +5144,7 @@
       "rules_windows_sysmon.json": "4f42370999a6f24be9e8e41835ae4c45431eae2643e301123173b32a19db455e"
     },
     "repository": "SigmaHQ/sigma",
-    "revision": "ddf1d4f87fd283513ac1dbf7e178c8a4064047df"
+    "revision": "5fe667d1135e87fd0172173004ef7de4199927e4"
   },
   "official_duplicates_removed": {
     "generic/correlations": 0,
