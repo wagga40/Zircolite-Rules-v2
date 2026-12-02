@@ -93,11 +93,11 @@
   "official_baseline": {
     "artifacts": {
       "rules_linux.json": "e6e0b0cf82f352037a5e4bc271d089ca37ad3ebf10f34302e3cefd47a9898a7e",
-      "rules_windows_generic.json": "9d89593e17d6ed3cc3e4b548944a7754733bb2f8aa0ae3e0851e36542e6df9a8",
-      "rules_windows_sysmon.json": "4f42370999a6f24be9e8e41835ae4c45431eae2643e301123173b32a19db455e"
+      "rules_windows_generic.json": "ddfeeb63d082b10fb7c3f7ca8647d789231fac3189ac56986459291c93bc7ef5",
+      "rules_windows_sysmon.json": "996ed0380fc45995387487683bcc09c50e293e615e13a707739fe4cb3ca9cfdb"
     },
     "repository": "SigmaHQ/sigma",
-    "revision": "5fe667d1135e87fd0172173004ef7de4199927e4"
+    "revision": "9688134317a26242bf6e3a1a047e2a4451fcd648"
   },
   "official_duplicates_removed": {
     "generic/correlations": 0,

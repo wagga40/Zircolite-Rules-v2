@@ -4120,7 +4120,7 @@
       "path": "rules/macos/process_creation/proc_creation_macos_file_and_directory_discovery.yml",
       "profile": "sysmon",
       "reason": "logsource product 'macos' is outside this profile",
-      "sha256": "3d53ad198421099f3e315ea5974aa7e5b6e32f4fdb3cf17ab9df90d85499694a"
+      "sha256": "a0d490cbabe3da8b285c8762735677b75b7d05b512ce7af76c4734aec6091c49"
     },
     {
       "document": "0",
@@ -10532,7 +10532,7 @@
       "path": "rules/macos/process_creation/proc_creation_macos_file_and_directory_discovery.yml",
       "profile": "generic",
       "reason": "logsource product 'macos' is outside this profile",
-      "sha256": "3d53ad198421099f3e315ea5974aa7e5b6e32f4fdb3cf17ab9df90d85499694a"
+      "sha256": "a0d490cbabe3da8b285c8762735677b75b7d05b512ce7af76c4734aec6091c49"
     },
     {
       "document": "0",
@@ -19345,7 +19345,7 @@
       "path": "rules/macos/process_creation/proc_creation_macos_file_and_directory_discovery.yml",
       "profile": "linux",
       "reason": "logsource product 'macos' is outside this profile",
-      "sha256": "3d53ad198421099f3e315ea5974aa7e5b6e32f4fdb3cf17ab9df90d85499694a"
+      "sha256": "a0d490cbabe3da8b285c8762735677b75b7d05b512ce7af76c4734aec6091c49"
     },
     {
       "document": "0",
@@ -33674,7 +33674,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_susp_data_exfiltration_via_cli.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "dffe62c9a322fb94b915be9c846b089a3877e1b3927182b095dc3c092933c11d"
+      "sha256": "98043a3a37411be7b0bf4343f9c32e1a36927b3b3bf69bd1ebd58a3f23ebcc1b"
     },
     {
       "document": "0",
@@ -33933,7 +33933,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_susp_network_command.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "ea9b3d15a8419787940b14991faf715c0dd05628c311e18ac9d1558e7fbe120d"
+      "sha256": "6fb08d302111a24b40000bbcc2bf9bc96a59460620ccb23ed3dc1c1ade44b793"
     },
     {
       "document": "0",
@@ -34192,7 +34192,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_susp_system_user_anomaly.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "37777daed9f0b531af26282c2c1e5e543df40e7d48a0a857dba12d1de714e2f3"
+      "sha256": "2c986e97e75051919703fe7081e531a6b5d28642aad9ea41193324ef4fe7985b"
     },
     {
       "document": "0",
@@ -37412,7 +37412,7 @@
       "path": "rules-emerging-threats/2014/TA/Turla/proc_creation_win_apt_turla_comrat_may20.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "1361fa7e278d1e45c951cb66c989dd6c4b41aa595d1e0f52d8737563eafc7d49"
+      "sha256": "884966649d52cde796093db2e1f75132ef98a942252e72b32a0713c61511e7bf"
     },
     {
       "document": "0",
@@ -37748,7 +37748,7 @@
       "path": "rules-emerging-threats/2019/Malware/Dtrack-RAT/proc_creation_win_malware_dtrack.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "54b6ae9376ab6e0582e0ee1adc12d1cd174462504b0a74232529cc9630064efa"
+      "sha256": "f61b938b96a4e8ab67e1227d0f9a5ec46d4418a6a2757b514f77d7d0d1626614"
     },
     {
       "document": "0",
@@ -37790,7 +37790,7 @@
       "path": "rules-emerging-threats/2019/Malware/Snatch/proc_creation_win_malware_snatch_ransomware.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "c3538240d8cf2b517d378bd96c8621da19eb408a2e3fff30c290f79b49f94167"
+      "sha256": "781d3725ddefa592a79108eb806f54167fe6215f5029fdc512666abf5ce3b4af"
     },
     {
       "document": "0",
@@ -38553,7 +38553,7 @@
       "path": "rules-emerging-threats/2021/Malware/Devil-Bait/proc_creation_win_malware_devil_bait_output_redirect.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "f75e8a1c4de46a901ddefa77d06338833d76c0dcb6234a6ef45d3bb8ee521eed"
+      "sha256": "2a6fdb2e4c6e869919336d33b69f2510faeecff61b1de3144ff6a5bde4e770d5"
     },
     {
       "document": "0",
@@ -39708,7 +39708,7 @@
       "path": "rules-emerging-threats/2023/TA/Mint-Sandstorm/proc_creation_win_apt_mint_sandstorm_aspera_faspex_susp_child_process.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "3ca2edddc04ec042098861359c145ea75f9f12214dfd2d5e8e5a63d2f121a04f"
+      "sha256": "b4d54854d8f6e064a60fcf7ef9b51a503ff1dbcfbcfd97e874452439aafe8fd6"
     },
     {
       "document": "0",
@@ -39722,7 +39722,7 @@
       "path": "rules-emerging-threats/2023/TA/Mint-Sandstorm/proc_creation_win_apt_mint_sandstorm_manage_engine_susp_child_process.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "d976ad3a09b22dd1a7172c462df794779fe7b4418753980980332b856fec0418"
+      "sha256": "bb63b7fe4dec010a9b119cf737be5d90a1994099f65000b92dcd69346f3b2383"
     },
     {
       "document": "0",
@@ -40044,7 +40044,7 @@
       "path": "rules-emerging-threats/2025/Exploits/CVE-2025-10035/proc_creation_win_exploit_cve_2025_10035.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "70f20082a9617faac583139f59f57d30cbfcd476a07b2a3c149d7bf56d48eda3"
+      "sha256": "05c9709aeef792417c508d02a9672b0c59f94f1d21fb1c1461e8d29cc411b110"
     },
     {
       "document": "0",
@@ -46289,7 +46289,7 @@
       "document": "0",
       "id": "089dbdf6-b960-4bcc-90e3-ffc3480c20f6",
       "path": "rules/macos/process_creation/proc_creation_macos_file_and_directory_discovery.yml",
-      "sha256": "3d53ad198421099f3e315ea5974aa7e5b6e32f4fdb3cf17ab9df90d85499694a"
+      "sha256": "a0d490cbabe3da8b285c8762735677b75b7d05b512ce7af76c4734aec6091c49"
     },
     {
       "adaptations": {},
@@ -60618,7 +60618,7 @@
       "document": "0",
       "id": "7d1aaf3d-4304-425c-b7c3-162055e0b3ab",
       "path": "rules/windows/process_creation/proc_creation_win_susp_data_exfiltration_via_cli.yml",
-      "sha256": "dffe62c9a322fb94b915be9c846b089a3877e1b3927182b095dc3c092933c11d"
+      "sha256": "98043a3a37411be7b0bf4343f9c32e1a36927b3b3bf69bd1ebd58a3f23ebcc1b"
     },
     {
       "adaptations": {},
@@ -60877,7 +60877,7 @@
       "document": "0",
       "id": "a29c1813-ab1f-4dde-b489-330b952e91ae",
       "path": "rules/windows/process_creation/proc_creation_win_susp_network_command.yml",
-      "sha256": "ea9b3d15a8419787940b14991faf715c0dd05628c311e18ac9d1558e7fbe120d"
+      "sha256": "6fb08d302111a24b40000bbcc2bf9bc96a59460620ccb23ed3dc1c1ade44b793"
     },
     {
       "adaptations": {},
@@ -61136,7 +61136,7 @@
       "document": "0",
       "id": "2617e7ed-adb7-40ba-b0f3-8f9945fe6c09",
       "path": "rules/windows/process_creation/proc_creation_win_susp_system_user_anomaly.yml",
-      "sha256": "37777daed9f0b531af26282c2c1e5e543df40e7d48a0a857dba12d1de714e2f3"
+      "sha256": "2c986e97e75051919703fe7081e531a6b5d28642aad9ea41193324ef4fe7985b"
     },
     {
       "adaptations": {},
@@ -64356,7 +64356,7 @@
       "document": "0",
       "id": "9e2e51c5-c699-4794-ba5a-29f5da40ac0c",
       "path": "rules-emerging-threats/2014/TA/Turla/proc_creation_win_apt_turla_comrat_may20.yml",
-      "sha256": "1361fa7e278d1e45c951cb66c989dd6c4b41aa595d1e0f52d8737563eafc7d49"
+      "sha256": "884966649d52cde796093db2e1f75132ef98a942252e72b32a0713c61511e7bf"
     },
     {
       "adaptations": {},
@@ -64713,7 +64713,7 @@
       "document": "0",
       "id": "f1531fa4-5b84-4342-8f68-9cf3fdbd83d4",
       "path": "rules-emerging-threats/2019/Malware/Dtrack-RAT/proc_creation_win_malware_dtrack.yml",
-      "sha256": "54b6ae9376ab6e0582e0ee1adc12d1cd174462504b0a74232529cc9630064efa"
+      "sha256": "f61b938b96a4e8ab67e1227d0f9a5ec46d4418a6a2757b514f77d7d0d1626614"
     },
     {
       "adaptations": {},
@@ -64755,7 +64755,7 @@
       "document": "0",
       "id": "5325945e-f1f0-406e-97b8-65104d393fff",
       "path": "rules-emerging-threats/2019/Malware/Snatch/proc_creation_win_malware_snatch_ransomware.yml",
-      "sha256": "c3538240d8cf2b517d378bd96c8621da19eb408a2e3fff30c290f79b49f94167"
+      "sha256": "781d3725ddefa592a79108eb806f54167fe6215f5029fdc512666abf5ce3b4af"
     },
     {
       "adaptations": {},
@@ -65525,7 +65525,7 @@
       "document": "0",
       "id": "e8954be4-b2b8-4961-be18-da1a5bda709c",
       "path": "rules-emerging-threats/2021/Malware/Devil-Bait/proc_creation_win_malware_devil_bait_output_redirect.yml",
-      "sha256": "f75e8a1c4de46a901ddefa77d06338833d76c0dcb6234a6ef45d3bb8ee521eed"
+      "sha256": "2a6fdb2e4c6e869919336d33b69f2510faeecff61b1de3144ff6a5bde4e770d5"
     },
     {
       "adaptations": {},
@@ -66715,7 +66715,7 @@
       "document": "0",
       "id": "91048c0d-5b81-4b85-a099-c9ee4fb87979",
       "path": "rules-emerging-threats/2023/TA/Mint-Sandstorm/proc_creation_win_apt_mint_sandstorm_aspera_faspex_susp_child_process.yml",
-      "sha256": "3ca2edddc04ec042098861359c145ea75f9f12214dfd2d5e8e5a63d2f121a04f"
+      "sha256": "b4d54854d8f6e064a60fcf7ef9b51a503ff1dbcfbcfd97e874452439aafe8fd6"
     },
     {
       "adaptations": {},
@@ -66729,7 +66729,7 @@
       "document": "0",
       "id": "58d8341a-5849-44cd-8ac8-8b020413a31b",
       "path": "rules-emerging-threats/2023/TA/Mint-Sandstorm/proc_creation_win_apt_mint_sandstorm_manage_engine_susp_child_process.yml",
-      "sha256": "d976ad3a09b22dd1a7172c462df794779fe7b4418753980980332b856fec0418"
+      "sha256": "bb63b7fe4dec010a9b119cf737be5d90a1994099f65000b92dcd69346f3b2383"
     },
     {
       "adaptations": {},
@@ -67100,7 +67100,7 @@
       "document": "0",
       "id": "6c76b3d0-afe4-4870-9443-ffe6773c5fef",
       "path": "rules-emerging-threats/2025/Exploits/CVE-2025-10035/proc_creation_win_exploit_cve_2025_10035.yml",
-      "sha256": "70f20082a9617faac583139f59f57d30cbfcd476a07b2a3c149d7bf56d48eda3"
+      "sha256": "05c9709aeef792417c508d02a9672b0c59f94f1d21fb1c1461e8d29cc411b110"
     },
     {
       "adaptations": {},
@@ -68630,7 +68630,7 @@
     }
   ],
   "repository": "SigmaHQ/sigma",
-  "revision": "5fe667d1135e87fd0172173004ef7de4199927e4",
+  "revision": "9688134317a26242bf6e3a1a047e2a4451fcd648",
   "source": "sigmahq",
   "status": "validated",
   "tools": {
