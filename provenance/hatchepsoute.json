@@ -2,7 +2,7 @@
   "artifacts": {
     "experimental/rules_hatchepsoute_windows_merged_correlation.json": 1,
     "experimental/rules_hatchepsoute_windows_sysmon_correlation.json": 1,
-    "rules_hatchepsoute_linux.json": 57,
+    "rules_hatchepsoute_linux.json": 58,
     "rules_hatchepsoute_windows_generic.json": 81,
     "rules_hatchepsoute_windows_merged.json": 177,
     "rules_hatchepsoute_windows_sysmon.json": 108
@@ -493,6 +493,13 @@
     },
     {
       "document": "0",
+      "path": "CVE-2026-100051_Linux_RDS_Handshake_OOB/rules/linux_rds_handshake_oob_kernel_fault_cve_2026_100051_strict.yml",
+      "profile": "sysmon",
+      "reason": "logsource product 'linux' is outside this profile",
+      "sha256": "1fb0949b33bee580b2b86600ad5a6ec4d22902d169f531970905b72c1c120b69"
+    },
+    {
+      "document": "0",
       "path": "CVE-2026-109618_109619_PHP2Shell/rules/linux_php_session_file_write_recent_php_broad.yml",
       "profile": "sysmon",
       "reason": "logsource product 'linux' is outside this profile",
@@ -563,6 +570,13 @@
     },
     {
       "document": "0",
+      "path": "CVE-2026-111497_Node2Shell/rules/web_node_brotli_cve_2026_111497_strict.yml",
+      "profile": "sysmon",
+      "reason": "logsource product None is outside this profile",
+      "sha256": "834f621db8c3cb09d6ad5cc639231f222e45fc6ad0a3bcb0453aaed6a147fa2d"
+    },
+    {
+      "document": "0",
       "path": "CVE-2026-114625_Arista_VeloCloud_Orchestrator_SQLi/rules/arista_velocloud_orchestrator_sql_injection_cve_2026_114625_strict.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
@@ -581,6 +595,13 @@
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
       "sha256": "ae899041747b19c56f8e465448951001afb1c6dbbc7feef52d3aa688d6d4812b"
+    },
+    {
+      "document": "0",
+      "path": "CVE-2026-124997_WordPress_WP_Remote_Users_Sync/rules/wordpress_remote_users_sync_admin_password_change_cve_2026_124997_strict.yml",
+      "profile": "sysmon",
+      "reason": "logsource product None is outside this profile",
+      "sha256": "6e01dc3d52071f3d90efd62f90e4bdee416afe9f0470369823cb14636d9a483a"
     },
     {
       "document": "0",
@@ -1277,6 +1298,13 @@
     },
     {
       "document": "0",
+      "path": "CVE-2026-71499_cf-manager_SSRF_Worker_Deploy/rules/cloudflare_cf_manager_worker_deploy_cve_2026_71499_strict.yml",
+      "profile": "sysmon",
+      "reason": "logsource product None is outside this profile",
+      "sha256": "bcbe380850147c9be4bd4afe89c32b3f7dca855552c8dd1bb0fe3818f8629f42"
+    },
+    {
+      "document": "0",
       "path": "CVE-2026-75650_48356_Adobe_Commerce_Magento/rules/linux_magento_webworker_shell_spawn_cve_2026_75650_48356_strict.yml",
       "profile": "sysmon",
       "reason": "logsource product 'linux' is outside this profile",
@@ -1956,6 +1984,13 @@
     },
     {
       "document": "0",
+      "path": "CVE-2026-100051_Linux_RDS_Handshake_OOB/rules/linux_rds_handshake_oob_kernel_fault_cve_2026_100051_strict.yml",
+      "profile": "generic",
+      "reason": "logsource product 'linux' is outside this profile",
+      "sha256": "1fb0949b33bee580b2b86600ad5a6ec4d22902d169f531970905b72c1c120b69"
+    },
+    {
+      "document": "0",
       "path": "CVE-2026-109618_109619_PHP2Shell/rules/linux_php_session_file_write_recent_php_broad.yml",
       "profile": "generic",
       "reason": "logsource product 'linux' is outside this profile",
@@ -2033,6 +2068,13 @@
     },
     {
       "document": "0",
+      "path": "CVE-2026-111497_Node2Shell/rules/web_node_brotli_cve_2026_111497_strict.yml",
+      "profile": "generic",
+      "reason": "logsource product None is outside this profile",
+      "sha256": "834f621db8c3cb09d6ad5cc639231f222e45fc6ad0a3bcb0453aaed6a147fa2d"
+    },
+    {
+      "document": "0",
       "path": "CVE-2026-114625_Arista_VeloCloud_Orchestrator_SQLi/rules/arista_velocloud_orchestrator_sql_injection_cve_2026_114625_strict.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
@@ -2051,6 +2093,13 @@
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
       "sha256": "ae899041747b19c56f8e465448951001afb1c6dbbc7feef52d3aa688d6d4812b"
+    },
+    {
+      "document": "0",
+      "path": "CVE-2026-124997_WordPress_WP_Remote_Users_Sync/rules/wordpress_remote_users_sync_admin_password_change_cve_2026_124997_strict.yml",
+      "profile": "generic",
+      "reason": "logsource product None is outside this profile",
+      "sha256": "6e01dc3d52071f3d90efd62f90e4bdee416afe9f0470369823cb14636d9a483a"
     },
     {
       "document": "0",
@@ -2821,6 +2870,13 @@
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
       "sha256": "547ba6feacf59fe7eaec8d353962c45062dc2047c5e47f59e26cd74077c7b19f"
+    },
+    {
+      "document": "0",
+      "path": "CVE-2026-71499_cf-manager_SSRF_Worker_Deploy/rules/cloudflare_cf_manager_worker_deploy_cve_2026_71499_strict.yml",
+      "profile": "generic",
+      "reason": "logsource product None is outside this profile",
+      "sha256": "bcbe380850147c9be4bd4afe89c32b3f7dca855552c8dd1bb0fe3818f8629f42"
     },
     {
       "document": "0",
@@ -3748,6 +3804,13 @@
     },
     {
       "document": "0",
+      "path": "CVE-2026-111497_Node2Shell/rules/web_node_brotli_cve_2026_111497_strict.yml",
+      "profile": "linux",
+      "reason": "logsource product None is outside this profile",
+      "sha256": "834f621db8c3cb09d6ad5cc639231f222e45fc6ad0a3bcb0453aaed6a147fa2d"
+    },
+    {
+      "document": "0",
       "path": "CVE-2026-114625_Arista_VeloCloud_Orchestrator_SQLi/rules/arista_velocloud_orchestrator_sql_injection_cve_2026_114625_strict.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
@@ -3759,6 +3822,13 @@
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
       "sha256": "ae899041747b19c56f8e465448951001afb1c6dbbc7feef52d3aa688d6d4812b"
+    },
+    {
+      "document": "0",
+      "path": "CVE-2026-124997_WordPress_WP_Remote_Users_Sync/rules/wordpress_remote_users_sync_admin_password_change_cve_2026_124997_strict.yml",
+      "profile": "linux",
+      "reason": "logsource product None is outside this profile",
+      "sha256": "6e01dc3d52071f3d90efd62f90e4bdee416afe9f0470369823cb14636d9a483a"
     },
     {
       "document": "0",
@@ -4574,6 +4644,13 @@
     },
     {
       "document": "0",
+      "path": "CVE-2026-71499_cf-manager_SSRF_Worker_Deploy/rules/cloudflare_cf_manager_worker_deploy_cve_2026_71499_strict.yml",
+      "profile": "linux",
+      "reason": "logsource product None is outside this profile",
+      "sha256": "bcbe380850147c9be4bd4afe89c32b3f7dca855552c8dd1bb0fe3818f8629f42"
+    },
+    {
+      "document": "0",
       "path": "CVE-2026-75650_48356_Adobe_Commerce_Magento/rules/web_magento_dangerous_file_upload_cve_2026_48356_strict.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
@@ -5146,7 +5223,7 @@
       "sha256": "bdcb1a687886e07613b25ceecc7c108822a502be44f8c82aa076258f8ca5f2b0"
     }
   ],
-  "input_documents": 310,
+  "input_documents": 314,
   "official_baseline": {
     "artifacts": {
       "rules_linux.json": "e6e0b0cf82f352037a5e4bc271d089ca37ad3ebf10f34302e3cefd47a9898a7e",
@@ -5173,10 +5250,10 @@
       "reference_only": 0
     },
     "linux": {
-      "converted": 57,
+      "converted": 58,
       "correlations": 0,
-      "eligible": 57,
-      "events": 57,
+      "eligible": 58,
+      "events": 58,
       "reference_only": 0
     },
     "sysmon": {
@@ -5975,6 +6052,13 @@
     {
       "adaptations": {},
       "document": "0",
+      "id": "6b8d7c5a-0e21-4fd9-9a4f-6b9f2d3c8e71",
+      "path": "CVE-2026-100051_Linux_RDS_Handshake_OOB/rules/linux_rds_handshake_oob_kernel_fault_cve_2026_100051_strict.yml",
+      "sha256": "1fb0949b33bee580b2b86600ad5a6ec4d22902d169f531970905b72c1c120b69"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
       "id": "8b5f1d2c-6a74-4e90-b3c1-9d27f4a81652",
       "path": "CVE-2026-109618_109619_PHP2Shell/rules/linux_php_session_file_write_recent_php_broad.yml",
       "sha256": "c44b138f5fc167825bf429d8d851f9e45749a3ea08dd9ebe24bfcd4cbb792436"
@@ -6059,6 +6143,13 @@
     {
       "adaptations": {},
       "document": "0",
+      "id": "4f7d4d3e-6b5d-4f1a-9d72-8fd6b16af497",
+      "path": "CVE-2026-111497_Node2Shell/rules/web_node_brotli_cve_2026_111497_strict.yml",
+      "sha256": "834f621db8c3cb09d6ad5cc639231f222e45fc6ad0a3bcb0453aaed6a147fa2d"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
       "id": "1b5a1d5e-fb59-4e9d-8e50-3d1cc8b61d4f",
       "path": "CVE-2026-114625_Arista_VeloCloud_Orchestrator_SQLi/rules/arista_velocloud_orchestrator_sql_injection_cve_2026_114625_strict.yml",
       "sha256": "ceec066aee0058adc5a716242a48d020fb2940ebf744b2c6ad8a5e28d3c47df1"
@@ -6076,6 +6167,13 @@
       "id": "8f0e6e5e-8e0d-4a0d-a1b7-7b2b2d3c1199",
       "path": "CVE-2026-119977_WordPress_Core_Upgrade_RCE/rules/web_wordpress_upgrade_staging_setup_config_cve_2026_119977_strict.yml",
       "sha256": "ae899041747b19c56f8e465448951001afb1c6dbbc7feef52d3aa688d6d4812b"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "2f7ac67c-e50d-4fd6-9e8c-9d7bd9d5e2a1",
+      "path": "CVE-2026-124997_WordPress_WP_Remote_Users_Sync/rules/wordpress_remote_users_sync_admin_password_change_cve_2026_124997_strict.yml",
+      "sha256": "6e01dc3d52071f3d90efd62f90e4bdee416afe9f0470369823cb14636d9a483a"
     },
     {
       "adaptations": {},
@@ -7095,6 +7193,13 @@
     {
       "adaptations": {},
       "document": "0",
+      "id": "8e4bd1a7-6f5d-4e64-a98f-4e3b1d8f5e77",
+      "path": "CVE-2026-71499_cf-manager_SSRF_Worker_Deploy/rules/cloudflare_cf_manager_worker_deploy_cve_2026_71499_strict.yml",
+      "sha256": "bcbe380850147c9be4bd4afe89c32b3f7dca855552c8dd1bb0fe3818f8629f42"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
       "id": "4b6cad32-8e53-4fb4-c794-a06e03030303",
       "path": "CVE-2026-75650_48356_Adobe_Commerce_Magento/rules/linux_magento_webworker_shell_spawn_cve_2026_75650_48356_strict.yml",
       "sha256": "1b68206edacdba15f9c956eaa14db5d44d43f052d3ebe1fdc7464f2b7357882c"
@@ -7360,7 +7465,7 @@
     }
   ],
   "repository": "Hatchepsoute/sigma-rules",
-  "revision": "3dd7e7075865be60d307aeb13deb33352e5429a5",
+  "revision": "a0e04d88249f410f7049cc7d0743031aedc8e384",
   "source": "hatchepsoute",
   "status": "validated",
   "tools": {

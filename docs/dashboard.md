@@ -4,7 +4,7 @@ Generated from the verified release on every update; do not edit.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
-  <img alt="15 of 15 sources current; 4,944 unique Windows detections (7,677 entries in rules_windows_all.json); 312 Linux rules; 50 experimental correlations; rules last changed 2026-12-02. Severity of unique detections: informational 138, low 363, medium 2,124, high 2,004, critical 320." src="assets/overview-light.svg" width="100%">
+  <img alt="15 of 15 sources current; 4,944 unique Windows detections (7,677 entries in rules_windows_all.json); 313 Linux rules; 50 experimental correlations; rules last changed 2026-12-04. Severity of unique detections: informational 138, low 363, medium 2,124, high 2,004, critical 320." src="assets/overview-light.svg" width="100%">
 </picture>
 
 ## Sources
@@ -14,7 +14,7 @@ Generated from the verified release on every update; do not edit.
 | [sigmahq](https://github.com/SigmaHQ/sigma) | current | DRL-1.1 | [9688134317a2](https://github.com/SigmaHQ/sigma/tree/9688134317a26242bf6e3a1a047e2a4451fcd648) | 2026-12-02 22:49 | 3,061 |
 | [adpack](https://github.com/404SecNotFound/Active-Directory-Pentest-Detection-Pack) | current | MIT | [00bfe53ad2da](https://github.com/404SecNotFound/Active-Directory-Pentest-Detection-Pack/tree/00bfe53ad2da9074cf2207d8473fc2e893d64e56) | 2026-12-02 22:49 | 208 |
 | [dragon](https://github.com/frknaykc/Dragon-ThreatResearchHQ) | current | MIT | [47b5f65e6e65](https://github.com/frknaykc/Dragon-ThreatResearchHQ/tree/47b5f65e6e65dc9ce1a4829242cf61ff6e12eb98) | 2026-12-02 22:49 | 37 |
-| [hatchepsoute](https://github.com/Hatchepsoute/sigma-rules) | current | Apache-2.0 | [3dd7e7075865](https://github.com/Hatchepsoute/sigma-rules/tree/3dd7e7075865be60d307aeb13deb33352e5429a5) | 2026-12-02 22:49 | 165 |
+| [hatchepsoute](https://github.com/Hatchepsoute/sigma-rules) | current | Apache-2.0 | [a0e04d88249f](https://github.com/Hatchepsoute/sigma-rules/tree/a0e04d88249f410f7049cc7d0743031aedc8e384) | 2026-12-04 02:04 | 166 |
 | [hayabusa](https://github.com/Yamato-Security/hayabusa-rules) | current | DRL-1.1 | [c12b7210cf14](https://github.com/Yamato-Security/hayabusa-rules/tree/c12b7210cf14c6ad0dd5b437f368e7e22ff53c68) | 2026-12-02 22:49 | 189 |
 | [huntress](https://github.com/huntresslabs/threat-intel) | current | MIT | [bf913c1e770b](https://github.com/huntresslabs/threat-intel/tree/bf913c1e770b39274c66d5720299410daec13ecb) | 2026-12-02 22:50 | 46 |
 | [joesecurity](https://github.com/joesecurity/sigma-rules) | current | GPL-3.0 | [cb91be06c8c9](https://github.com/joesecurity/sigma-rules/tree/cb91be06c8c95ce63aa9aa5006a7835678136a96) | 2026-12-02 22:50 | 110 |
@@ -111,7 +111,7 @@ A rule with several tactics counts once per tactic.
 | [rules_dragon_windows_generic.json](../rules_dragon_windows_generic.json) | 29 | 29 | 0 | 0 | 1 | 21 | 7 |
 | [rules_dragon_windows_merged.json](../rules_dragon_windows_merged.json) | 61 | 32 | 0 | 0 | 2 | 44 | 15 |
 | [rules_dragon_windows_sysmon.json](../rules_dragon_windows_sysmon.json) | 32 | 32 | 0 | 0 | 1 | 23 | 8 |
-| [rules_hatchepsoute_linux.json](../rules_hatchepsoute_linux.json) | 57 | 57 | 0 | 1 | 11 | 31 | 14 |
+| [rules_hatchepsoute_linux.json](../rules_hatchepsoute_linux.json) | 58 | 58 | 0 | 1 | 11 | 32 | 14 |
 | [rules_hatchepsoute_windows_generic.json](../rules_hatchepsoute_windows_generic.json) | 81 | 81 | 0 | 0 | 25 | 41 | 15 |
 | [rules_hatchepsoute_windows_merged.json](../rules_hatchepsoute_windows_merged.json) | 177 | 108 | 0 | 0 | 54 | 86 | 37 |
 | [rules_hatchepsoute_windows_sysmon.json](../rules_hatchepsoute_windows_sysmon.json) | 108 | 108 | 0 | 0 | 32 | 53 | 23 |

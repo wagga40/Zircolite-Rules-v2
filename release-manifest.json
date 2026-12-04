@@ -2,7 +2,7 @@
   "aggregates": {
     "windows_all": {
       "artifacts": {
-        "provenance/windows_all.json": "7cea2edca3662ff28c1fecc8a6c3177b22399dd6e99a0b9dd7a6ec5aa96b8385",
+        "provenance/windows_all.json": "18b8c5933c66d418c9c7590dfc5544e3871744e8fdd2fd465f3e45ba2f7aa721",
         "rules_windows_all.json": "f78d0cc77e98a9911c547e26e4fabf2699eb06a8f99e9e1ae244ab8f8b616921"
       },
       "inputs": {
@@ -30,7 +30,7 @@
           },
           "license": "Apache-2.0",
           "repository": "Hatchepsoute/sigma-rules",
-          "revision": "3dd7e7075865be60d307aeb13deb33352e5429a5",
+          "revision": "a0e04d88249f410f7049cc7d0743031aedc8e384",
           "status": "current"
         },
         "hayabusa": {
@@ -217,20 +217,20 @@
         "experimental/rules_hatchepsoute_windows_merged_correlation.json": "5e2b09648ba04db9d21e5deb27186d187d44b9c09ff3a70f97324986e9836ebd",
         "experimental/rules_hatchepsoute_windows_sysmon_correlation.json": "5e2b09648ba04db9d21e5deb27186d187d44b9c09ff3a70f97324986e9836ebd",
         "licenses/hatchepsoute.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-        "provenance/hatchepsoute.json": "f12caa6ebaa5ef51060e9f14d4b099a6454acf0ab8932a702c78fd90833d2ef7",
-        "rules_hatchepsoute_linux.json": "4d74d6e547c0bf94a2a7e233a9819023144624fe2288fb4a34fdd528c319d744",
+        "provenance/hatchepsoute.json": "f4c887b3b4131aae835d109d005e0c19a7481050b0231f2304051bb0f93c4d1a",
+        "rules_hatchepsoute_linux.json": "5d5a672bb3ce91c21ac9120a4c38324dffad5b273ed65a7660cec705b39cca57",
         "rules_hatchepsoute_windows_generic.json": "515f0bbd286dbf006f0715d246876f84f4f699c2ac94e1a60d91711d915fd441",
         "rules_hatchepsoute_windows_merged.json": "3df1b45a28da1dadc6bf0d498fc27a67b604b5cf9a75342117fba469d14f1228",
         "rules_hatchepsoute_windows_sysmon.json": "72ed8e905cccfb8543f9b696aa4f19367bee88cb55f54fe641c0b71524e6dc87"
       },
-      "last_success": "2026-12-02T22:49:50+00:00",
+      "last_success": "2026-12-04T02:04:27+00:00",
       "license": "Apache-2.0",
       "repository": "Hatchepsoute/sigma-rules",
-      "revision": "3dd7e7075865be60d307aeb13deb33352e5429a5",
+      "revision": "a0e04d88249f410f7049cc7d0743031aedc8e384",
       "rule_counts": {
         "experimental/rules_hatchepsoute_windows_merged_correlation.json": 1,
         "experimental/rules_hatchepsoute_windows_sysmon_correlation.json": 1,
-        "rules_hatchepsoute_linux.json": 57,
+        "rules_hatchepsoute_linux.json": 58,
         "rules_hatchepsoute_windows_generic.json": 81,
         "rules_hatchepsoute_windows_merged.json": 177,
         "rules_hatchepsoute_windows_sysmon.json": 108
