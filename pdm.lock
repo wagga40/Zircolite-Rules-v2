@@ -237,13 +237,13 @@ files = [
 
 [[package]]
 name = "packaging"
-version = "26.3"
-requires_python = ">=3.9"
+version = "26.4"
+requires_python = ">=3.10"
 summary = "Core utilities for Python packages"
 groups = ["default", "test"]
 files = [
-    {file = "packaging-26.3-py3-none-any.whl", hash = "sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c"},
-    {file = "packaging-26.3.tar.gz", hash = "sha256:94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"},
+    {file = "packaging-26.4-py3-none-any.whl", hash = "sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"},
+    {file = "packaging-26.4.tar.gz", hash = "sha256:c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a"},
 ]
 
 [[package]]
@@ -281,7 +281,7 @@ files = [
 
 [[package]]
 name = "pysigma"
-version = "2.1.2"
+version = "2.2.0"
 requires_python = "<4.0,>=3.11"
 summary = "Sigma rule processing and conversion tools"
 groups = ["default"]
@@ -290,15 +290,15 @@ dependencies = [
     "google-re2>=1.0",
     "jinja2<4.0.0,>=3.1.6",
     "jq<2.0,>=1.12",
-    "packaging<27.0,>=26.3",
+    "packaging<27.0,>=26.4",
     "pyparsing<4.0.0,>=3.2.5",
-    "pyyaml<7.0.0,>=6.0.3",
+    "pyyaml<7.0.0,>=6.0.4",
     "requests<3.0.0,>=2.32.5",
-    "types-pyyaml<7.0.0.0,>=6.0.12.20261113",
+    "types-pyyaml<7.0.0.0,>=6.0.12.20261122",
 ]
 files = [
-    {file = "pysigma-2.1.2-py3-none-any.whl", hash = "sha256:ad37fa540c653bc571039b64d452942b70096fbdb1b5727401ccfbaa60b3ef60"},
-    {file = "pysigma-2.1.2.tar.gz", hash = "sha256:2c3af666d331d9ae01f3d4c646deba150d12655b9df75a7024b21f5044be44d1"},
+    {file = "pysigma-2.2.0-py3-none-any.whl", hash = "sha256:00af2fa3ba9d2a3de26b2cddf279cf6c0c5acbee72755773681168347d15672c"},
+    {file = "pysigma-2.2.0.tar.gz", hash = "sha256:a17d88da6589473cca1d88009833935d078d2307545c14ab92747ee14ac67d60"},
 ]
 
 [[package]]
