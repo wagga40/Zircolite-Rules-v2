@@ -2741,7 +2741,7 @@
       "path": "rules/linux/auditd/lnx_auditd_susp_c2_commands.yml",
       "profile": "sysmon",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "f40b2f71f104e3f9339cd92317155d4d753efaefc7b540dfc20b7a2c292a03d3"
+      "sha256": "91c7e26b5de15a5d35f78211fa06af479675795171a2e03068893244823e94b7"
     },
     {
       "document": "0",
@@ -9153,7 +9153,7 @@
       "path": "rules/linux/auditd/lnx_auditd_susp_c2_commands.yml",
       "profile": "generic",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "f40b2f71f104e3f9339cd92317155d4d753efaefc7b540dfc20b7a2c292a03d3"
+      "sha256": "91c7e26b5de15a5d35f78211fa06af479675795171a2e03068893244823e94b7"
     },
     {
       "document": "0",
@@ -44910,7 +44910,7 @@
       "document": "0",
       "id": "f7158a64-6204-4d6d-868a-6e6378b467e0",
       "path": "rules/linux/auditd/lnx_auditd_susp_c2_commands.yml",
-      "sha256": "f40b2f71f104e3f9339cd92317155d4d753efaefc7b540dfc20b7a2c292a03d3"
+      "sha256": "91c7e26b5de15a5d35f78211fa06af479675795171a2e03068893244823e94b7"
     },
     {
       "adaptations": {},
@@ -68630,7 +68630,7 @@
     }
   ],
   "repository": "SigmaHQ/sigma",
-  "revision": "9688134317a26242bf6e3a1a047e2a4451fcd648",
+  "revision": "89d7fbec8e1702391a9ac36a685b9afacecd22f3",
   "source": "sigmahq",
   "status": "validated",
   "tools": {

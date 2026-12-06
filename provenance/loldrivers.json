@@ -8,12 +8,12 @@
   "input_documents": 6,
   "official_baseline": {
     "artifacts": {
-      "rules_linux.json": "e6e0b0cf82f352037a5e4bc271d089ca37ad3ebf10f34302e3cefd47a9898a7e",
+      "rules_linux.json": "cbbd52ea1e091f7410f874691b2f9849f2509e478c0aa4b44823cb69f5e2fb89",
       "rules_windows_generic.json": "ddfeeb63d082b10fb7c3f7ca8647d789231fac3189ac56986459291c93bc7ef5",
       "rules_windows_sysmon.json": "996ed0380fc45995387487683bcc09c50e293e615e13a707739fe4cb3ca9cfdb"
     },
     "repository": "SigmaHQ/sigma",
-    "revision": "9688134317a26242bf6e3a1a047e2a4451fcd648"
+    "revision": "89d7fbec8e1702391a9ac36a685b9afacecd22f3"
   },
   "official_duplicates_removed": {
     "sysmon/correlations": 0,
