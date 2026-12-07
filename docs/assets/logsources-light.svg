@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="456" viewBox="0 0 860 456" role="img" aria-labelledby="title desc">
 <title id="title">Log sources</title>
-<desc id="desc">Unique detections in rules_windows_all.json per Sigma category or service, top 15. process_creation: 2,305; service: security: 468; file_event: 383; network_connection: 311; registry_set: 248; ps_script: 224; image_load: 140; registry_event: 115; service: sysmon: 115; service: system: 115; ps_module: 70; process_access: 42; service: application: 37; dns_query: 36; ps_classic_script: 35.</desc>
+<desc id="desc">Unique detections in rules_windows_all.json per Sigma category or service, top 15. process_creation: 2,305; service: security: 468; file_event: 383; network_connection: 311; registry_set: 248; ps_script: 224; image_load: 140; service: sysmon: 115; service: system: 115; registry_event: 114; ps_module: 70; process_access: 42; service: application: 37; dns_query: 36; ps_classic_script: 35.</desc>
 <style>
 text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0b0b0b; }
 .secondary { fill: #52514e; }
@@ -42,15 +42,15 @@ text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans
 <text x="214" y="237" font-size="12" text-anchor="end" class="secondary">image_load</text>
 <path class="grow" style="animation-delay:390ms" fill="#2a78d6" d="M224.0 226.0H254.3Q258.3 226.0 258.3 230.0V236.0Q258.3 240.0 254.3 240.0H224.0Z"/>
 <text class="fade secondary" style="animation-delay:970ms" x="266.3" y="237" font-size="12">140</text>
-<text x="214" y="261" font-size="12" text-anchor="end" class="secondary">registry_event</text>
+<text x="214" y="261" font-size="12" text-anchor="end" class="secondary">service: sysmon</text>
 <path class="grow" style="animation-delay:435ms" fill="#2a78d6" d="M224.0 250.0H248.1Q252.1 250.0 252.1 254.0V260.0Q252.1 264.0 248.1 264.0H224.0Z"/>
 <text class="fade secondary" style="animation-delay:1015ms" x="260.1" y="261" font-size="12">115</text>
-<text x="214" y="285" font-size="12" text-anchor="end" class="secondary">service: sysmon</text>
+<text x="214" y="285" font-size="12" text-anchor="end" class="secondary">service: system</text>
 <path class="grow" style="animation-delay:480ms" fill="#2a78d6" d="M224.0 274.0H248.1Q252.1 274.0 252.1 278.0V284.0Q252.1 288.0 248.1 288.0H224.0Z"/>
 <text class="fade secondary" style="animation-delay:1060ms" x="260.1" y="285" font-size="12">115</text>
-<text x="214" y="309" font-size="12" text-anchor="end" class="secondary">service: system</text>
-<path class="grow" style="animation-delay:525ms" fill="#2a78d6" d="M224.0 298.0H248.1Q252.1 298.0 252.1 302.0V308.0Q252.1 312.0 248.1 312.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1105ms" x="260.1" y="309" font-size="12">115</text>
+<text x="214" y="309" font-size="12" text-anchor="end" class="secondary">registry_event</text>
+<path class="grow" style="animation-delay:525ms" fill="#2a78d6" d="M224.0 298.0H247.9Q251.9 298.0 251.9 302.0V308.0Q251.9 312.0 247.9 312.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1105ms" x="259.9" y="309" font-size="12">114</text>
 <text x="214" y="333" font-size="12" text-anchor="end" class="secondary">ps_module</text>
 <path class="grow" style="animation-delay:570ms" fill="#2a78d6" d="M224.0 322.0H237.1Q241.1 322.0 241.1 326.0V332.0Q241.1 336.0 237.1 336.0H224.0Z"/>
 <text class="fade secondary" style="animation-delay:1150ms" x="249.1" y="333" font-size="12">70</text>

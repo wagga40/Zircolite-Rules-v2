@@ -28813,7 +28813,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=11 AND (((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\powershell\\_ise.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND (TargetFilename LIKE '%.bat' ESCAPE '\\' OR TargetFilename LIKE '%.chm' ESCAPE '\\' OR TargetFilename LIKE '%.cmd' ESCAPE '\\' OR TargetFilename LIKE '%.com' ESCAPE '\\' OR TargetFilename LIKE '%.dll' ESCAPE '\\' OR TargetFilename LIKE '%.exe' ESCAPE '\\' OR TargetFilename LIKE '%.hta' ESCAPE '\\' OR TargetFilename LIKE '%.jar' ESCAPE '\\' OR TargetFilename LIKE '%.js' ESCAPE '\\' OR TargetFilename LIKE '%.ocx' ESCAPE '\\' OR TargetFilename LIKE '%.scr' ESCAPE '\\' OR TargetFilename LIKE '%.sys' ESCAPE '\\' OR TargetFilename LIKE '%.vbe' ESCAPE '\\' OR TargetFilename LIKE '%.vbs' ESCAPE '\\' OR TargetFilename LIKE '%.wsf' ESCAPE '\\')) AND (NOT COALESCE(((TargetFilename LIKE 'C:\\\\Users\\\\%' ESCAPE '\\' AND TargetFilename LIKE '%\\\\AppData\\\\Local\\\\Temp\\\\%' ESCAPE '\\' AND (TargetFilename LIKE '%.dll' ESCAPE '\\' OR TargetFilename LIKE '%.exe' ESCAPE '\\')) OR ((TargetFilename LIKE 'C:\\\\Windows\\\\Temp\\\\%' ESCAPE '\\' OR TargetFilename LIKE 'C:\\\\Windows\\\\SystemTemp\\\\%' ESCAPE '\\') AND (TargetFilename LIKE '%.dll' ESCAPE '\\' OR TargetFilename LIKE '%.exe' ESCAPE '\\')) OR (TargetFilename LIKE 'C:\\\\Users\\\\%' ESCAPE '\\' AND TargetFilename LIKE '%\\\\WindowsPowerShell\\\\Modules\\\\%' ESCAPE '\\' AND TargetFilename LIKE '%.dll' ESCAPE '\\') OR (TargetFilename LIKE 'C:\\\\Program Files\\\\PackageManagement\\\\ProviderAssemblies\\\\nuget\\\\%' ESCAPE '\\' AND TargetFilename LIKE '%\\\\Microsoft.PackageManagement.NuGetProvider.dll' ESCAPE '\\')), 0))))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=11 AND (((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\powershell\\_ise.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND (TargetFilename LIKE '%.bat' ESCAPE '\\' OR TargetFilename LIKE '%.chm' ESCAPE '\\' OR TargetFilename LIKE '%.cmd' ESCAPE '\\' OR TargetFilename LIKE '%.com' ESCAPE '\\' OR TargetFilename LIKE '%.dll' ESCAPE '\\' OR TargetFilename LIKE '%.exe' ESCAPE '\\' OR TargetFilename LIKE '%.hta' ESCAPE '\\' OR TargetFilename LIKE '%.jar' ESCAPE '\\' OR TargetFilename LIKE '%.js' ESCAPE '\\' OR TargetFilename LIKE '%.jse' ESCAPE '\\' OR TargetFilename LIKE '%.ocx' ESCAPE '\\' OR TargetFilename LIKE '%.scr' ESCAPE '\\' OR TargetFilename LIKE '%.sys' ESCAPE '\\' OR TargetFilename LIKE '%.vbe' ESCAPE '\\' OR TargetFilename LIKE '%.vbs' ESCAPE '\\' OR TargetFilename LIKE '%.wsf' ESCAPE '\\')) AND (NOT COALESCE(((TargetFilename LIKE 'C:\\\\Users\\\\%' ESCAPE '\\' AND TargetFilename LIKE '%\\\\AppData\\\\Local\\\\Temp\\\\%' ESCAPE '\\' AND (TargetFilename LIKE '%.dll' ESCAPE '\\' OR TargetFilename LIKE '%.exe' ESCAPE '\\')) OR ((TargetFilename LIKE 'C:\\\\Windows\\\\Temp\\\\%' ESCAPE '\\' OR TargetFilename LIKE 'C:\\\\Windows\\\\SystemTemp\\\\%' ESCAPE '\\') AND (TargetFilename LIKE '%.dll' ESCAPE '\\' OR TargetFilename LIKE '%.exe' ESCAPE '\\')) OR (TargetFilename LIKE 'C:\\\\Users\\\\%' ESCAPE '\\' AND TargetFilename LIKE '%\\\\WindowsPowerShell\\\\Modules\\\\%' ESCAPE '\\' AND TargetFilename LIKE '%.dll' ESCAPE '\\') OR (TargetFilename LIKE 'C:\\\\Program Files\\\\PackageManagement\\\\ProviderAssemblies\\\\nuget\\\\%' ESCAPE '\\' AND TargetFilename LIKE '%\\\\Microsoft.PackageManagement.NuGetProvider.dll' ESCAPE '\\')), 0))))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -58623,7 +58623,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\regsvr32.exe' ESCAPE '\\' OR OriginalFileName='REGSVR32.EXE') AND (CommandLine LIKE '%.bin' ESCAPE '\\' OR CommandLine LIKE '%.bmp' ESCAPE '\\' OR CommandLine LIKE '%.cr2' ESCAPE '\\' OR CommandLine LIKE '%.dat' ESCAPE '\\' OR CommandLine LIKE '%.eps' ESCAPE '\\' OR CommandLine LIKE '%.gif' ESCAPE '\\' OR CommandLine LIKE '%.ico' ESCAPE '\\' OR CommandLine LIKE '%.jpeg' ESCAPE '\\' OR CommandLine LIKE '%.jpg' ESCAPE '\\' OR CommandLine LIKE '%.log' ESCAPE '\\' OR CommandLine LIKE '%.nef' ESCAPE '\\' OR CommandLine LIKE '%.orf' ESCAPE '\\' OR CommandLine LIKE '%.png' ESCAPE '\\' OR CommandLine LIKE '%.raw' ESCAPE '\\' OR CommandLine LIKE '%.rtf' ESCAPE '\\' OR CommandLine LIKE '%.sr2' ESCAPE '\\' OR CommandLine LIKE '%.temp' ESCAPE '\\' OR CommandLine LIKE '%.tif' ESCAPE '\\' OR CommandLine LIKE '%.tiff' ESCAPE '\\' OR CommandLine LIKE '%.tmp' ESCAPE '\\' OR CommandLine LIKE '%.txt' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\regsvr32.exe' ESCAPE '\\' OR OriginalFileName='REGSVR32.EXE') AND (CommandLine LIKE '%.bin' ESCAPE '\\' OR CommandLine LIKE '%.bin ' ESCAPE '\\' OR CommandLine LIKE '%.bin\"' ESCAPE '\\' OR CommandLine LIKE '%.bin\" ' ESCAPE '\\' OR CommandLine LIKE '%.bmp' ESCAPE '\\' OR CommandLine LIKE '%.bmp ' ESCAPE '\\' OR CommandLine LIKE '%.bmp\"' ESCAPE '\\' OR CommandLine LIKE '%.bmp\" ' ESCAPE '\\' OR CommandLine LIKE '%.cr2' ESCAPE '\\' OR CommandLine LIKE '%.cr2 ' ESCAPE '\\' OR CommandLine LIKE '%.cr2\"' ESCAPE '\\' OR CommandLine LIKE '%.cr2\" ' ESCAPE '\\' OR CommandLine LIKE '%.dat' ESCAPE '\\' OR CommandLine LIKE '%.dat ' ESCAPE '\\' OR CommandLine LIKE '%.dat\"' ESCAPE '\\' OR CommandLine LIKE '%.dat\" ' ESCAPE '\\' OR CommandLine LIKE '%.eps' ESCAPE '\\' OR CommandLine LIKE '%.eps ' ESCAPE '\\' OR CommandLine LIKE '%.eps\"' ESCAPE '\\' OR CommandLine LIKE '%.eps\" ' ESCAPE '\\' OR CommandLine LIKE '%.gif' ESCAPE '\\' OR CommandLine LIKE '%.gif ' ESCAPE '\\' OR CommandLine LIKE '%.gif\"' ESCAPE '\\' OR CommandLine LIKE '%.gif\" ' ESCAPE '\\' OR CommandLine LIKE '%.ico' ESCAPE '\\' OR CommandLine LIKE '%.ico ' ESCAPE '\\' OR CommandLine LIKE '%.ico\"' ESCAPE '\\' OR CommandLine LIKE '%.ico\" ' ESCAPE '\\' OR CommandLine LIKE '%.jpeg' ESCAPE '\\' OR CommandLine LIKE '%.jpeg ' ESCAPE '\\' OR CommandLine LIKE '%.jpeg\"' ESCAPE '\\' OR CommandLine LIKE '%.jpeg\" ' ESCAPE '\\' OR CommandLine LIKE '%.jpg' ESCAPE '\\' OR CommandLine LIKE '%.jpg ' ESCAPE '\\' OR CommandLine LIKE '%.jpg\"' ESCAPE '\\' OR CommandLine LIKE '%.jpg\" ' ESCAPE '\\' OR CommandLine LIKE '%.log' ESCAPE '\\' OR CommandLine LIKE '%.log ' ESCAPE '\\' OR CommandLine LIKE '%.log\"' ESCAPE '\\' OR CommandLine LIKE '%.log\" ' ESCAPE '\\' OR CommandLine LIKE '%.nef' ESCAPE '\\' OR CommandLine LIKE '%.nef ' ESCAPE '\\' OR CommandLine LIKE '%.nef\"' ESCAPE '\\' OR CommandLine LIKE '%.nef\" ' ESCAPE '\\' OR CommandLine LIKE '%.orf' ESCAPE '\\' OR CommandLine LIKE '%.orf ' ESCAPE '\\' OR CommandLine LIKE '%.orf\"' ESCAPE '\\' OR CommandLine LIKE '%.orf\" ' ESCAPE '\\' OR CommandLine LIKE '%.png' ESCAPE '\\' OR CommandLine LIKE '%.png ' ESCAPE '\\' OR CommandLine LIKE '%.png\"' ESCAPE '\\' OR CommandLine LIKE '%.png\" ' ESCAPE '\\' OR CommandLine LIKE '%.raw' ESCAPE '\\' OR CommandLine LIKE '%.raw ' ESCAPE '\\' OR CommandLine LIKE '%.raw\"' ESCAPE '\\' OR CommandLine LIKE '%.raw\" ' ESCAPE '\\' OR CommandLine LIKE '%.rtf' ESCAPE '\\' OR CommandLine LIKE '%.rtf ' ESCAPE '\\' OR CommandLine LIKE '%.rtf\"' ESCAPE '\\' OR CommandLine LIKE '%.rtf\" ' ESCAPE '\\' OR CommandLine LIKE '%.sr2' ESCAPE '\\' OR CommandLine LIKE '%.sr2 ' ESCAPE '\\' OR CommandLine LIKE '%.sr2\"' ESCAPE '\\' OR CommandLine LIKE '%.sr2\" ' ESCAPE '\\' OR CommandLine LIKE '%.temp' ESCAPE '\\' OR CommandLine LIKE '%.temp ' ESCAPE '\\' OR CommandLine LIKE '%.temp\"' ESCAPE '\\' OR CommandLine LIKE '%.temp\" ' ESCAPE '\\' OR CommandLine LIKE '%.tif' ESCAPE '\\' OR CommandLine LIKE '%.tif ' ESCAPE '\\' OR CommandLine LIKE '%.tif\"' ESCAPE '\\' OR CommandLine LIKE '%.tif\" ' ESCAPE '\\' OR CommandLine LIKE '%.tiff' ESCAPE '\\' OR CommandLine LIKE '%.tiff ' ESCAPE '\\' OR CommandLine LIKE '%.tiff\"' ESCAPE '\\' OR CommandLine LIKE '%.tiff\" ' ESCAPE '\\' OR CommandLine LIKE '%.tmp' ESCAPE '\\' OR CommandLine LIKE '%.tmp ' ESCAPE '\\' OR CommandLine LIKE '%.tmp\"' ESCAPE '\\' OR CommandLine LIKE '%.tmp\" ' ESCAPE '\\' OR CommandLine LIKE '%.txt' ESCAPE '\\' OR CommandLine LIKE '%.txt ' ESCAPE '\\' OR CommandLine LIKE '%.txt\"' ESCAPE '\\' OR CommandLine LIKE '%.txt\" ' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -59392,7 +59392,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((Image LIKE '%\\\\reg.exe' ESCAPE '\\' OR OriginalFileName='reg.exe') AND (CommandLine LIKE '%add%' ESCAPE '\\' AND CommandLine LIKE '%CurrentVersion\\\\Control Panel\\\\CPLs%' ESCAPE '\\')) OR (CommandLine LIKE '%.cpl' ESCAPE '\\' AND (NOT COALESCE(((CommandLine LIKE '%\\\\System32\\\\%' ESCAPE '\\' OR CommandLine LIKE '%\\%System\\%%' ESCAPE '\\' OR CommandLine LIKE '%|C:\\\\Windows\\\\system32|%' ESCAPE '\\') OR (CommandLine LIKE '%regsvr32 %' ESCAPE '\\' AND CommandLine LIKE '% /s %' ESCAPE '\\' AND CommandLine LIKE '%igfxCPL.cpl%' ESCAPE '\\')), 0)))))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((Image LIKE '%\\\\reg.exe' ESCAPE '\\' OR OriginalFileName='reg.exe') AND (CommandLine LIKE '%add%' ESCAPE '\\' AND CommandLine LIKE '%CurrentVersion\\\\Control Panel\\\\CPLs%' ESCAPE '\\')) OR ((CommandLine LIKE '%.cpl' ESCAPE '\\' OR CommandLine LIKE '%.cpl ' ESCAPE '\\' OR CommandLine LIKE '%.cpl\"' ESCAPE '\\' OR CommandLine LIKE '%.cpl\" ' ESCAPE '\\') AND (NOT COALESCE(((CommandLine LIKE '%\\\\System32\\\\%' ESCAPE '\\' OR CommandLine LIKE '%\\%System\\%%' ESCAPE '\\' OR CommandLine LIKE '%|C:\\\\Windows\\\\system32|%' ESCAPE '\\') OR (CommandLine LIKE '%regsvr32 %' ESCAPE '\\' AND CommandLine LIKE '% /s %' ESCAPE '\\' AND CommandLine LIKE '%igfxCPL.cpl%' ESCAPE '\\')), 0)))))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -61744,12 +61744,12 @@
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
-    "description": "It is extremely abnormal for svchost.exe to spawn without any CLI arguments and is normally observed when a malicious process spawns the process and injects code into the process memory space.",
+    "description": "Detects svchost.exe execution where the CommandLine contains no flags after the executable name. Legitimate svchost instances always include service group flags (e.g. \"-k NetworkService\"), so a CommandLine ending at the executable path is abnormal and may indicate a malicious process spawning svchost for code injection or other malicious activity.",
     "eventid": [
       1
     ],
     "falsepositives": [
-      "Rpcnet.exe / rpcnetp.exe which is a lojack style software. https://www.blackhat.com/docs/us-14/materials/us-14-Kamlyuk-Kamluk-Computrace-Backdoor-Revisited.pdf"
+      "Unknown"
     ],
     "filename": "rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.yml",
     "id": "16c37b52-b141-42a5-a3ea-bbe098444397",
@@ -61769,7 +61769,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((CommandLine LIKE '%svchost.exe' ESCAPE '\\' AND Image LIKE '%\\\\svchost.exe' ESCAPE '\\') AND (NOT COALESCE(((ParentImage LIKE '%\\\\rpcnet.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\rpcnetp.exe' ESCAPE '\\') OR CommandLine IS NULL), 0))))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((CommandLine LIKE '%svchost.exe' ESCAPE '\\' OR CommandLine LIKE '%svchost.exe ' ESCAPE '\\' OR CommandLine LIKE '%svchost.exe\"' ESCAPE '\\' OR CommandLine LIKE '%svchost.exe\" ' ESCAPE '\\') AND Image LIKE '%\\\\svchost.exe' ESCAPE '\\') AND (NOT COALESCE((((ParentImage LIKE 'C:\\\\ProgramData\\\\Microsoft\\\\Windows Defender\\\\Platform\\\\%' ESCAPE '\\' OR ParentImage LIKE 'C:\\\\Program Files\\\\Windows Defender\\\\%' ESCAPE '\\' OR ParentImage LIKE 'C:\\\\Program Files (x86)\\\\Windows Defender\\\\%' ESCAPE '\\') AND ParentImage LIKE '%\\\\MsMpEng.exe' ESCAPE '\\') OR ((ParentImage LIKE 'C:\\\\Windows\\\\System32\\\\%' ESCAPE '\\' OR ParentImage LIKE 'C:\\\\Windows\\\\SysWOW64\\\\%' ESCAPE '\\') AND (ParentImage LIKE '%\\\\rpcnet.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\rpcnetp.exe' ESCAPE '\\'))), 0))))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -61780,7 +61780,7 @@
       "attack.stealth",
       "attack.t1055"
     ],
-    "title": "Suspect Svchost Activity"
+    "title": "Svchost Execution Without CLI Flags"
   },
   {
     "author": "@SBousseaden, Florian Roth",
@@ -69598,7 +69598,7 @@
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
-    "description": "Detects attempts to delete the RunMRU registry key, which stores the history of commands executed via the run dialog. In the clickfix techniques, the phishing lures instruct users to open a run dialog through (Win + R) and execute malicious commands. Adversaries may delete this key to cover their tracks after executing commands.",
+    "description": "Detects attempts to delete the RunMRU registry key or its values, which stores the history of commands executed via the run dialog. In the clickfix techniques, the phishing lures instruct users to open a run dialog through (Win + R) and execute malicious commands. Adversaries may delete this key to cover their tracks after executing commands.",
     "eventid": [
       12
     ],
@@ -69622,7 +69622,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND ((EventID=12 AND (EventType='DeleteKey' OR EventType='DeleteValue')) AND TargetObject LIKE '%\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Explorer\\\\RunMRU' ESCAPE '\\')"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND ((EventID=12 AND (EventType='DeleteKey' OR EventType='DeleteValue')) AND (TargetObject LIKE '%\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Explorer\\\\RunMRU' ESCAPE '\\' OR TargetObject LIKE '%\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Explorer\\\\RunMRU\\\\%' ESCAPE '\\'))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -74821,7 +74821,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\Wuauclt.exe' ESCAPE '\\' OR OriginalFileName='Wuauclt.exe') AND (CommandLine LIKE '%Wuauclt' ESCAPE '\\' OR CommandLine LIKE '%Wuauclt.exe' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\Wuauclt.exe' ESCAPE '\\' OR OriginalFileName='Wuauclt.exe') AND (CommandLine LIKE '%Wuauclt' ESCAPE '\\' OR CommandLine LIKE '%Wuauclt ' ESCAPE '\\' OR CommandLine LIKE '%Wuauclt\"' ESCAPE '\\' OR CommandLine LIKE '%Wuauclt\" ' ESCAPE '\\' OR CommandLine LIKE '%Wuauclt.exe' ESCAPE '\\' OR CommandLine LIKE '%Wuauclt.exe ' ESCAPE '\\' OR CommandLine LIKE '%Wuauclt.exe\"' ESCAPE '\\' OR CommandLine LIKE '%Wuauclt.exe\" ' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -75484,7 +75484,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\curl.exe' ESCAPE '\\' OR OriginalFileName='curl.exe') AND (CommandLine LIKE '%.githubusercontent.com%' ESCAPE '\\' OR CommandLine LIKE '%0x0.st%' ESCAPE '\\' OR CommandLine LIKE '%anonfiles.com%' ESCAPE '\\' OR CommandLine LIKE '%bashupload.com%' ESCAPE '\\' OR CommandLine LIKE '%cdn.discordapp.com%' ESCAPE '\\' OR CommandLine LIKE '%chunk.io%' ESCAPE '\\' OR CommandLine LIKE '%ddns.net%' ESCAPE '\\' OR CommandLine LIKE '%dl.dropboxusercontent.com%' ESCAPE '\\' OR CommandLine LIKE '%ghostbin.co%' ESCAPE '\\' OR CommandLine LIKE '%github.com%' ESCAPE '\\' OR CommandLine LIKE '%glitch.me%' ESCAPE '\\' OR CommandLine LIKE '%gofile.io%' ESCAPE '\\' OR CommandLine LIKE '%hastebin.com%' ESCAPE '\\' OR CommandLine LIKE '%mediafire.com%' ESCAPE '\\' OR CommandLine LIKE '%mega.nz%' ESCAPE '\\' OR CommandLine LIKE '%onrender.com%' ESCAPE '\\' OR CommandLine LIKE '%pages.dev%' ESCAPE '\\' OR CommandLine LIKE '%paste.ee%' ESCAPE '\\' OR CommandLine LIKE '%pastebin.com%' ESCAPE '\\' OR CommandLine LIKE '%pastebin.pl%' ESCAPE '\\' OR CommandLine LIKE '%pastetext.net%' ESCAPE '\\' OR CommandLine LIKE '%pixeldrain.com%' ESCAPE '\\' OR CommandLine LIKE '%privatlab.com%' ESCAPE '\\' OR CommandLine LIKE '%privatlab.net%' ESCAPE '\\' OR CommandLine LIKE '%send.exploit.in%' ESCAPE '\\' OR CommandLine LIKE '%sendspace.com%' ESCAPE '\\' OR CommandLine LIKE '%storage.googleapis.com%' ESCAPE '\\' OR CommandLine LIKE '%storjshare.io%' ESCAPE '\\' OR CommandLine LIKE '%supabase.co%' ESCAPE '\\' OR CommandLine LIKE '%temp.sh%' ESCAPE '\\' OR CommandLine LIKE '%transfer.sh%' ESCAPE '\\' OR CommandLine LIKE '%trycloudflare.com%' ESCAPE '\\' OR CommandLine LIKE '%ufile.io%' ESCAPE '\\' OR CommandLine LIKE '%w3spaces.com%' ESCAPE '\\' OR CommandLine LIKE '%workers.dev%' ESCAPE '\\' OR CommandLine LIKE '%x0.at%' ESCAPE '\\') AND CommandLine LIKE '%http%' ESCAPE '\\' AND (CommandLine LIKE '% -O%' ESCAPE '\\' OR CommandLine LIKE '%--remote-name%' ESCAPE '\\' OR CommandLine LIKE '%--output%' ESCAPE '\\') AND (CommandLine LIKE '%.ps1' ESCAPE '\\' OR CommandLine LIKE '%.ps1''' ESCAPE '\\' OR CommandLine LIKE '%.ps1\"' ESCAPE '\\' OR CommandLine LIKE '%.dat' ESCAPE '\\' OR CommandLine LIKE '%.dat''' ESCAPE '\\' OR CommandLine LIKE '%.dat\"' ESCAPE '\\' OR CommandLine LIKE '%.msi' ESCAPE '\\' OR CommandLine LIKE '%.msi''' ESCAPE '\\' OR CommandLine LIKE '%.msi\"' ESCAPE '\\' OR CommandLine LIKE '%.bat' ESCAPE '\\' OR CommandLine LIKE '%.bat''' ESCAPE '\\' OR CommandLine LIKE '%.bat\"' ESCAPE '\\' OR CommandLine LIKE '%.exe' ESCAPE '\\' OR CommandLine LIKE '%.exe''' ESCAPE '\\' OR CommandLine LIKE '%.exe\"' ESCAPE '\\' OR CommandLine LIKE '%.vbs' ESCAPE '\\' OR CommandLine LIKE '%.vbs''' ESCAPE '\\' OR CommandLine LIKE '%.vbs\"' ESCAPE '\\' OR CommandLine LIKE '%.vbe' ESCAPE '\\' OR CommandLine LIKE '%.vbe''' ESCAPE '\\' OR CommandLine LIKE '%.vbe\"' ESCAPE '\\' OR CommandLine LIKE '%.hta' ESCAPE '\\' OR CommandLine LIKE '%.hta''' ESCAPE '\\' OR CommandLine LIKE '%.hta\"' ESCAPE '\\' OR CommandLine LIKE '%.dll' ESCAPE '\\' OR CommandLine LIKE '%.dll''' ESCAPE '\\' OR CommandLine LIKE '%.dll\"' ESCAPE '\\' OR CommandLine LIKE '%.psm1' ESCAPE '\\' OR CommandLine LIKE '%.psm1''' ESCAPE '\\' OR CommandLine LIKE '%.psm1\"' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\curl.exe' ESCAPE '\\' OR OriginalFileName='curl.exe') AND (CommandLine LIKE '%.githubusercontent.com%' ESCAPE '\\' OR CommandLine LIKE '%0x0.st%' ESCAPE '\\' OR CommandLine LIKE '%anonfiles.com%' ESCAPE '\\' OR CommandLine LIKE '%bashupload.com%' ESCAPE '\\' OR CommandLine LIKE '%cdn.discordapp.com%' ESCAPE '\\' OR CommandLine LIKE '%chunk.io%' ESCAPE '\\' OR CommandLine LIKE '%ddns.net%' ESCAPE '\\' OR CommandLine LIKE '%dl.dropboxusercontent.com%' ESCAPE '\\' OR CommandLine LIKE '%ghostbin.co%' ESCAPE '\\' OR CommandLine LIKE '%github.com%' ESCAPE '\\' OR CommandLine LIKE '%glitch.me%' ESCAPE '\\' OR CommandLine LIKE '%gofile.io%' ESCAPE '\\' OR CommandLine LIKE '%hastebin.com%' ESCAPE '\\' OR CommandLine LIKE '%mediafire.com%' ESCAPE '\\' OR CommandLine LIKE '%mega.nz%' ESCAPE '\\' OR CommandLine LIKE '%onrender.com%' ESCAPE '\\' OR CommandLine LIKE '%pages.dev%' ESCAPE '\\' OR CommandLine LIKE '%paste.ee%' ESCAPE '\\' OR CommandLine LIKE '%pastebin.com%' ESCAPE '\\' OR CommandLine LIKE '%pastebin.pl%' ESCAPE '\\' OR CommandLine LIKE '%pastetext.net%' ESCAPE '\\' OR CommandLine LIKE '%pixeldrain.com%' ESCAPE '\\' OR CommandLine LIKE '%privatlab.com%' ESCAPE '\\' OR CommandLine LIKE '%privatlab.net%' ESCAPE '\\' OR CommandLine LIKE '%send.exploit.in%' ESCAPE '\\' OR CommandLine LIKE '%sendspace.com%' ESCAPE '\\' OR CommandLine LIKE '%storage.googleapis.com%' ESCAPE '\\' OR CommandLine LIKE '%storjshare.io%' ESCAPE '\\' OR CommandLine LIKE '%supabase.co%' ESCAPE '\\' OR CommandLine LIKE '%temp.sh%' ESCAPE '\\' OR CommandLine LIKE '%transfer.sh%' ESCAPE '\\' OR CommandLine LIKE '%trycloudflare.com%' ESCAPE '\\' OR CommandLine LIKE '%ufile.io%' ESCAPE '\\' OR CommandLine LIKE '%w3spaces.com%' ESCAPE '\\' OR CommandLine LIKE '%workers.dev%' ESCAPE '\\' OR CommandLine LIKE '%x0.at%' ESCAPE '\\') AND CommandLine LIKE '%http%' ESCAPE '\\' AND (CommandLine LIKE '% -O%' ESCAPE '\\' OR CommandLine LIKE '%--remote-name%' ESCAPE '\\' OR CommandLine LIKE '%--output%' ESCAPE '\\') AND (CommandLine LIKE '%.ps1' ESCAPE '\\' OR CommandLine LIKE '%.ps1 ' ESCAPE '\\' OR CommandLine LIKE '%.ps1''' ESCAPE '\\' OR CommandLine LIKE '%.ps1'' ' ESCAPE '\\' OR CommandLine LIKE '%.ps1\"' ESCAPE '\\' OR CommandLine LIKE '%.ps1\" ' ESCAPE '\\' OR CommandLine LIKE '%.dat' ESCAPE '\\' OR CommandLine LIKE '%.dat ' ESCAPE '\\' OR CommandLine LIKE '%.dat''' ESCAPE '\\' OR CommandLine LIKE '%.dat'' ' ESCAPE '\\' OR CommandLine LIKE '%.dat\"' ESCAPE '\\' OR CommandLine LIKE '%.dat\" ' ESCAPE '\\' OR CommandLine LIKE '%.msi' ESCAPE '\\' OR CommandLine LIKE '%.msi ' ESCAPE '\\' OR CommandLine LIKE '%.msi''' ESCAPE '\\' OR CommandLine LIKE '%.msi'' ' ESCAPE '\\' OR CommandLine LIKE '%.msi\"' ESCAPE '\\' OR CommandLine LIKE '%.msi\" ' ESCAPE '\\' OR CommandLine LIKE '%.bat' ESCAPE '\\' OR CommandLine LIKE '%.bat ' ESCAPE '\\' OR CommandLine LIKE '%.bat''' ESCAPE '\\' OR CommandLine LIKE '%.bat'' ' ESCAPE '\\' OR CommandLine LIKE '%.bat\"' ESCAPE '\\' OR CommandLine LIKE '%.bat\" ' ESCAPE '\\' OR CommandLine LIKE '%.exe' ESCAPE '\\' OR CommandLine LIKE '%.exe ' ESCAPE '\\' OR CommandLine LIKE '%.exe''' ESCAPE '\\' OR CommandLine LIKE '%.exe'' ' ESCAPE '\\' OR CommandLine LIKE '%.exe\"' ESCAPE '\\' OR CommandLine LIKE '%.exe\" ' ESCAPE '\\' OR CommandLine LIKE '%.vbs' ESCAPE '\\' OR CommandLine LIKE '%.vbs ' ESCAPE '\\' OR CommandLine LIKE '%.vbs''' ESCAPE '\\' OR CommandLine LIKE '%.vbs'' ' ESCAPE '\\' OR CommandLine LIKE '%.vbs\"' ESCAPE '\\' OR CommandLine LIKE '%.vbs\" ' ESCAPE '\\' OR CommandLine LIKE '%.vbe' ESCAPE '\\' OR CommandLine LIKE '%.vbe ' ESCAPE '\\' OR CommandLine LIKE '%.vbe''' ESCAPE '\\' OR CommandLine LIKE '%.vbe'' ' ESCAPE '\\' OR CommandLine LIKE '%.vbe\"' ESCAPE '\\' OR CommandLine LIKE '%.vbe\" ' ESCAPE '\\' OR CommandLine LIKE '%.hta' ESCAPE '\\' OR CommandLine LIKE '%.hta ' ESCAPE '\\' OR CommandLine LIKE '%.hta''' ESCAPE '\\' OR CommandLine LIKE '%.hta'' ' ESCAPE '\\' OR CommandLine LIKE '%.hta\"' ESCAPE '\\' OR CommandLine LIKE '%.hta\" ' ESCAPE '\\' OR CommandLine LIKE '%.dll' ESCAPE '\\' OR CommandLine LIKE '%.dll ' ESCAPE '\\' OR CommandLine LIKE '%.dll''' ESCAPE '\\' OR CommandLine LIKE '%.dll'' ' ESCAPE '\\' OR CommandLine LIKE '%.dll\"' ESCAPE '\\' OR CommandLine LIKE '%.dll\" ' ESCAPE '\\' OR CommandLine LIKE '%.psm1' ESCAPE '\\' OR CommandLine LIKE '%.psm1 ' ESCAPE '\\' OR CommandLine LIKE '%.psm1''' ESCAPE '\\' OR CommandLine LIKE '%.psm1'' ' ESCAPE '\\' OR CommandLine LIKE '%.psm1\"' ESCAPE '\\' OR CommandLine LIKE '%.psm1\" ' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -78683,7 +78683,7 @@
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
-    "description": "Bypasses User Account Control using Event Viewer and a relevant Windows Registry modification",
+    "description": "Detects registry modifications to the mscfile shell open command key, which can be abused to bypass UAC by hijacking the Event Viewer (eventvwr.exe) registry lookup.",
     "eventid": [
       13
     ],
@@ -78707,7 +78707,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=13 AND (TargetObject LIKE '%\\_Classes\\\\mscfile\\\\shell\\\\open\\\\command\\\\(Default)' ESCAPE '\\' AND (NOT COALESCE((Details LIKE '\\%SystemRoot\\%\\\\system32\\\\mmc.exe \"\\%1\" \\%%' ESCAPE '\\'), 0))))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=13 AND (TargetObject LIKE '%\\\\mscfile\\\\shell\\\\open\\\\command\\\\(Default)' ESCAPE '\\' AND (NOT COALESCE((Details LIKE '\\%SystemRoot\\%\\\\system32\\\\mmc.exe \"\\%1\" \\%%' ESCAPE '\\' OR Details LIKE '\\%\\%SystemRoot\\%\\%\\\\system32\\\\mmc.exe \"\\%\\%1\" \\%\\%%' ESCAPE '\\'), 0))))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -80151,7 +80151,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\mstsc.exe' ESCAPE '\\' OR OriginalFileName='mstsc.exe') AND (CommandLine LIKE '%.rdp' ESCAPE '\\' OR CommandLine LIKE '%.rdp\"' ESCAPE '\\') AND (CommandLine LIKE '%:\\\\Users\\\\Public\\\\%' ESCAPE '\\' OR CommandLine LIKE '%:\\\\Windows\\\\System32\\\\spool\\\\drivers\\\\color%' ESCAPE '\\' OR CommandLine LIKE '%:\\\\Windows\\\\System32\\\\Tasks\\_Migrated %' ESCAPE '\\' OR CommandLine LIKE '%:\\\\Windows\\\\Tasks\\\\%' ESCAPE '\\' OR CommandLine LIKE '%:\\\\Windows\\\\Temp\\\\%' ESCAPE '\\' OR CommandLine LIKE '%:\\\\Windows\\\\Tracing\\\\%' ESCAPE '\\' OR CommandLine LIKE '%\\\\AppData\\\\Local\\\\Temp\\\\%' ESCAPE '\\' OR CommandLine LIKE '%\\\\Downloads\\\\%' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\mstsc.exe' ESCAPE '\\' OR OriginalFileName='mstsc.exe') AND (CommandLine LIKE '%.rdp' ESCAPE '\\' OR CommandLine LIKE '%.rdp ' ESCAPE '\\' OR CommandLine LIKE '%.rdp\"' ESCAPE '\\' OR CommandLine LIKE '%.rdp\" ' ESCAPE '\\') AND (CommandLine LIKE '%:\\\\Users\\\\Public\\\\%' ESCAPE '\\' OR CommandLine LIKE '%:\\\\Windows\\\\System32\\\\spool\\\\drivers\\\\color%' ESCAPE '\\' OR CommandLine LIKE '%:\\\\Windows\\\\System32\\\\Tasks\\_Migrated %' ESCAPE '\\' OR CommandLine LIKE '%:\\\\Windows\\\\Tasks\\\\%' ESCAPE '\\' OR CommandLine LIKE '%:\\\\Windows\\\\Temp\\\\%' ESCAPE '\\' OR CommandLine LIKE '%:\\\\Windows\\\\Tracing\\\\%' ESCAPE '\\' OR CommandLine LIKE '%\\\\AppData\\\\Local\\\\Temp\\\\%' ESCAPE '\\' OR CommandLine LIKE '%\\\\Downloads\\\\%' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -80337,19 +80337,17 @@
     ],
     "description": "Unfixed method for UAC bypass from Windows 10. WSReset.exe file associated with the Windows Store. It will run a binary file contained in a low-privilege registry.",
     "eventid": [
-      12,
-      13,
-      14
+      13
     ],
     "falsepositives": [
       "Unknown"
     ],
-    "filename": "rules/windows/registry/registry_event/registry_event_bypass_via_wsreset.yml",
+    "filename": "rules/windows/registry/registry_set/registry_set_bypass_via_wsreset.yml",
     "id": "6ea3bf32-9680-422d-9f50-e90716b12a66",
     "level": "high",
     "license": "DRL-1.1",
     "logsource": {
-      "category": "registry_event",
+      "category": "registry_set",
       "product": "windows",
       "service": "sysmon"
     },
@@ -80360,7 +80358,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND ((EventID=12 OR EventID=13 OR EventID=14) AND TargetObject LIKE '%\\\\AppX82a6gwre4fdg3bt635tn5ctqjf8msdd2\\\\Shell\\\\open\\\\command' ESCAPE '\\')"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=13 AND TargetObject LIKE '%\\\\AppX82a6gwre4fdg3bt635tn5ctqjf8msdd2\\\\Shell\\\\open\\\\command\\\\(Default)' ESCAPE '\\')"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -81617,7 +81615,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (ParentImage LIKE '%\\\\msra.exe' ESCAPE '\\' AND ParentCommandLine LIKE '%msra.exe' ESCAPE '\\' AND (Image LIKE '%\\\\arp.exe' ESCAPE '\\' OR Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\net.exe' ESCAPE '\\' OR Image LIKE '%\\\\netstat.exe' ESCAPE '\\' OR Image LIKE '%\\\\nslookup.exe' ESCAPE '\\' OR Image LIKE '%\\\\route.exe' ESCAPE '\\' OR Image LIKE '%\\\\schtasks.exe' ESCAPE '\\' OR Image LIKE '%\\\\whoami.exe' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (ParentImage LIKE '%\\\\msra.exe' ESCAPE '\\' AND (ParentCommandLine LIKE '%msra.exe' ESCAPE '\\' OR ParentCommandLine LIKE '%msra.exe ' ESCAPE '\\' OR ParentCommandLine LIKE '%msra.exe\"' ESCAPE '\\' OR ParentCommandLine LIKE '%msra.exe\" ' ESCAPE '\\') AND (Image LIKE '%\\\\arp.exe' ESCAPE '\\' OR Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\net.exe' ESCAPE '\\' OR Image LIKE '%\\\\netstat.exe' ESCAPE '\\' OR Image LIKE '%\\\\nslookup.exe' ESCAPE '\\' OR Image LIKE '%\\\\route.exe' ESCAPE '\\' OR Image LIKE '%\\\\schtasks.exe' ESCAPE '\\' OR Image LIKE '%\\\\whoami.exe' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -83920,47 +83918,6 @@
     "title": "Potential CVE-2026-33829 Exploitation - Windows Snipping Tool Remote File Path URI"
   },
   {
-    "author": "Florian Roth (Nextron Systems)",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Detects UAC bypass method using Windows event viewer",
-    "eventid": [
-      13
-    ],
-    "falsepositives": [
-      "Unknown"
-    ],
-    "filename": "rules/windows/registry/registry_set/registry_set_uac_bypass_eventvwr.yml",
-    "id": "7c81fec3-1c1d-43b0-996a-46753041b1b6",
-    "level": "high",
-    "license": "DRL-1.1",
-    "logsource": {
-      "category": "registry_set",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "TargetObject"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=13 AND TargetObject LIKE '%\\\\mscfile\\\\shell\\\\open\\\\command' ESCAPE '\\')"
-    ],
-    "schema_version": 2,
-    "source": "sigmahq",
-    "source_table": "logs",
-    "status": "test",
-    "tags": [
-      "attack.privilege-escalation",
-      "attack.t1548.002",
-      "car.2019-04-001"
-    ],
-    "title": "UAC Bypass via Event Viewer"
-  },
-  {
     "author": "Nasreddine Bencherchali (Nextron Systems), MSTIC (idea)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -85162,7 +85119,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\regedit.exe' ESCAPE '\\' OR OriginalFileName='REGEDIT.EXE') AND (CommandLine LIKE '% -E %' ESCAPE '\\' OR CommandLine LIKE '% /E %' ESCAPE '\\' OR CommandLine LIKE '% \u2013E %' ESCAPE '\\' OR CommandLine LIKE '% \u2014E %' ESCAPE '\\' OR CommandLine LIKE '% \u2015E %' ESCAPE '\\') AND (CommandLine LIKE '%hklm%' ESCAPE '\\' OR CommandLine LIKE '%hkey\\_local\\_machine%' ESCAPE '\\') AND (CommandLine LIKE '%\\\\system' ESCAPE '\\' OR CommandLine LIKE '%\\\\sam' ESCAPE '\\' OR CommandLine LIKE '%\\\\security' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\regedit.exe' ESCAPE '\\' OR OriginalFileName='REGEDIT.EXE') AND (CommandLine LIKE '% -E %' ESCAPE '\\' OR CommandLine LIKE '% /E %' ESCAPE '\\' OR CommandLine LIKE '% \u2013E %' ESCAPE '\\' OR CommandLine LIKE '% \u2014E %' ESCAPE '\\' OR CommandLine LIKE '% \u2015E %' ESCAPE '\\') AND (CommandLine LIKE '%hklm%' ESCAPE '\\' OR CommandLine LIKE '%hkey\\_local\\_machine%' ESCAPE '\\') AND (CommandLine LIKE '%\\\\sam' ESCAPE '\\' OR CommandLine LIKE '%\\\\sam ' ESCAPE '\\' OR CommandLine LIKE '%\\\\sam\"' ESCAPE '\\' OR CommandLine LIKE '%\\\\sam\" ' ESCAPE '\\' OR CommandLine LIKE '%\\\\security' ESCAPE '\\' OR CommandLine LIKE '%\\\\security ' ESCAPE '\\' OR CommandLine LIKE '%\\\\security\"' ESCAPE '\\' OR CommandLine LIKE '%\\\\security\" ' ESCAPE '\\' OR CommandLine LIKE '%\\\\system' ESCAPE '\\' OR CommandLine LIKE '%\\\\system ' ESCAPE '\\' OR CommandLine LIKE '%\\\\system\"' ESCAPE '\\' OR CommandLine LIKE '%\\\\system\" ' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -94541,7 +94498,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((Image LIKE '%\\\\WerFault.exe' ESCAPE '\\' AND CommandLine LIKE '%WerFault.exe' ESCAPE '\\') OR (Image LIKE '%\\\\rundll32.exe' ESCAPE '\\' AND CommandLine LIKE '%rundll32.exe' ESCAPE '\\') OR (Image LIKE '%\\\\regsvcs.exe' ESCAPE '\\' AND CommandLine LIKE '%regsvcs.exe' ESCAPE '\\') OR (Image LIKE '%\\\\regasm.exe' ESCAPE '\\' AND CommandLine LIKE '%regasm.exe' ESCAPE '\\') OR (Image LIKE '%\\\\regsvr32.exe' ESCAPE '\\' AND CommandLine LIKE '%regsvr32.exe' ESCAPE '\\')) AND (NOT COALESCE(((ParentImage LIKE '%\\\\AppData\\\\Local\\\\Microsoft\\\\EdgeUpdate\\\\Install\\\\{%' ESCAPE '\\' AND Image LIKE '%\\\\rundll32.exe' ESCAPE '\\' AND CommandLine LIKE '%rundll32.exe' ESCAPE '\\') OR ((ParentImage LIKE '%\\\\AppData\\\\Local\\\\BraveSoftware\\\\Brave-Browser\\\\Application\\\\%' ESCAPE '\\' OR ParentImage LIKE '%\\\\AppData\\\\Local\\\\Google\\\\Chrome\\\\Application\\\\%' ESCAPE '\\') AND ParentImage LIKE '%\\\\Installer\\\\setup.exe' ESCAPE '\\' AND ParentCommandLine LIKE '%--uninstall %' ESCAPE '\\' AND Image LIKE '%\\\\rundll32.exe' ESCAPE '\\' AND CommandLine LIKE '%rundll32.exe' ESCAPE '\\')), 0))))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((Image LIKE '%\\\\WerFault.exe' ESCAPE '\\' AND (CommandLine LIKE '%WerFault.exe' ESCAPE '\\' OR CommandLine LIKE '%WerFault.exe ' ESCAPE '\\' OR CommandLine LIKE '%WerFault.exe\"' ESCAPE '\\' OR CommandLine LIKE '%WerFault.exe\" ' ESCAPE '\\')) OR (Image LIKE '%\\\\rundll32.exe' ESCAPE '\\' AND (CommandLine LIKE '%rundll32.exe' ESCAPE '\\' OR CommandLine LIKE '%rundll32.exe ' ESCAPE '\\' OR CommandLine LIKE '%rundll32.exe\"' ESCAPE '\\' OR CommandLine LIKE '%rundll32.exe\" ' ESCAPE '\\')) OR (Image LIKE '%\\\\regsvcs.exe' ESCAPE '\\' AND (CommandLine LIKE '%regsvcs.exe' ESCAPE '\\' OR CommandLine LIKE '%regsvcs.exe ' ESCAPE '\\' OR CommandLine LIKE '%regsvcs.exe\"' ESCAPE '\\' OR CommandLine LIKE '%regsvcs.exe\" ' ESCAPE '\\')) OR (Image LIKE '%\\\\regasm.exe' ESCAPE '\\' AND (CommandLine LIKE '%regasm.exe' ESCAPE '\\' OR CommandLine LIKE '%regasm.exe ' ESCAPE '\\' OR CommandLine LIKE '%regasm.exe\"' ESCAPE '\\' OR CommandLine LIKE '%regasm.exe\" ' ESCAPE '\\')) OR (Image LIKE '%\\\\regsvr32.exe' ESCAPE '\\' AND (CommandLine LIKE '%regsvr32.exe' ESCAPE '\\' OR CommandLine LIKE '%regsvr32.exe ' ESCAPE '\\' OR CommandLine LIKE '%regsvr32.exe\"' ESCAPE '\\' OR CommandLine LIKE '%regsvr32.exe\" ' ESCAPE '\\'))) AND (NOT COALESCE(((ParentImage LIKE '%\\\\AppData\\\\Local\\\\Microsoft\\\\EdgeUpdate\\\\Install\\\\{%' ESCAPE '\\' AND Image LIKE '%\\\\rundll32.exe' ESCAPE '\\' AND (CommandLine LIKE '%rundll32.exe' ESCAPE '\\' OR CommandLine LIKE '%rundll32.exe ' ESCAPE '\\' OR CommandLine LIKE '%rundll32.exe\"' ESCAPE '\\' OR CommandLine LIKE '%rundll32.exe\" ' ESCAPE '\\')) OR ((ParentImage LIKE '%\\\\AppData\\\\Local\\\\BraveSoftware\\\\Brave-Browser\\\\Application\\\\%' ESCAPE '\\' OR ParentImage LIKE '%\\\\AppData\\\\Local\\\\Google\\\\Chrome\\\\Application\\\\%' ESCAPE '\\') AND ParentImage LIKE '%\\\\Installer\\\\setup.exe' ESCAPE '\\' AND ParentCommandLine LIKE '%--uninstall %' ESCAPE '\\' AND Image LIKE '%\\\\rundll32.exe' ESCAPE '\\' AND (CommandLine LIKE '%rundll32.exe' ESCAPE '\\' OR CommandLine LIKE '%rundll32.exe ' ESCAPE '\\' OR CommandLine LIKE '%rundll32.exe\"' ESCAPE '\\' OR CommandLine LIKE '%rundll32.exe\" ' ESCAPE '\\'))), 0))))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -95976,7 +95933,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\rundll32.exe' ESCAPE '\\' OR OriginalFileName='RUNDLL32.EXE' OR (CommandLine LIKE '%rundll32.exe%' ESCAPE '\\' OR CommandLine LIKE '%rundll32 %' ESCAPE '\\')) AND (CommandLine LIKE '%.dll%' ESCAPE '\\' AND (CommandLine LIKE '% StartW' ESCAPE '\\' OR CommandLine LIKE '%,StartW' ESCAPE '\\'))))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\rundll32.exe' ESCAPE '\\' OR OriginalFileName='RUNDLL32.EXE' OR (CommandLine LIKE '%rundll32.exe%' ESCAPE '\\' OR CommandLine LIKE '%rundll32 %' ESCAPE '\\')) AND (CommandLine LIKE '%.dll%' ESCAPE '\\' AND (CommandLine LIKE '% StartW' ESCAPE '\\' OR CommandLine LIKE '% StartW\"' ESCAPE '\\' OR CommandLine LIKE '%,StartW' ESCAPE '\\' OR CommandLine LIKE '%,StartW\"' ESCAPE '\\'))))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -102599,7 +102556,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE (Channel='Microsoft-Windows-PowerShell/Operational' OR Channel='PowerShellCore/Operational') AND (EventID=4104 AND ScriptBlockText LIKE 'function Get-VMRemoteFXPhysicalVideoAdapter {%' ESCAPE '\\')"
+      "SELECT * FROM logs WHERE (Channel='Microsoft-Windows-PowerShell/Operational' OR Channel='PowerShellCore/Operational') AND (EventID=4104 AND ScriptBlockText LIKE '%function Get-VMRemoteFXPhysicalVideoAdapter {%' ESCAPE '\\')"
     ],
     "schema_version": 2,
     "source": "sigmahq",

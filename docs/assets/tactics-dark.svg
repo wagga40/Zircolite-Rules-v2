@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="504" viewBox="0 0 860 504" role="img" aria-labelledby="title desc">
 <title id="title">ATT&amp;CK tactics</title>
-<desc id="desc">Unique detections in rules_windows_all.json per tactic; a rule can have several. Reconnaissance: 14; Resource Development: 29; Initial Access: 150; Execution: 1,171; Persistence: 875; Privilege Escalation: 725; Defense Evasion: 290; Defense Impairment: 343; Stealth: 933; Credential Access: 473; Discovery: 224; Lateral Movement: 242; Collection: 93; Command and Control: 946; Exfiltration: 69; Impact: 116; (no tactic tag): 364.</desc>
+<desc id="desc">Unique detections in rules_windows_all.json per tactic; a rule can have several. Reconnaissance: 14; Resource Development: 29; Initial Access: 150; Execution: 1,171; Persistence: 875; Privilege Escalation: 724; Defense Evasion: 290; Defense Impairment: 343; Stealth: 933; Credential Access: 473; Discovery: 224; Lateral Movement: 242; Collection: 93; Command and Control: 946; Exfiltration: 69; Impact: 116; (no tactic tag): 365.</desc>
 <style>
 text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0efec; }
 .secondary { fill: #c3c2b7; }
@@ -37,8 +37,8 @@ text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans
 <path class="grow" style="animation-delay:300ms" fill="#3987e5" d="M224.0 178.0H641.4Q645.4 178.0 645.4 182.0V188.0Q645.4 192.0 641.4 192.0H224.0Z"/>
 <text class="fade secondary" style="animation-delay:880ms" x="653.4" y="189" font-size="12">875</text>
 <text x="214" y="213" font-size="12" text-anchor="end" class="secondary">Privilege Escalation</text>
-<path class="grow" style="animation-delay:345ms" fill="#3987e5" d="M224.0 202.0H569.2Q573.2 202.0 573.2 206.0V212.0Q573.2 216.0 569.2 216.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:925ms" x="581.2" y="213" font-size="12">725</text>
+<path class="grow" style="animation-delay:345ms" fill="#3987e5" d="M224.0 202.0H568.7Q572.7 202.0 572.7 206.0V212.0Q572.7 216.0 568.7 216.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:925ms" x="580.7" y="213" font-size="12">724</text>
 <text x="214" y="237" font-size="12" text-anchor="end" class="secondary">Defense Evasion</text>
 <path class="grow" style="animation-delay:390ms" fill="#3987e5" d="M224.0 226.0H359.7Q363.7 226.0 363.7 230.0V236.0Q363.7 240.0 359.7 240.0H224.0Z"/>
 <text class="fade secondary" style="animation-delay:970ms" x="371.7" y="237" font-size="12">290</text>
@@ -70,6 +70,6 @@ text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans
 <path class="grow" style="animation-delay:795ms" fill="#3987e5" d="M224.0 442.0H275.9Q279.9 442.0 279.9 446.0V452.0Q279.9 456.0 275.9 456.0H224.0Z"/>
 <text class="fade secondary" style="animation-delay:1375ms" x="287.9" y="453" font-size="12">116</text>
 <text x="214" y="477" font-size="12" text-anchor="end" class="secondary">(no tactic tag)</text>
-<path class="grow" style="animation-delay:840ms" fill="#898781" d="M224.0 466.0H395.3Q399.3 466.0 399.3 470.0V476.0Q399.3 480.0 395.3 480.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1420ms" x="407.3" y="477" font-size="12">364</text>
+<path class="grow" style="animation-delay:840ms" fill="#898781" d="M224.0 466.0H395.8Q399.8 466.0 399.8 470.0V476.0Q399.8 480.0 395.8 480.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1420ms" x="407.8" y="477" font-size="12">365</text>
 </svg>

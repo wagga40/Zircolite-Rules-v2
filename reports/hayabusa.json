@@ -1,7 +1,7 @@
 {
   "artifacts": {
     "experimental/rules_hayabusa_windows_native_correlation.json": 3,
-    "rules_hayabusa_windows_native.json": 189
+    "rules_hayabusa_windows_native.json": 190
   },
   "exclusions": [
     {
@@ -47,15 +47,15 @@
     }
   ],
   "ignored": [],
-  "input_documents": 200,
+  "input_documents": 201,
   "official_baseline": {
     "artifacts": {
-      "rules_linux.json": "cbbd52ea1e091f7410f874691b2f9849f2509e478c0aa4b44823cb69f5e2fb89",
-      "rules_windows_generic.json": "ddfeeb63d082b10fb7c3f7ca8647d789231fac3189ac56986459291c93bc7ef5",
-      "rules_windows_sysmon.json": "996ed0380fc45995387487683bcc09c50e293e615e13a707739fe4cb3ca9cfdb"
+      "rules_linux.json": "e77a767f3974683ed84df598fa2afa9224ebc06e4c82eebe51e4836f50491898",
+      "rules_windows_generic.json": "57001cde89f7c7ac5e4cc0237ef46aab6ccf6d9ad9945e90746d73a0ddba3956",
+      "rules_windows_sysmon.json": "4c87a72cc928f2569b439a13c42ab08dbdb77df167948ec4e00d40637b903978"
     },
     "repository": "SigmaHQ/sigma",
-    "revision": "89d7fbec8e1702391a9ac36a685b9afacecd22f3"
+    "revision": "76e3698604b4a183c12c8f358bd106b099cc4fda"
   },
   "official_duplicates_removed": {
     "native/correlations": 0,
@@ -63,10 +63,10 @@
   },
   "profiles": {
     "native": {
-      "converted": 195,
+      "converted": 196,
       "correlations": 3,
-      "eligible": 195,
-      "events": 189,
+      "eligible": 196,
+      "events": 190,
       "reference_only": 3
     }
   },
@@ -259,6 +259,13 @@
       "id": "73be1519-4648-4ed7-b305-605504afc242",
       "path": "hayabusa/builtin/PowerShell_Op/PwSh_4104_Med_ScriptblockLog_PotentiallyMalicious.yml",
       "sha256": "e064d57d1c87777e95a9a2c45aa03cfb740a99704fd07b71a667ccba9541d25e"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "2d340eee-63bd-4d30-8925-46f895c62889",
+      "path": "hayabusa/builtin/SMBServer_Security/SMBServer_551_Info_SessionAuthFailure.yml",
+      "sha256": "6abfaa00c8f2883410bc68c4a3defbc74a746a6976751e242795b6909f5e7d85"
     },
     {
       "adaptations": {},
@@ -2407,7 +2414,7 @@
     }
   ],
   "repository": "Yamato-Security/hayabusa-rules",
-  "revision": "c12b7210cf14c6ad0dd5b437f368e7e22ff53c68",
+  "revision": "8364fa3e66b3dd9bd140446617100c988e91ff7b",
   "source": "hayabusa",
   "status": "validated",
   "tools": {

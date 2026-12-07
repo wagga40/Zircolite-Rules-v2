@@ -1,9 +1,9 @@
 {
   "artifacts": {
     "rules_linux.json": 217,
-    "rules_windows_generic.json": 2280,
-    "rules_windows_merged.json": 4529,
-    "rules_windows_sysmon.json": 2844
+    "rules_windows_generic.json": 2279,
+    "rules_windows_merged.json": 4527,
+    "rules_windows_sysmon.json": 2843
   },
   "exclusions": [
     {
@@ -3175,7 +3175,7 @@
       "path": "rules/linux/process_creation/proc_creation_lnx_base64_execution.yml",
       "profile": "sysmon",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "db0b1d5baeeaf03db7f79595ab28cf3db17f1b50a083af8f37b2595a498a18b4"
+      "sha256": "a279b786c5365bddd8c3faf57083ef615cb9bef9a32699c2fa2b63edde4c5f1e"
     },
     {
       "document": "0",
@@ -3504,7 +3504,7 @@
       "path": "rules/linux/process_creation/proc_creation_lnx_local_account.yml",
       "profile": "sysmon",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "004588f73d3fc89ce59388898041f6a079dfcb74ceb9be8f79c0a479ce13c269"
+      "sha256": "987684412a8beb07090c7803330d97c3d5deace1650a8b87a527c9e3af89b75b"
     },
     {
       "document": "0",
@@ -3854,7 +3854,7 @@
       "path": "rules/linux/process_creation/proc_creation_lnx_susp_pipe_shell.yml",
       "profile": "sysmon",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "17d916982510283f336fd2d98bb8d2f81bbdfcdbbcaaf5abb26fbd4c9193eaad"
+      "sha256": "bcf911789397ee9b65198829381ae0651c2aa962a494722687bfc60760ec6ed0"
     },
     {
       "document": "0",
@@ -3882,7 +3882,7 @@
       "path": "rules/linux/process_creation/proc_creation_lnx_susp_sensitive_file_access.yml",
       "profile": "sysmon",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "81b82185eded25b7587cd200e8014457b08b061de8ddb27e48af72de078240c0"
+      "sha256": "6d87a920a5d186cf618118aa4e074735901aef1f7f475ed1194f884da6258403"
     },
     {
       "document": "0",
@@ -9587,7 +9587,7 @@
       "path": "rules/linux/process_creation/proc_creation_lnx_base64_execution.yml",
       "profile": "generic",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "db0b1d5baeeaf03db7f79595ab28cf3db17f1b50a083af8f37b2595a498a18b4"
+      "sha256": "a279b786c5365bddd8c3faf57083ef615cb9bef9a32699c2fa2b63edde4c5f1e"
     },
     {
       "document": "0",
@@ -9916,7 +9916,7 @@
       "path": "rules/linux/process_creation/proc_creation_lnx_local_account.yml",
       "profile": "generic",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "004588f73d3fc89ce59388898041f6a079dfcb74ceb9be8f79c0a479ce13c269"
+      "sha256": "987684412a8beb07090c7803330d97c3d5deace1650a8b87a527c9e3af89b75b"
     },
     {
       "document": "0",
@@ -10266,7 +10266,7 @@
       "path": "rules/linux/process_creation/proc_creation_lnx_susp_pipe_shell.yml",
       "profile": "generic",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "17d916982510283f336fd2d98bb8d2f81bbdfcdbbcaaf5abb26fbd4c9193eaad"
+      "sha256": "bcf911789397ee9b65198829381ae0651c2aa962a494722687bfc60760ec6ed0"
     },
     {
       "document": "0",
@@ -10294,7 +10294,7 @@
       "path": "rules/linux/process_creation/proc_creation_lnx_susp_sensitive_file_access.yml",
       "profile": "generic",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "81b82185eded25b7587cd200e8014457b08b061de8ddb27e48af72de078240c0"
+      "sha256": "6d87a920a5d186cf618118aa4e074735901aef1f7f475ed1194f884da6258403"
     },
     {
       "document": "0",
@@ -12653,7 +12653,7 @@
       "path": "rules/windows/file/file_event/file_event_win_powershell_drop_binary_or_script.yml",
       "profile": "generic",
       "reason": "no mapping for logsource in this profile",
-      "sha256": "a575eb564a1c855740648220b84209d7dc1a01896cb70d12b21f0392bdd84d5a"
+      "sha256": "32af38e27fefd78f93209afbbad0f98e08c668cedd1e2a8f67a80bf1bfc41dd6"
     },
     {
       "document": "0",
@@ -14690,7 +14690,7 @@
       "path": "rules/windows/registry/registry_delete/registry_delete_runmru.yml",
       "profile": "generic",
       "reason": "no mapping for logsource in this profile",
-      "sha256": "000b18b054e56e5a37a0b44c12a21cae8f931ae59481e18c04c5c015fa852f55"
+      "sha256": "b70c79cd847f0f04e763df47a3d48e3fb6012baa3eea9bcc7895755818ff29a2"
     },
     {
       "document": "0",
@@ -23755,7 +23755,7 @@
       "path": "rules/windows/file/file_event/file_event_win_powershell_drop_binary_or_script.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "a575eb564a1c855740648220b84209d7dc1a01896cb70d12b21f0392bdd84d5a"
+      "sha256": "32af38e27fefd78f93209afbbad0f98e08c668cedd1e2a8f67a80bf1bfc41dd6"
     },
     {
       "document": "0",
@@ -26492,7 +26492,7 @@
       "path": "rules/windows/powershell/powershell_script/posh_ps_remotefxvgpudisablement_abuse.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "653f1056b116014021db055660a91414ec1fa249f1aca176a0fcb3d7bf3ffca6"
+      "sha256": "f9fef39c07af1622be333147943d7f6491708bcd330cf9c3dd93d3fb34ab5469"
     },
     {
       "document": "0",
@@ -27997,7 +27997,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_control_panel_item.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "1f82f3a61f2175cb5db931deff6fe461b91d9101c2373d6775612dcd0ef77fc6"
+      "sha256": "ff8f3907a76bf3f347aa1ca8e3861230e3b1cc60045ed54d92204a036902e99b"
     },
     {
       "document": "0",
@@ -28088,7 +28088,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_curl_download_susp_file_sharing_domains.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "bb2008517e6e094a816c4ce1d3ffa8fa30436667c2195c3a1545cb60460976cd"
+      "sha256": "2542aad3f1bb72cce9d3c2f3bf15977062f978640d583a4f4df176ca1da3e8de"
     },
     {
       "document": "0",
@@ -28781,7 +28781,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_hktl_cobaltstrike_load_by_rundll32.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "11843d4082e5a994891f49f7dab315aadd084f536bf53f19313f3ef76ca6cbad"
+      "sha256": "4c49726352d1ada51bfe029de81fd01b8bf841855803e9176a06f0a3ddd84ea2"
     },
     {
       "document": "0",
@@ -30244,7 +30244,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_msra_process_injection.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "bf0374a75e52d4dd6b415f009afc3c914132349ec17c99403b0dddab01245c1c"
+      "sha256": "def87d845f7a73b0d33c5046b775d871801395ae3e7e82e41dcdbb14323d3816"
     },
     {
       "document": "0",
@@ -30300,7 +30300,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_mstsc_run_local_rdp_file_susp_location.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "681f4be280bed39e89566513c09c54d6ad4901acfaa9e91af903857ca356e945"
+      "sha256": "170ff8bff2d146ead357af91da969521681bb6842fd6531c5f1ea77ad0bb2ede"
     },
     {
       "document": "0",
@@ -32183,7 +32183,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_regedit_export_critical_keys.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "8581608489df59f28b74c0840640ea86c1bafe95bcba9077686c538cb27b0685"
+      "sha256": "1916a29a06888b0b3f16f18ccceecf246d93daf72b8b7c016acdd8c9cfea5c48"
     },
     {
       "document": "0",
@@ -32372,7 +32372,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_regsvr32_susp_extensions.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "693f3830d04b938e7526538436531dd98c71c2766c09701e04f0fd9dc73d5ef2"
+      "sha256": "64581ddc0be6f763dd249e13c6d1faf5dea83867eb70bb5b0b8c6946a28085df"
     },
     {
       "document": "0",
@@ -33569,7 +33569,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_susp_bad_opsec_sacrificial_processes.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "8b36d6678fc7664001bc6da7a008cf0602966e4f005c13e5234f932d979b62fb"
+      "sha256": "816b337133dc3504993f1937dd28da331e32cf97b46090f41451fd81e038a031"
     },
     {
       "document": "0",
@@ -34269,7 +34269,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "ef11ccdb615222468d53b68b9f8b27ce3638e4704ac95c099747967565d04fa9"
+      "sha256": "32ab4d86216c90b8842d08f4fbf94c617e248f1604600f3b4e03744eee0a955d"
     },
     {
       "document": "0",
@@ -35515,7 +35515,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_wuauclt_no_cli_flags_execution.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "c0b388ad4c104d12647e53c9801e5de6bfeb144b3863342b063db09a4659e9dd"
+      "sha256": "aaf2021b8d347c30beb216a6600493c1d7177d9d29213c3f68ebbf94e5a24748"
     },
     {
       "document": "0",
@@ -35627,7 +35627,7 @@
       "path": "rules/windows/registry/registry_delete/registry_delete_runmru.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "000b18b054e56e5a37a0b44c12a21cae8f931ae59481e18c04c5c015fa852f55"
+      "sha256": "b70c79cd847f0f04e763df47a3d48e3fb6012baa3eea9bcc7895755818ff29a2"
     },
     {
       "document": "0",
@@ -35649,13 +35649,6 @@
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
       "sha256": "428895c6a5d104390fb656e4e028f1e02a9100b04243e6cbb54bd5bd1964a115"
-    },
-    {
-      "document": "0",
-      "path": "rules/windows/registry/registry_event/registry_event_bypass_via_wsreset.yml",
-      "profile": "linux",
-      "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "0973debdaf9e041057bbdc8ba23ca92bc24cfe535640ffd03e54f94a5df4d698"
     },
     {
       "document": "0",
@@ -36047,7 +36040,7 @@
       "path": "rules/windows/registry/registry_set/registry_set_bypass_uac_using_eventviewer.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "97a4cce4079c31eff87fe56e16c2a52dd1f485255d2d334ee753cde5aae9b1dc"
+      "sha256": "a2fbc3b7f0703cc5c491a30fa5c0f64e27ca9244565bab133f6cf9beae27ef50"
     },
     {
       "document": "0",
@@ -36055,6 +36048,13 @@
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
       "sha256": "386537e994c7b7e39172cc0bf7083cb6c6050e88011379adad6d9ba1b2b388ed"
+    },
+    {
+      "document": "0",
+      "path": "rules/windows/registry/registry_set/registry_set_bypass_via_wsreset.yml",
+      "profile": "linux",
+      "reason": "logsource product 'windows' is outside this profile",
+      "sha256": "a0fbcfc0cc3a92adcf30074d44cc7f85fff30b45cd0ef166bdf6e4903166e2ad"
     },
     {
       "document": "0",
@@ -37196,13 +37196,6 @@
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
       "sha256": "47b79ef6fa3b9260e49667e2966cd96fd5107113f48cffd4632afac7fd5a19fd"
-    },
-    {
-      "document": "0",
-      "path": "rules/windows/registry/registry_set/registry_set_uac_bypass_eventvwr.yml",
-      "profile": "linux",
-      "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "779d72db3880e0df2948eb43aff2c560524856d7feb03268e5ba96813af4ea50"
     },
     {
       "document": "0",
@@ -42142,7 +42135,7 @@
     }
   ],
   "ignored": [],
-  "input_documents": 3779,
+  "input_documents": 3778,
   "official_duplicates_removed": {
     "generic/correlations": 0,
     "generic/events": 0,
@@ -42153,10 +42146,10 @@
   },
   "profiles": {
     "generic": {
-      "converted": 2280,
+      "converted": 2279,
       "correlations": 0,
-      "eligible": 2309,
-      "events": 2280,
+      "eligible": 2308,
+      "events": 2279,
       "reference_only": 0
     },
     "linux": {
@@ -42167,10 +42160,10 @@
       "reference_only": 0
     },
     "sysmon": {
-      "converted": 2844,
+      "converted": 2843,
       "correlations": 0,
-      "eligible": 2863,
-      "events": 2844,
+      "eligible": 2862,
+      "events": 2843,
       "reference_only": 0
     }
   },
@@ -45344,7 +45337,7 @@
       "document": "0",
       "id": "ba592c6d-6888-43c3-b8c6-689b8fe47337",
       "path": "rules/linux/process_creation/proc_creation_lnx_base64_execution.yml",
-      "sha256": "db0b1d5baeeaf03db7f79595ab28cf3db17f1b50a083af8f37b2595a498a18b4"
+      "sha256": "a279b786c5365bddd8c3faf57083ef615cb9bef9a32699c2fa2b63edde4c5f1e"
     },
     {
       "adaptations": {},
@@ -45673,7 +45666,7 @@
       "document": "0",
       "id": "b45e3d6f-42c6-47d8-a478-df6bd6cf534c",
       "path": "rules/linux/process_creation/proc_creation_lnx_local_account.yml",
-      "sha256": "004588f73d3fc89ce59388898041f6a079dfcb74ceb9be8f79c0a479ce13c269"
+      "sha256": "987684412a8beb07090c7803330d97c3d5deace1650a8b87a527c9e3af89b75b"
     },
     {
       "adaptations": {},
@@ -46023,7 +46016,7 @@
       "document": "0",
       "id": "880973f3-9708-491c-a77b-2a35a1921158",
       "path": "rules/linux/process_creation/proc_creation_lnx_susp_pipe_shell.yml",
-      "sha256": "17d916982510283f336fd2d98bb8d2f81bbdfcdbbcaaf5abb26fbd4c9193eaad"
+      "sha256": "bcf911789397ee9b65198829381ae0651c2aa962a494722687bfc60760ec6ed0"
     },
     {
       "adaptations": {},
@@ -46051,7 +46044,7 @@
       "document": "0",
       "id": "86157017-c2b1-4d4a-8c33-93b8e67e4af4",
       "path": "rules/linux/process_creation/proc_creation_lnx_susp_sensitive_file_access.yml",
-      "sha256": "81b82185eded25b7587cd200e8014457b08b061de8ddb27e48af72de078240c0"
+      "sha256": "6d87a920a5d186cf618118aa4e074735901aef1f7f475ed1194f884da6258403"
     },
     {
       "adaptations": {},
@@ -50699,7 +50692,7 @@
       "document": "0",
       "id": "7047d730-036f-4f40-b9d8-1c63e36d5e62",
       "path": "rules/windows/file/file_event/file_event_win_powershell_drop_binary_or_script.yml",
-      "sha256": "a575eb564a1c855740648220b84209d7dc1a01896cb70d12b21f0392bdd84d5a"
+      "sha256": "32af38e27fefd78f93209afbbad0f98e08c668cedd1e2a8f67a80bf1bfc41dd6"
     },
     {
       "adaptations": {},
@@ -53436,7 +53429,7 @@
       "document": "0",
       "id": "cacef8fc-9d3d-41f7-956d-455c6e881bc5",
       "path": "rules/windows/powershell/powershell_script/posh_ps_remotefxvgpudisablement_abuse.yml",
-      "sha256": "653f1056b116014021db055660a91414ec1fa249f1aca176a0fcb3d7bf3ffca6"
+      "sha256": "f9fef39c07af1622be333147943d7f6491708bcd330cf9c3dd93d3fb34ab5469"
     },
     {
       "adaptations": {},
@@ -54941,7 +54934,7 @@
       "document": "0",
       "id": "0ba863e6-def5-4e50-9cea-4dd8c7dc46a4",
       "path": "rules/windows/process_creation/proc_creation_win_control_panel_item.yml",
-      "sha256": "1f82f3a61f2175cb5db931deff6fe461b91d9101c2373d6775612dcd0ef77fc6"
+      "sha256": "ff8f3907a76bf3f347aa1ca8e3861230e3b1cc60045ed54d92204a036902e99b"
     },
     {
       "adaptations": {},
@@ -55032,7 +55025,7 @@
       "document": "0",
       "id": "56454143-524f-49fb-b1c6-3fb8b1ad41fb",
       "path": "rules/windows/process_creation/proc_creation_win_curl_download_susp_file_sharing_domains.yml",
-      "sha256": "bb2008517e6e094a816c4ce1d3ffa8fa30436667c2195c3a1545cb60460976cd"
+      "sha256": "2542aad3f1bb72cce9d3c2f3bf15977062f978640d583a4f4df176ca1da3e8de"
     },
     {
       "adaptations": {},
@@ -55725,7 +55718,7 @@
       "document": "0",
       "id": "ae9c6a7c-9521-42a6-915e-5aaa8689d529",
       "path": "rules/windows/process_creation/proc_creation_win_hktl_cobaltstrike_load_by_rundll32.yml",
-      "sha256": "11843d4082e5a994891f49f7dab315aadd084f536bf53f19313f3ef76ca6cbad"
+      "sha256": "4c49726352d1ada51bfe029de81fd01b8bf841855803e9176a06f0a3ddd84ea2"
     },
     {
       "adaptations": {},
@@ -57188,7 +57181,7 @@
       "document": "0",
       "id": "744a188b-0415-4792-896f-11ddb0588dbc",
       "path": "rules/windows/process_creation/proc_creation_win_msra_process_injection.yml",
-      "sha256": "bf0374a75e52d4dd6b415f009afc3c914132349ec17c99403b0dddab01245c1c"
+      "sha256": "def87d845f7a73b0d33c5046b775d871801395ae3e7e82e41dcdbb14323d3816"
     },
     {
       "adaptations": {},
@@ -57244,7 +57237,7 @@
       "document": "0",
       "id": "6e22722b-dfb1-4508-a911-49ac840b40f8",
       "path": "rules/windows/process_creation/proc_creation_win_mstsc_run_local_rdp_file_susp_location.yml",
-      "sha256": "681f4be280bed39e89566513c09c54d6ad4901acfaa9e91af903857ca356e945"
+      "sha256": "170ff8bff2d146ead357af91da969521681bb6842fd6531c5f1ea77ad0bb2ede"
     },
     {
       "adaptations": {},
@@ -59127,7 +59120,7 @@
       "document": "0",
       "id": "82880171-b475-4201-b811-e9c826cd5eaa",
       "path": "rules/windows/process_creation/proc_creation_win_regedit_export_critical_keys.yml",
-      "sha256": "8581608489df59f28b74c0840640ea86c1bafe95bcba9077686c538cb27b0685"
+      "sha256": "1916a29a06888b0b3f16f18ccceecf246d93daf72b8b7c016acdd8c9cfea5c48"
     },
     {
       "adaptations": {},
@@ -59316,7 +59309,7 @@
       "document": "0",
       "id": "089fc3d2-71e8-4763-a8a5-c97fbb0a403e",
       "path": "rules/windows/process_creation/proc_creation_win_regsvr32_susp_extensions.yml",
-      "sha256": "693f3830d04b938e7526538436531dd98c71c2766c09701e04f0fd9dc73d5ef2"
+      "sha256": "64581ddc0be6f763dd249e13c6d1faf5dea83867eb70bb5b0b8c6946a28085df"
     },
     {
       "adaptations": {},
@@ -60513,7 +60506,7 @@
       "document": "0",
       "id": "a7c3d773-caef-227e-a7e7-c2f13c622329",
       "path": "rules/windows/process_creation/proc_creation_win_susp_bad_opsec_sacrificial_processes.yml",
-      "sha256": "8b36d6678fc7664001bc6da7a008cf0602966e4f005c13e5234f932d979b62fb"
+      "sha256": "816b337133dc3504993f1937dd28da331e32cf97b46090f41451fd81e038a031"
     },
     {
       "adaptations": {},
@@ -61213,7 +61206,7 @@
       "document": "0",
       "id": "16c37b52-b141-42a5-a3ea-bbe098444397",
       "path": "rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.yml",
-      "sha256": "ef11ccdb615222468d53b68b9f8b27ce3638e4704ac95c099747967565d04fa9"
+      "sha256": "32ab4d86216c90b8842d08f4fbf94c617e248f1604600f3b4e03744eee0a955d"
     },
     {
       "adaptations": {},
@@ -62459,7 +62452,7 @@
       "document": "0",
       "id": "52d097e2-063e-4c9c-8fbb-855c8948d135",
       "path": "rules/windows/process_creation/proc_creation_win_wuauclt_no_cli_flags_execution.yml",
-      "sha256": "c0b388ad4c104d12647e53c9801e5de6bfeb144b3863342b063db09a4659e9dd"
+      "sha256": "aaf2021b8d347c30beb216a6600493c1d7177d9d29213c3f68ebbf94e5a24748"
     },
     {
       "adaptations": {},
@@ -62571,7 +62564,7 @@
       "document": "0",
       "id": "3a9b8c1e-5b2e-4f7a-9d1c-2a7f3b6e1c55",
       "path": "rules/windows/registry/registry_delete/registry_delete_runmru.yml",
-      "sha256": "000b18b054e56e5a37a0b44c12a21cae8f931ae59481e18c04c5c015fa852f55"
+      "sha256": "b70c79cd847f0f04e763df47a3d48e3fb6012baa3eea9bcc7895755818ff29a2"
     },
     {
       "adaptations": {},
@@ -62593,13 +62586,6 @@
       "id": "460479f3-80b7-42da-9c43-2cc1d54dbccd",
       "path": "rules/windows/registry/registry_event/registry_event_add_local_hidden_user.yml",
       "sha256": "428895c6a5d104390fb656e4e028f1e02a9100b04243e6cbb54bd5bd1964a115"
-    },
-    {
-      "adaptations": {},
-      "document": "0",
-      "id": "6ea3bf32-9680-422d-9f50-e90716b12a66",
-      "path": "rules/windows/registry/registry_event/registry_event_bypass_via_wsreset.yml",
-      "sha256": "0973debdaf9e041057bbdc8ba23ca92bc24cfe535640ffd03e54f94a5df4d698"
     },
     {
       "adaptations": {},
@@ -62991,7 +62977,7 @@
       "document": "0",
       "id": "674202d0-b22a-4af4-ae5f-2eda1f3da1af",
       "path": "rules/windows/registry/registry_set/registry_set_bypass_uac_using_eventviewer.yml",
-      "sha256": "97a4cce4079c31eff87fe56e16c2a52dd1f485255d2d334ee753cde5aae9b1dc"
+      "sha256": "a2fbc3b7f0703cc5c491a30fa5c0f64e27ca9244565bab133f6cf9beae27ef50"
     },
     {
       "adaptations": {},
@@ -62999,6 +62985,13 @@
       "id": "724ea201-6514-4f38-9739-e5973c34f49a",
       "path": "rules/windows/registry/registry_set/registry_set_bypass_uac_using_silentcleanup_task.yml",
       "sha256": "386537e994c7b7e39172cc0bf7083cb6c6050e88011379adad6d9ba1b2b388ed"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "6ea3bf32-9680-422d-9f50-e90716b12a66",
+      "path": "rules/windows/registry/registry_set/registry_set_bypass_via_wsreset.yml",
+      "sha256": "a0fbcfc0cc3a92adcf30074d44cc7f85fff30b45cd0ef166bdf6e4903166e2ad"
     },
     {
       "adaptations": {},
@@ -64140,13 +64133,6 @@
       "id": "b110ebaf-697f-4da1-afd5-b536fa27a2c1",
       "path": "rules/windows/registry/registry_set/registry_set_turn_on_dev_features.yml",
       "sha256": "47b79ef6fa3b9260e49667e2966cd96fd5107113f48cffd4632afac7fd5a19fd"
-    },
-    {
-      "adaptations": {},
-      "document": "0",
-      "id": "7c81fec3-1c1d-43b0-996a-46753041b1b6",
-      "path": "rules/windows/registry/registry_set/registry_set_uac_bypass_eventvwr.yml",
-      "sha256": "779d72db3880e0df2948eb43aff2c560524856d7feb03268e5ba96813af4ea50"
     },
     {
       "adaptations": {},
@@ -68630,7 +68616,7 @@
     }
   ],
   "repository": "SigmaHQ/sigma",
-  "revision": "89d7fbec8e1702391a9ac36a685b9afacecd22f3",
+  "revision": "76e3698604b4a183c12c8f358bd106b099cc4fda",
   "source": "sigmahq",
   "status": "validated",
   "tools": {

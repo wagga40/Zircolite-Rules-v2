@@ -5139,12 +5139,12 @@
   "input_documents": 325,
   "official_baseline": {
     "artifacts": {
-      "rules_linux.json": "cbbd52ea1e091f7410f874691b2f9849f2509e478c0aa4b44823cb69f5e2fb89",
-      "rules_windows_generic.json": "ddfeeb63d082b10fb7c3f7ca8647d789231fac3189ac56986459291c93bc7ef5",
-      "rules_windows_sysmon.json": "996ed0380fc45995387487683bcc09c50e293e615e13a707739fe4cb3ca9cfdb"
+      "rules_linux.json": "e77a767f3974683ed84df598fa2afa9224ebc06e4c82eebe51e4836f50491898",
+      "rules_windows_generic.json": "57001cde89f7c7ac5e4cc0237ef46aab6ccf6d9ad9945e90746d73a0ddba3956",
+      "rules_windows_sysmon.json": "4c87a72cc928f2569b439a13c42ab08dbdb77df167948ec4e00d40637b903978"
     },
     "repository": "SigmaHQ/sigma",
-    "revision": "89d7fbec8e1702391a9ac36a685b9afacecd22f3"
+    "revision": "76e3698604b4a183c12c8f358bd106b099cc4fda"
   },
   "official_duplicates_removed": {
     "generic/correlations": 0,

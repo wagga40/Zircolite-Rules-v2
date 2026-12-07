@@ -1,8 +1,8 @@
 {
   "deduplication": "Same ID and SQL; prefer SigmaHQ, then source name order. Distinct SQL variants remain.",
   "duplicates_removed": 0,
-  "entries": 7677,
-  "input_entries": 7677,
+  "entries": 7676,
+  "input_entries": 7676,
   "inputs": {
     "adpack": {
       "artifacts": {
@@ -33,11 +33,11 @@
     },
     "hayabusa": {
       "artifacts": {
-        "rules_hayabusa_windows_native.json": "9dd750071dcdc920d4defbdcee141765c3f97d664e9cf131c78250ce49e0813a"
+        "rules_hayabusa_windows_native.json": "602b837113802b80731f6dd70fbeffd55dec93467fa7d1660a6dba0332e840c0"
       },
       "license": "DRL-1.1",
       "repository": "Yamato-Security/hayabusa-rules",
-      "revision": "c12b7210cf14c6ad0dd5b437f368e7e22ff53c68",
+      "revision": "8364fa3e66b3dd9bd140446617100c988e91ff7b",
       "status": "current"
     },
     "huntress": {
@@ -105,11 +105,11 @@
     },
     "sigmahq": {
       "artifacts": {
-        "rules_windows_merged.json": "10729ffa27d42d2f548911255010d11c72815014cf2b37e2d7332c3b98a3e2d7"
+        "rules_windows_merged.json": "8b810810da68d315bad77164aaaa36837fdb82d8a3010c06dd5e1e2e10f5383d"
       },
       "license": "DRL-1.1",
       "repository": "SigmaHQ/sigma",
-      "revision": "89d7fbec8e1702391a9ac36a685b9afacecd22f3",
+      "revision": "76e3698604b4a183c12c8f358bd106b099cc4fda",
       "status": "current"
     },
     "tsale": {
