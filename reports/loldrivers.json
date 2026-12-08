@@ -9,11 +9,11 @@
   "official_baseline": {
     "artifacts": {
       "rules_linux.json": "e77a767f3974683ed84df598fa2afa9224ebc06e4c82eebe51e4836f50491898",
-      "rules_windows_generic.json": "57001cde89f7c7ac5e4cc0237ef46aab6ccf6d9ad9945e90746d73a0ddba3956",
-      "rules_windows_sysmon.json": "4c87a72cc928f2569b439a13c42ab08dbdb77df167948ec4e00d40637b903978"
+      "rules_windows_generic.json": "e3a4f03a781a14fa50568af034d5d6902b482676ecb838a00641f9b3576880db",
+      "rules_windows_sysmon.json": "d5e6f8fb20c2e5dd3916d1a12674044648f1ba1ecd8a468121ca4a1aca747857"
     },
     "repository": "SigmaHQ/sigma",
-    "revision": "76e3698604b4a183c12c8f358bd106b099cc4fda"
+    "revision": "06c6890432a01ba6112b448642308ac0e52696d9"
   },
   "official_duplicates_removed": {
     "sysmon/correlations": 0,
@@ -55,7 +55,7 @@
       "document": "0",
       "id": "f964d53c-914e-50cd-b05f-793f557e355b",
       "path": "detections/sigma/driver_load_win_vuln_drivers.yml",
-      "sha256": "8d9602d1a75f4fbec76d077ad26893b9ff828b0ff986c05da8de436cc80ff3b6"
+      "sha256": "4897972fe999e49a298cd1c94e13d40cec9468a9082607239fee332eee8114c8"
     },
     {
       "adaptations": {},
@@ -69,11 +69,11 @@
       "document": "0",
       "id": "2a0370e3-be75-568d-bcb1-efaeef72e433",
       "path": "detections/sigma/driver_load_win_vuln_drivers_names.yml",
-      "sha256": "dde08e5a6bafffc28ebebbf95bffb0c38cfbf11568262a85187d7dc20278c533"
+      "sha256": "b155a184740cd6cb87c80ebb8ac509d569826f1e3a51167e1b357e895c17cf08"
     }
   ],
   "repository": "magicsword-io/LOLDrivers",
-  "revision": "39c70ca64ae9b66650e2c50e011eec6f7354e9cf",
+  "revision": "b5196a63758a28d1a0ca92f09d4d54be3b4746d9",
   "source": "loldrivers",
   "status": "validated",
   "tools": {

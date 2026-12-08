@@ -37,7 +37,7 @@
       },
       "license": "DRL-1.1",
       "repository": "Yamato-Security/hayabusa-rules",
-      "revision": "8364fa3e66b3dd9bd140446617100c988e91ff7b",
+      "revision": "5e2cf23404b411b432bfbc2650acae6885fed985",
       "status": "current"
     },
     "huntress": {
@@ -60,11 +60,11 @@
     },
     "loldrivers": {
       "artifacts": {
-        "rules_loldrivers_windows_sysmon.json": "57b6308967a889de9636cc175d2dd05db8016ea4eaeb88c726c88c14c077fe36"
+        "rules_loldrivers_windows_sysmon.json": "c1732fef7c4371360fa211a31adfa74d24adce908a518d965384d3e9606b15eb"
       },
       "license": "Apache-2.0",
       "repository": "magicsword-io/LOLDrivers",
-      "revision": "39c70ca64ae9b66650e2c50e011eec6f7354e9cf",
+      "revision": "b5196a63758a28d1a0ca92f09d4d54be3b4746d9",
       "status": "current"
     },
     "lolrmm": {
@@ -105,11 +105,11 @@
     },
     "sigmahq": {
       "artifacts": {
-        "rules_windows_merged.json": "8b810810da68d315bad77164aaaa36837fdb82d8a3010c06dd5e1e2e10f5383d"
+        "rules_windows_merged.json": "a73f0c0b1c0fd4992cd5d1b236ff38a84868c4fb24365ceb98f12a9158105444"
       },
       "license": "DRL-1.1",
       "repository": "SigmaHQ/sigma",
-      "revision": "76e3698604b4a183c12c8f358bd106b099cc4fda",
+      "revision": "06c6890432a01ba6112b448642308ac0e52696d9",
       "status": "current"
     },
     "tsale": {

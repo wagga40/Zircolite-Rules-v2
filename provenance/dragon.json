@@ -401,11 +401,11 @@
   "official_baseline": {
     "artifacts": {
       "rules_linux.json": "e77a767f3974683ed84df598fa2afa9224ebc06e4c82eebe51e4836f50491898",
-      "rules_windows_generic.json": "57001cde89f7c7ac5e4cc0237ef46aab6ccf6d9ad9945e90746d73a0ddba3956",
-      "rules_windows_sysmon.json": "4c87a72cc928f2569b439a13c42ab08dbdb77df167948ec4e00d40637b903978"
+      "rules_windows_generic.json": "e3a4f03a781a14fa50568af034d5d6902b482676ecb838a00641f9b3576880db",
+      "rules_windows_sysmon.json": "d5e6f8fb20c2e5dd3916d1a12674044648f1ba1ecd8a468121ca4a1aca747857"
     },
     "repository": "SigmaHQ/sigma",
-    "revision": "76e3698604b4a183c12c8f358bd106b099cc4fda"
+    "revision": "06c6890432a01ba6112b448642308ac0e52696d9"
   },
   "official_duplicates_removed": {
     "generic/correlations": 0,

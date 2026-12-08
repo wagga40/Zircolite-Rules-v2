@@ -4708,7 +4708,7 @@
       "path": "rules/network/zeek/zeek_dce_rpc_mitre_bzar_execution.yml",
       "profile": "sysmon",
       "reason": "logsource product 'zeek' is outside this profile",
-      "sha256": "646105feda93cc38ba114e137150b7623758a005fc367ad27aff4cff7bbf29ed"
+      "sha256": "ee4b1019d0974bf3a075170813505adee610c727b300aeb9fbb2f53e909a9266"
     },
     {
       "document": "0",
@@ -4848,7 +4848,7 @@
       "path": "rules/network/zeek/zeek_susp_kerberos_rc4.yml",
       "profile": "sysmon",
       "reason": "logsource product 'zeek' is outside this profile",
-      "sha256": "7cd43c7f1e4861c716520d6cced995adb96bea6fb7daa4d5d5862b4e3258460c"
+      "sha256": "cf48e932bbe40e579afab447d3eccb7afa072894045595e292450e41f6df09de"
     },
     {
       "document": "0",
@@ -5121,7 +5121,7 @@
       "path": "rules/web/webserver_generic/web_sql_injection_in_access_logs.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "adcc5e10f6acbfaf7443b09eaf3d355978e48002cdbd9b0ad81031e3e4882af5"
+      "sha256": "6a83fa7ed25576b15e098dfaac3432251f0477ecb0d5f8c1427ea3943ec6e45f"
     },
     {
       "document": "0",
@@ -11120,7 +11120,7 @@
       "path": "rules/network/zeek/zeek_dce_rpc_mitre_bzar_execution.yml",
       "profile": "generic",
       "reason": "logsource product 'zeek' is outside this profile",
-      "sha256": "646105feda93cc38ba114e137150b7623758a005fc367ad27aff4cff7bbf29ed"
+      "sha256": "ee4b1019d0974bf3a075170813505adee610c727b300aeb9fbb2f53e909a9266"
     },
     {
       "document": "0",
@@ -11260,7 +11260,7 @@
       "path": "rules/network/zeek/zeek_susp_kerberos_rc4.yml",
       "profile": "generic",
       "reason": "logsource product 'zeek' is outside this profile",
-      "sha256": "7cd43c7f1e4861c716520d6cced995adb96bea6fb7daa4d5d5862b4e3258460c"
+      "sha256": "cf48e932bbe40e579afab447d3eccb7afa072894045595e292450e41f6df09de"
     },
     {
       "document": "0",
@@ -11533,7 +11533,7 @@
       "path": "rules/web/webserver_generic/web_sql_injection_in_access_logs.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "adcc5e10f6acbfaf7443b09eaf3d355978e48002cdbd9b0ad81031e3e4882af5"
+      "sha256": "6a83fa7ed25576b15e098dfaac3432251f0477ecb0d5f8c1427ea3943ec6e45f"
     },
     {
       "document": "0",
@@ -13626,7 +13626,7 @@
       "path": "rules/windows/image_load/image_load_side_load_from_non_system_location.yml",
       "profile": "generic",
       "reason": "no mapping for logsource in this profile",
-      "sha256": "a82e30412bf8380dac2bd3951e454486f82b85963634f850961c57ab2f782cdb"
+      "sha256": "b5950df3fbd84af1e31eb96bc278a2891588db305ff96141917db7a7fb241df7"
     },
     {
       "document": "0",
@@ -15488,7 +15488,7 @@
       "path": "rules-emerging-threats/2023/Exploits/CVE-2023-34362-MOVEit-Transfer-Exploit/file_event_win_exploit_cve_2023_34362_moveit_transfer.yml",
       "profile": "generic",
       "reason": "no mapping for logsource in this profile",
-      "sha256": "a8294dcc243a897ed6fb73ac7397e3e0822e4efb4dfbfa0b77f95fd63b585933"
+      "sha256": "fe030a5f87215d366f8b4b33c273776bc93b80dd73155b692db076b8481757c3"
     },
     {
       "document": "0",
@@ -19933,7 +19933,7 @@
       "path": "rules/network/zeek/zeek_dce_rpc_mitre_bzar_execution.yml",
       "profile": "linux",
       "reason": "logsource product 'zeek' is outside this profile",
-      "sha256": "646105feda93cc38ba114e137150b7623758a005fc367ad27aff4cff7bbf29ed"
+      "sha256": "ee4b1019d0974bf3a075170813505adee610c727b300aeb9fbb2f53e909a9266"
     },
     {
       "document": "0",
@@ -20073,7 +20073,7 @@
       "path": "rules/network/zeek/zeek_susp_kerberos_rc4.yml",
       "profile": "linux",
       "reason": "logsource product 'zeek' is outside this profile",
-      "sha256": "7cd43c7f1e4861c716520d6cced995adb96bea6fb7daa4d5d5862b4e3258460c"
+      "sha256": "cf48e932bbe40e579afab447d3eccb7afa072894045595e292450e41f6df09de"
     },
     {
       "document": "0",
@@ -20346,7 +20346,7 @@
       "path": "rules/web/webserver_generic/web_sql_injection_in_access_logs.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "adcc5e10f6acbfaf7443b09eaf3d355978e48002cdbd9b0ad81031e3e4882af5"
+      "sha256": "6a83fa7ed25576b15e098dfaac3432251f0477ecb0d5f8c1427ea3943ec6e45f"
     },
     {
       "document": "0",
@@ -20710,7 +20710,7 @@
       "path": "rules/windows/builtin/code_integrity/win_codeintegrity_attempted_dll_load.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "cb28a2a3bca96a92db6d1465210c218f7817c0e51a516b3aaf37a401e7a61b50"
+      "sha256": "3880d398a4401d701517c1bb7e7a1e5c19b5200471c40bda6fbcbf029ecee33c"
     },
     {
       "document": "0",
@@ -24728,7 +24728,7 @@
       "path": "rules/windows/image_load/image_load_side_load_from_non_system_location.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "a82e30412bf8380dac2bd3951e454486f82b85963634f850961c57ab2f782cdb"
+      "sha256": "b5950df3fbd84af1e31eb96bc278a2891588db305ff96141917db7a7fb241df7"
     },
     {
       "document": "0",
@@ -29068,7 +29068,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_hktl_koadic.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "4fc39d270a6162dfb33167e44a31380784ed95962898714d95becb9dbed9645c"
+      "sha256": "969ec7f2bd9cf33c62e5bd052ef76b3274997d0b43f1cbc7beceb30626c3f353"
     },
     {
       "document": "0",
@@ -33261,7 +33261,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_schtasks_system.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "a322faf0fb4a712c7abfdfacbf30add737391a6ed686e5e87055e59b8b562368"
+      "sha256": "3b2ce5d4ff5b9fb81dd51a40bed89ceea00f00600ec0a807c57f314530c257c2"
     },
     {
       "document": "0",
@@ -39050,7 +39050,7 @@
       "path": "rules-emerging-threats/2023/Exploits/CVE-2023-34362-MOVEit-Transfer-Exploit/file_event_win_exploit_cve_2023_34362_moveit_transfer.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "a8294dcc243a897ed6fb73ac7397e3e0822e4efb4dfbfa0b77f95fd63b585933"
+      "sha256": "fe030a5f87215d366f8b4b33c273776bc93b80dd73155b692db076b8481757c3"
     },
     {
       "document": "0",
@@ -46870,7 +46870,7 @@
       "document": "0",
       "id": "b640c0b8-87f8-4daa-aef8-95a24261dd1d",
       "path": "rules/network/zeek/zeek_dce_rpc_mitre_bzar_execution.yml",
-      "sha256": "646105feda93cc38ba114e137150b7623758a005fc367ad27aff4cff7bbf29ed"
+      "sha256": "ee4b1019d0974bf3a075170813505adee610c727b300aeb9fbb2f53e909a9266"
     },
     {
       "adaptations": {},
@@ -47010,7 +47010,7 @@
       "document": "0",
       "id": "503fe26e-b5f2-4944-a126-eab405cc06e5",
       "path": "rules/network/zeek/zeek_susp_kerberos_rc4.yml",
-      "sha256": "7cd43c7f1e4861c716520d6cced995adb96bea6fb7daa4d5d5862b4e3258460c"
+      "sha256": "cf48e932bbe40e579afab447d3eccb7afa072894045595e292450e41f6df09de"
     },
     {
       "adaptations": {},
@@ -47283,7 +47283,7 @@
       "document": "0",
       "id": "5513deaf-f49a-46c2-a6c8-3f111b5cb453",
       "path": "rules/web/webserver_generic/web_sql_injection_in_access_logs.yml",
-      "sha256": "adcc5e10f6acbfaf7443b09eaf3d355978e48002cdbd9b0ad81031e3e4882af5"
+      "sha256": "6a83fa7ed25576b15e098dfaac3432251f0477ecb0d5f8c1427ea3943ec6e45f"
     },
     {
       "adaptations": {},
@@ -47647,7 +47647,7 @@
       "document": "0",
       "id": "f8931561-97f5-4c46-907f-0a4a592e47a7",
       "path": "rules/windows/builtin/code_integrity/win_codeintegrity_attempted_dll_load.yml",
-      "sha256": "cb28a2a3bca96a92db6d1465210c218f7817c0e51a516b3aaf37a401e7a61b50"
+      "sha256": "3880d398a4401d701517c1bb7e7a1e5c19b5200471c40bda6fbcbf029ecee33c"
     },
     {
       "adaptations": {},
@@ -51665,7 +51665,7 @@
       "document": "0",
       "id": "4fc0deee-0057-4998-ab31-d24e46e0aba4",
       "path": "rules/windows/image_load/image_load_side_load_from_non_system_location.yml",
-      "sha256": "a82e30412bf8380dac2bd3951e454486f82b85963634f850961c57ab2f782cdb"
+      "sha256": "b5950df3fbd84af1e31eb96bc278a2891588db305ff96141917db7a7fb241df7"
     },
     {
       "adaptations": {},
@@ -56005,7 +56005,7 @@
       "document": "0",
       "id": "5cddf373-ef00-4112-ad72-960ac29bac34",
       "path": "rules/windows/process_creation/proc_creation_win_hktl_koadic.yml",
-      "sha256": "4fc39d270a6162dfb33167e44a31380784ed95962898714d95becb9dbed9645c"
+      "sha256": "969ec7f2bd9cf33c62e5bd052ef76b3274997d0b43f1cbc7beceb30626c3f353"
     },
     {
       "adaptations": {},
@@ -60198,7 +60198,7 @@
       "document": "0",
       "id": "89ca78fd-b37c-4310-b3d3-81a023f83936",
       "path": "rules/windows/process_creation/proc_creation_win_schtasks_system.yml",
-      "sha256": "a322faf0fb4a712c7abfdfacbf30add737391a6ed686e5e87055e59b8b562368"
+      "sha256": "3b2ce5d4ff5b9fb81dd51a40bed89ceea00f00600ec0a807c57f314530c257c2"
     },
     {
       "adaptations": {},
@@ -66050,7 +66050,7 @@
       "document": "0",
       "id": "c3b2a774-3152-4989-83c1-7afc48fd1599",
       "path": "rules-emerging-threats/2023/Exploits/CVE-2023-34362-MOVEit-Transfer-Exploit/file_event_win_exploit_cve_2023_34362_moveit_transfer.yml",
-      "sha256": "a8294dcc243a897ed6fb73ac7397e3e0822e4efb4dfbfa0b77f95fd63b585933"
+      "sha256": "fe030a5f87215d366f8b4b33c273776bc93b80dd73155b692db076b8481757c3"
     },
     {
       "adaptations": {},
@@ -68616,7 +68616,7 @@
     }
   ],
   "repository": "SigmaHQ/sigma",
-  "revision": "76e3698604b4a183c12c8f358bd106b099cc4fda",
+  "revision": "06c6890432a01ba6112b448642308ac0e52696d9",
   "source": "sigmahq",
   "status": "validated",
   "tools": {
