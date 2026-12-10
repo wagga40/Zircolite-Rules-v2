@@ -11645,7 +11645,7 @@
       "path": "rules/windows/create_remote_thread/create_remote_thread_win_susp_uncommon_source_image.yml",
       "profile": "generic",
       "reason": "no mapping for logsource in this profile",
-      "sha256": "4c8698c874eb4d9efad1fa20ce8df7bb99f5410295517e00b04a274eb236d6a2"
+      "sha256": "3f0f5adcd237724a5998fcefeec609da7ce62ebb8f2d34c6ef11d83b9e9cbed2"
     },
     {
       "document": "0",
@@ -20605,7 +20605,7 @@
       "path": "rules/windows/builtin/appxdeployment_server/win_appxdeployment_server_full_trust_package_installation.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "6960ed2c1a320ead7a094e66011079aaa49062b536407ec123012bdc9a1f9bb3"
+      "sha256": "e481c4db330c12351c8d5697f5e13ec6d43c1ebab76a9e3f859e880c023cc9cb"
     },
     {
       "document": "0",
@@ -22747,7 +22747,7 @@
       "path": "rules/windows/create_remote_thread/create_remote_thread_win_susp_uncommon_source_image.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "4c8698c874eb4d9efad1fa20ce8df7bb99f5410295517e00b04a274eb236d6a2"
+      "sha256": "3f0f5adcd237724a5998fcefeec609da7ce62ebb8f2d34c6ef11d83b9e9cbed2"
     },
     {
       "document": "0",
@@ -35991,7 +35991,7 @@
       "path": "rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_wow6432node.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "5f82dff774e7286971fb6af432b05a8cec12e4b255417faff7038a97af9b58c7"
+      "sha256": "ac9fc647c1449fa82a99c9a60fed655353885c4a6c4d689b3e620fd3675463cf"
     },
     {
       "document": "0",
@@ -47542,7 +47542,7 @@
       "document": "0",
       "id": "e54279c7-4910-4e2c-902c-c56a25b549f6",
       "path": "rules/windows/builtin/appxdeployment_server/win_appxdeployment_server_full_trust_package_installation.yml",
-      "sha256": "6960ed2c1a320ead7a094e66011079aaa49062b536407ec123012bdc9a1f9bb3"
+      "sha256": "e481c4db330c12351c8d5697f5e13ec6d43c1ebab76a9e3f859e880c023cc9cb"
     },
     {
       "adaptations": {},
@@ -49684,7 +49684,7 @@
       "document": "0",
       "id": "66d31e5f-52d6-40a4-9615-002d3789a119",
       "path": "rules/windows/create_remote_thread/create_remote_thread_win_susp_uncommon_source_image.yml",
-      "sha256": "4c8698c874eb4d9efad1fa20ce8df7bb99f5410295517e00b04a274eb236d6a2"
+      "sha256": "3f0f5adcd237724a5998fcefeec609da7ce62ebb8f2d34c6ef11d83b9e9cbed2"
     },
     {
       "adaptations": {},
@@ -62928,7 +62928,7 @@
       "document": "0",
       "id": "b29aed60-ebd1-442b-9cb5-16a1d0324adb",
       "path": "rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_wow6432node.yml",
-      "sha256": "5f82dff774e7286971fb6af432b05a8cec12e4b255417faff7038a97af9b58c7"
+      "sha256": "ac9fc647c1449fa82a99c9a60fed655353885c4a6c4d689b3e620fd3675463cf"
     },
     {
       "adaptations": {},
@@ -68616,7 +68616,7 @@
     }
   ],
   "repository": "SigmaHQ/sigma",
-  "revision": "06c6890432a01ba6112b448642308ac0e52696d9",
+  "revision": "97a340da810a1dc0a0f937caf462c912a9923528",
   "source": "sigmahq",
   "status": "validated",
   "tools": {

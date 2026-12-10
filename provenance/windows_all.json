@@ -46,7 +46,7 @@
       },
       "license": "MIT",
       "repository": "huntresslabs/threat-intel",
-      "revision": "bf913c1e770b39274c66d5720299410daec13ecb",
+      "revision": "7883a515408ba54f366bf27133d25935a39d6257",
       "status": "current"
     },
     "joesecurity": {
@@ -105,11 +105,11 @@
     },
     "sigmahq": {
       "artifacts": {
-        "rules_windows_merged.json": "a73f0c0b1c0fd4992cd5d1b236ff38a84868c4fb24365ceb98f12a9158105444"
+        "rules_windows_merged.json": "50e1c3b0c40639bc0401261b3e4140cec7fb94530b64ecb828170c1b45cdbd4a"
       },
       "license": "DRL-1.1",
       "repository": "SigmaHQ/sigma",
-      "revision": "06c6890432a01ba6112b448642308ac0e52696d9",
+      "revision": "97a340da810a1dc0a0f937caf462c912a9923528",
       "status": "current"
     },
     "tsale": {
