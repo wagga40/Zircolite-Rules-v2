@@ -37,7 +37,7 @@
       },
       "license": "DRL-1.1",
       "repository": "Yamato-Security/hayabusa-rules",
-      "revision": "678fa0a574163f212fc128b7111777a11de4e9ba",
+      "revision": "250a83c2e421c2d4e5b020ae19bebc1ee6bcc3b8",
       "status": "current"
     },
     "huntress": {
@@ -136,7 +136,7 @@
       },
       "license": "MIT",
       "repository": "WRG-11/wrg-sigma-rules",
-      "revision": "b99293d1504adace6e04e74547e25341f60be487",
+      "revision": "d07b5004270a7d87a523a62879378237d1c549b8",
       "status": "current"
     }
   },
