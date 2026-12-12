@@ -775,7 +775,7 @@
     }
   ],
   "repository": "huntresslabs/threat-intel",
-  "revision": "7883a515408ba54f366bf27133d25935a39d6257",
+  "revision": "26d6787bc08e430548d4a60cf22d23440989c714",
   "source": "huntress",
   "status": "validated",
   "tools": {

@@ -1,8 +1,8 @@
 {
   "deduplication": "Same ID and SQL; prefer SigmaHQ, then source name order. Distinct SQL variants remain.",
   "duplicates_removed": 0,
-  "entries": 7676,
-  "input_entries": 7676,
+  "entries": 7684,
+  "input_entries": 7684,
   "inputs": {
     "adpack": {
       "artifacts": {
@@ -33,11 +33,11 @@
     },
     "hayabusa": {
       "artifacts": {
-        "rules_hayabusa_windows_native.json": "602b837113802b80731f6dd70fbeffd55dec93467fa7d1660a6dba0332e840c0"
+        "rules_hayabusa_windows_native.json": "4c2aa6095f419e1b90f86dabb2209c5b13e201b2ec16683fbb86067a04c47d8c"
       },
       "license": "DRL-1.1",
       "repository": "Yamato-Security/hayabusa-rules",
-      "revision": "250a83c2e421c2d4e5b020ae19bebc1ee6bcc3b8",
+      "revision": "b8fc706d838c615ce58547ca5c93f658cbd235c7",
       "status": "current"
     },
     "huntress": {
@@ -46,7 +46,7 @@
       },
       "license": "MIT",
       "repository": "huntresslabs/threat-intel",
-      "revision": "7883a515408ba54f366bf27133d25935a39d6257",
+      "revision": "26d6787bc08e430548d4a60cf22d23440989c714",
       "status": "current"
     },
     "joesecurity": {
@@ -132,11 +132,11 @@
     },
     "wrg11": {
       "artifacts": {
-        "rules_wrg11_windows_merged.json": "8eb879b7621ca413c22baf0cc3d187de7c3fa3adcce94049995452fe4ffec15d"
+        "rules_wrg11_windows_merged.json": "338a4fa8666cf70e0c65b69f1b022ce1f6ec240996c93876e8ac88910403a23a"
       },
       "license": "MIT",
       "repository": "WRG-11/wrg-sigma-rules",
-      "revision": "d07b5004270a7d87a523a62879378237d1c549b8",
+      "revision": "97dd777ca4bdb7bdaa1d254cdd106a37584bf7a9",
       "status": "current"
     }
   },

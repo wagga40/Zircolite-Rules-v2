@@ -1,7 +1,7 @@
 {
   "artifacts": {
     "experimental/rules_hayabusa_windows_native_correlation.json": 3,
-    "rules_hayabusa_windows_native.json": 190
+    "rules_hayabusa_windows_native.json": 198
   },
   "exclusions": [
     {
@@ -47,7 +47,7 @@
     }
   ],
   "ignored": [],
-  "input_documents": 201,
+  "input_documents": 209,
   "official_baseline": {
     "artifacts": {
       "rules_linux.json": "e77a767f3974683ed84df598fa2afa9224ebc06e4c82eebe51e4836f50491898",
@@ -63,10 +63,10 @@
   },
   "profiles": {
     "native": {
-      "converted": 196,
+      "converted": 204,
       "correlations": 3,
-      "eligible": 196,
-      "events": 190,
+      "eligible": 204,
+      "events": 198,
       "reference_only": 3
     }
   },
@@ -2411,10 +2411,120 @@
       "id": "b021180b-ea62-4709-94ce-05a75637eec5",
       "path": "hayabusa/sysmon/Sysmon_9_Med_RawAccessRead.yml",
       "sha256": "5739a0398a735998adff652cb5de0d7121b83e1f664706d4a6e401f9ef24eab8"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "c8b8d6b8-e23b-4aa5-ba02-10950c22cb10",
+      "path": "hayabusa/temp/builtin/proc_creation_win_exploit_cve_2026_142748_nemesiis_indicators.yml",
+      "sha256": "39548a3dd3802a321b04d8a491defc7a49f986c53164435b8584681be5264eeb"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "0296ac26-32be-4daa-b854-f55c708432db",
+      "path": "hayabusa/temp/builtin/proc_creation_win_exploit_cve_2026_142748_w3wp_spawn_vbc.yml",
+      "sha256": "16167ba3ff64f6c2ed8c0fd14d028b7dfd29a1af96b2ffd9c3af6c4ed5cff93f"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "37da3b4c-413f-43fb-9e99-25aa3d9f58f9",
+      "path": "hayabusa/temp/builtin/proc_creation_win_iis_machine_key_discovery.yml",
+      "sha256": "4f8f5e0b73ff3c2aabbabc07c6d99013f98a3a1910142a058ee95eb4170d5eae"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "8a02565f-8de3-49f1-a0cf-9e10a797632e",
+      "path": "hayabusa/temp/builtin/win_security_aspnet_autogenkeys_registry_access.yml",
+      "sha256": "92fa4095e03b94beecdad82a51aa199578d672a96abc5d5cc78e21af82f03a04"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "04e3d0da-e8f4-40b1-a6db-11bc3ca5aaf5",
+      "path": "hayabusa/temp/builtin/win_security_exploit_cve_2026_142748_winsxs_carrier_read.yml",
+      "sha256": "501e1b9726f0d5de8b72bbb6d51542da64a692888e2a9748b2213c4b304edf9d"
+    },
+    {
+      "adaptations": {
+        "tags": {
+          "adapted": [
+            "attack.initial-access",
+            "attack.t1190",
+            "attack.execution",
+            "attack.t1059.003",
+            "cve.2026-142748",
+            "detection.emerging-threats"
+          ],
+          "original": [
+            "attack.initial-access",
+            "attack.t1190",
+            "attack.execution",
+            "attack.t1059.003",
+            "cve.2026-142748",
+            "detection.emerging-threats",
+            "sysmon"
+          ]
+        }
+      },
+      "document": "0",
+      "id": "24dcfa8d-b0cd-481a-8a19-ea36ebb92f24",
+      "path": "hayabusa/temp/sysmon/proc_creation_win_exploit_cve_2026_142748_nemesiis_indicators.yml",
+      "sha256": "4e1e1b36a3f13f721b329c1a8933151ce484b674b15ca6e55c354db39c1e18cc"
+    },
+    {
+      "adaptations": {
+        "tags": {
+          "adapted": [
+            "attack.execution",
+            "attack.t1059.005",
+            "cve.2026-142748",
+            "detection.emerging-threats"
+          ],
+          "original": [
+            "attack.execution",
+            "attack.t1059.005",
+            "cve.2026-142748",
+            "detection.emerging-threats",
+            "sysmon"
+          ]
+        }
+      },
+      "document": "0",
+      "id": "d2009d56-59ca-4f22-ab0e-6f3297f45393",
+      "path": "hayabusa/temp/sysmon/proc_creation_win_exploit_cve_2026_142748_w3wp_spawn_vbc.yml",
+      "sha256": "76dc3d0fe32b8345a052b7139a094dafefdc39f3380ff7ca940e9262d27eb69d"
+    },
+    {
+      "adaptations": {
+        "tags": {
+          "adapted": [
+            "attack.credential-access",
+            "attack.t1552.001",
+            "attack.t1552.002",
+            "cve.2026-142748",
+            "detection.emerging-threats"
+          ],
+          "original": [
+            "attack.credential-access",
+            "attack.t1552.001",
+            "attack.t1552.002",
+            "cve.2026-142748",
+            "detection.emerging-threats",
+            "sysmon"
+          ]
+        }
+      },
+      "document": "0",
+      "id": "3ec092ce-a2ef-4f29-a228-deaa39da1576",
+      "path": "hayabusa/temp/sysmon/proc_creation_win_iis_machine_key_discovery.yml",
+      "sha256": "739b5bb7ab30d8fc0759ba1ac34f922401e2cfe73e7f40d901c5395dc3ae91fc"
     }
   ],
   "repository": "Yamato-Security/hayabusa-rules",
-  "revision": "250a83c2e421c2d4e5b020ae19bebc1ee6bcc3b8",
+  "revision": "b8fc706d838c615ce58547ca5c93f658cbd235c7",
   "source": "hayabusa",
   "status": "validated",
   "tools": {
