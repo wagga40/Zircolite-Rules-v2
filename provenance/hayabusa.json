@@ -1,7 +1,7 @@
 {
   "artifacts": {
     "experimental/rules_hayabusa_windows_native_correlation.json": 3,
-    "rules_hayabusa_windows_native.json": 198
+    "rules_hayabusa_windows_native.json": 202
   },
   "exclusions": [
     {
@@ -47,7 +47,7 @@
     }
   ],
   "ignored": [],
-  "input_documents": 209,
+  "input_documents": 213,
   "official_baseline": {
     "artifacts": {
       "rules_linux.json": "e77a767f3974683ed84df598fa2afa9224ebc06e4c82eebe51e4836f50491898",
@@ -63,10 +63,10 @@
   },
   "profiles": {
     "native": {
-      "converted": 204,
+      "converted": 208,
       "correlations": 3,
-      "eligible": 204,
-      "events": 198,
+      "eligible": 208,
+      "events": 202,
       "reference_only": 3
     }
   },
@@ -77,6 +77,34 @@
       "id": "ef118d4d-ef83-40a7-bb27-2bb3945473ee",
       "path": "hayabusa/builtin/Application/App_1022-1033_Info_MSI-Installed.yml",
       "sha256": "f42ce5744d726eb311ac8aaae50c622fd9fcc0fd419f139b38ae320da17e4799"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "17f497d9-0d3f-4197-8346-17dde511ab8c",
+      "path": "hayabusa/builtin/Application/App_1309_Med_ASPNET-UnhandledException-NemesIIS.yml",
+      "sha256": "d25fddf400a38230118226f2a17e3a6ccb752edd2cfe43687ccd3b50d0caf3b5"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "8b45a14b-50ad-4697-89de-e996b9b4eeb7",
+      "path": "hayabusa/builtin/Application/App_1310_High_ASPNET-CompileError-NemesIIS.yml",
+      "sha256": "bb2372d687211966d781a2a771b14d9a25c4a1e8ddb8ea86e058a8960cbc61c6"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "7fe6fb6e-3d0e-44e3-aa61-8ae53efa9463",
+      "path": "hayabusa/builtin/Application/App_1310_Low_ASPNET-VBCompileError.yml",
+      "sha256": "61988ebf9b383c55d5fa025f93695012adf1f3405d931305907baac9de099a60"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "269993da-cc32-4536-b0e0-8a10bdb92c7c",
+      "path": "hayabusa/builtin/Application/App_1316_Low_ASPNET-ViewStateVerificationFailed.yml",
+      "sha256": "dda788950302ee0022a77482ba309f62a28ed152b13db60f30691024c35ef032"
     },
     {
       "adaptations": {
@@ -286,7 +314,7 @@
       "document": "0",
       "id": "bf1f5d78-f393-42ae-9fb2-ab942461f98a",
       "path": "hayabusa/builtin/Security/AccountLogon/KerberosAuthenticationService/Sec_4768_Info_KrbTGT-Req_CertificateBased.yml",
-      "sha256": "aef0dd2e6483015437fb303039acba1b4a36183d22431272aee7511242f473e0"
+      "sha256": "434ae8893b4aea50e41e3facfb3630db216f9647d88f49b3445d2005ca84eaab"
     },
     {
       "adaptations": {},
@@ -2417,35 +2445,35 @@
       "document": "0",
       "id": "c8b8d6b8-e23b-4aa5-ba02-10950c22cb10",
       "path": "hayabusa/temp/builtin/proc_creation_win_exploit_cve_2026_142748_nemesiis_indicators.yml",
-      "sha256": "39548a3dd3802a321b04d8a491defc7a49f986c53164435b8584681be5264eeb"
+      "sha256": "7f89e3966d7550e44fdf0cf5998728b0b5bd7fe3f79bb820adab855b413f6dea"
     },
     {
       "adaptations": {},
       "document": "0",
       "id": "0296ac26-32be-4daa-b854-f55c708432db",
       "path": "hayabusa/temp/builtin/proc_creation_win_exploit_cve_2026_142748_w3wp_spawn_vbc.yml",
-      "sha256": "16167ba3ff64f6c2ed8c0fd14d028b7dfd29a1af96b2ffd9c3af6c4ed5cff93f"
+      "sha256": "c43b5b9b222f2a791b2cfc2790ae323385312ad349e0073794d0a44bb48f57b0"
     },
     {
       "adaptations": {},
       "document": "0",
       "id": "37da3b4c-413f-43fb-9e99-25aa3d9f58f9",
       "path": "hayabusa/temp/builtin/proc_creation_win_iis_machine_key_discovery.yml",
-      "sha256": "4f8f5e0b73ff3c2aabbabc07c6d99013f98a3a1910142a058ee95eb4170d5eae"
+      "sha256": "374eb6b3772cda4bce856a4f4b48819d3669ce8b96b3b24def0a88d58306af09"
     },
     {
       "adaptations": {},
       "document": "0",
       "id": "8a02565f-8de3-49f1-a0cf-9e10a797632e",
       "path": "hayabusa/temp/builtin/win_security_aspnet_autogenkeys_registry_access.yml",
-      "sha256": "92fa4095e03b94beecdad82a51aa199578d672a96abc5d5cc78e21af82f03a04"
+      "sha256": "f1e81ea23ea13230e17ac2995059dfea19170a2f115e54db89f69abae1028eb5"
     },
     {
       "adaptations": {},
       "document": "0",
       "id": "04e3d0da-e8f4-40b1-a6db-11bc3ca5aaf5",
       "path": "hayabusa/temp/builtin/win_security_exploit_cve_2026_142748_winsxs_carrier_read.yml",
-      "sha256": "501e1b9726f0d5de8b72bbb6d51542da64a692888e2a9748b2213c4b304edf9d"
+      "sha256": "94874784d399cad4bf1e3c242da5b36a93d74e0ed97e5d33a932c4f561382320"
     },
     {
       "adaptations": {
@@ -2472,7 +2500,7 @@
       "document": "0",
       "id": "24dcfa8d-b0cd-481a-8a19-ea36ebb92f24",
       "path": "hayabusa/temp/sysmon/proc_creation_win_exploit_cve_2026_142748_nemesiis_indicators.yml",
-      "sha256": "4e1e1b36a3f13f721b329c1a8933151ce484b674b15ca6e55c354db39c1e18cc"
+      "sha256": "dfe53a2284437b1c9ad75b5e34d3e02ca21ac7b0d610b14fb1239ec3cae2cce0"
     },
     {
       "adaptations": {
@@ -2495,7 +2523,7 @@
       "document": "0",
       "id": "d2009d56-59ca-4f22-ab0e-6f3297f45393",
       "path": "hayabusa/temp/sysmon/proc_creation_win_exploit_cve_2026_142748_w3wp_spawn_vbc.yml",
-      "sha256": "76dc3d0fe32b8345a052b7139a094dafefdc39f3380ff7ca940e9262d27eb69d"
+      "sha256": "bda134ea8527278b5e65b74a191715547527f3826e773222d87c269e217b9a91"
     },
     {
       "adaptations": {
@@ -2520,11 +2548,11 @@
       "document": "0",
       "id": "3ec092ce-a2ef-4f29-a228-deaa39da1576",
       "path": "hayabusa/temp/sysmon/proc_creation_win_iis_machine_key_discovery.yml",
-      "sha256": "739b5bb7ab30d8fc0759ba1ac34f922401e2cfe73e7f40d901c5395dc3ae91fc"
+      "sha256": "68b99a55b61216a059a3745df36345b87429e53e9be71e73189a23564a559200"
     }
   ],
   "repository": "Yamato-Security/hayabusa-rules",
-  "revision": "b8fc706d838c615ce58547ca5c93f658cbd235c7",
+  "revision": "3616c6d2f84de96136e32c019025d62f8c1ff81b",
   "source": "hayabusa",
   "status": "validated",
   "tools": {
