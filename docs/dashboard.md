@@ -4,7 +4,7 @@ Generated from the verified release on every update; do not edit.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
-  <img alt="15 of 15 sources current; 4,956 unique Windows detections (7,688 entries in rules_windows_all.json); 313 Linux rules; 50 experimental correlations; rules last changed 2026-12-13. Severity of unique detections: informational 139, low 365, medium 2,129, high 2,008, critical 320." src="assets/overview-light.svg" width="100%">
+  <img alt="15 of 15 sources current; 4,957 unique Windows detections (7,689 entries in rules_windows_all.json); 313 Linux rules; 50 experimental correlations; rules last changed 2026-12-14. Severity of unique detections: informational 139, low 365, medium 2,129, high 2,009, critical 320." src="assets/overview-light.svg" width="100%">
 </picture>
 
 ## Sources
@@ -15,7 +15,7 @@ Generated from the verified release on every update; do not edit.
 | [adpack](https://github.com/404SecNotFound/Active-Directory-Pentest-Detection-Pack) | current | MIT | [00bfe53ad2da](https://github.com/404SecNotFound/Active-Directory-Pentest-Detection-Pack/tree/00bfe53ad2da9074cf2207d8473fc2e893d64e56) | 2026-12-10 15:27 | 208 |
 | [dragon](https://github.com/frknaykc/Dragon-ThreatResearchHQ) | current | MIT | [47b5f65e6e65](https://github.com/frknaykc/Dragon-ThreatResearchHQ/tree/47b5f65e6e65dc9ce1a4829242cf61ff6e12eb98) | 2026-12-10 15:28 | 37 |
 | [hatchepsoute](https://github.com/Hatchepsoute/sigma-rules) | current | Apache-2.0 | [a0e04d88249f](https://github.com/Hatchepsoute/sigma-rules/tree/a0e04d88249f410f7049cc7d0743031aedc8e384) | 2026-12-10 15:28 | 166 |
-| [hayabusa](https://github.com/Yamato-Security/hayabusa-rules) | current | DRL-1.1 | [3616c6d2f84d](https://github.com/Yamato-Security/hayabusa-rules/tree/3616c6d2f84de96136e32c019025d62f8c1ff81b) | 2026-12-13 14:32 | 202 |
+| [hayabusa](https://github.com/Yamato-Security/hayabusa-rules) | current | DRL-1.1 | [3c0023ca7344](https://github.com/Yamato-Security/hayabusa-rules/tree/3c0023ca734422413dd2ad5785c133d883119ae6) | 2026-12-14 15:48 | 203 |
 | [huntress](https://github.com/huntresslabs/threat-intel) | current | MIT | [26d6787bc08e](https://github.com/huntresslabs/threat-intel/tree/26d6787bc08e430548d4a60cf22d23440989c714) | 2026-12-12 15:41 | 46 |
 | [joesecurity](https://github.com/joesecurity/sigma-rules) | current | GPL-3.0 | [cb91be06c8c9](https://github.com/joesecurity/sigma-rules/tree/cb91be06c8c95ce63aa9aa5006a7835678136a96) | 2026-12-10 15:28 | 110 |
 | [loldrivers](https://github.com/magicsword-io/LOLDrivers) | current | Apache-2.0 | [b5196a63758a](https://github.com/magicsword-io/LOLDrivers/tree/b5196a63758a28d1a0ca92f09d4d54be3b4746d9) | 2026-12-10 15:28 | 6 |
@@ -33,7 +33,7 @@ Unique detections per severity, counting each rule once:
 
 | Info | Low | Medium | High | Critical |
 |---:|---:|---:|---:|---:|
-| 139 | 365 | 2,129 | 2,008 | 320 |
+| 139 | 365 | 2,129 | 2,009 | 320 |
 
 A rule with several tactics counts once per tactic.
 
@@ -49,7 +49,7 @@ A rule with several tactics counts once per tactic.
 |---|---:|
 | Reconnaissance | 14 |
 | Resource Development | 29 |
-| Initial Access | 157 |
+| Initial Access | 158 |
 | Execution | 1,175 |
 | Persistence | 875 |
 | Privilege Escalation | 724 |
@@ -89,7 +89,7 @@ A rule with several tactics counts once per tactic.
 | registry_event | 114 |
 | ps_module | 70 |
 | process_access | 42 |
-| service: application | 41 |
+| service: application | 42 |
 | dns_query | 36 |
 | ps_classic_script | 35 |
 
@@ -99,7 +99,7 @@ A rule with several tactics counts once per tactic.
 
 | Ruleset | Entries | Unique IDs | Info | Low | Medium | High | Critical |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [rules_windows_all.json](../rules_windows_all.json) | 7,688 | 4,956 | 146 | 547 | 3,310 | 3,169 | 516 |
+| [rules_windows_all.json](../rules_windows_all.json) | 7,689 | 4,957 | 146 | 547 | 3,310 | 3,170 | 516 |
 | [rules_linux.json](../rules_linux.json) | 217 | 217 | 6 | 56 | 71 | 79 | 5 |
 | [rules_windows_generic.json](../rules_windows_generic.json) | 2,279 | 2,279 | 11 | 164 | 906 | 1,098 | 100 |
 | [rules_windows_merged.json](../rules_windows_merged.json) | 4,527 | 2,843 | 17 | 296 | 1,792 | 2,217 | 205 |
@@ -115,7 +115,7 @@ A rule with several tactics counts once per tactic.
 | [rules_hatchepsoute_windows_generic.json](../rules_hatchepsoute_windows_generic.json) | 81 | 81 | 0 | 0 | 25 | 41 | 15 |
 | [rules_hatchepsoute_windows_merged.json](../rules_hatchepsoute_windows_merged.json) | 177 | 108 | 0 | 0 | 54 | 86 | 37 |
 | [rules_hatchepsoute_windows_sysmon.json](../rules_hatchepsoute_windows_sysmon.json) | 108 | 108 | 0 | 0 | 32 | 53 | 23 |
-| [rules_hayabusa_windows_native.json](../rules_hayabusa_windows_native.json) | 202 | 202 | 102 | 28 | 45 | 26 | 1 |
+| [rules_hayabusa_windows_native.json](../rules_hayabusa_windows_native.json) | 203 | 203 | 102 | 28 | 45 | 27 | 1 |
 | [rules_huntress_windows_generic.json](../rules_huntress_windows_generic.json) | 42 | 42 | 3 | 2 | 13 | 23 | 1 |
 | [rules_huntress_windows_merged.json](../rules_huntress_windows_merged.json) | 83 | 46 | 5 | 4 | 29 | 43 | 2 |
 | [rules_huntress_windows_sysmon.json](../rules_huntress_windows_sysmon.json) | 46 | 46 | 3 | 2 | 17 | 23 | 1 |

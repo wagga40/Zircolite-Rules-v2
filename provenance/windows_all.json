@@ -1,8 +1,8 @@
 {
   "deduplication": "Same ID and SQL; prefer SigmaHQ, then source name order. Distinct SQL variants remain.",
   "duplicates_removed": 0,
-  "entries": 7688,
-  "input_entries": 7688,
+  "entries": 7689,
+  "input_entries": 7689,
   "inputs": {
     "adpack": {
       "artifacts": {
@@ -33,11 +33,11 @@
     },
     "hayabusa": {
       "artifacts": {
-        "rules_hayabusa_windows_native.json": "473e5254efc4b8a04d38f78f4e48f8a64054ce68986f372b07e44c83c07ada62"
+        "rules_hayabusa_windows_native.json": "cfbb6a1facff4c2e1c1e0421204019a517caaa2d9f53b32b2b5b475c26411d7a"
       },
       "license": "DRL-1.1",
       "repository": "Yamato-Security/hayabusa-rules",
-      "revision": "3616c6d2f84de96136e32c019025d62f8c1ff81b",
+      "revision": "3c0023ca734422413dd2ad5785c133d883119ae6",
       "status": "current"
     },
     "huntress": {

@@ -1,7 +1,7 @@
 {
   "artifacts": {
     "experimental/rules_hayabusa_windows_native_correlation.json": 3,
-    "rules_hayabusa_windows_native.json": 202
+    "rules_hayabusa_windows_native.json": 203
   },
   "exclusions": [
     {
@@ -47,7 +47,7 @@
     }
   ],
   "ignored": [],
-  "input_documents": 213,
+  "input_documents": 214,
   "official_baseline": {
     "artifacts": {
       "rules_linux.json": "e77a767f3974683ed84df598fa2afa9224ebc06e4c82eebe51e4836f50491898",
@@ -63,10 +63,10 @@
   },
   "profiles": {
     "native": {
-      "converted": 208,
+      "converted": 209,
       "correlations": 3,
-      "eligible": 208,
-      "events": 202,
+      "eligible": 209,
+      "events": 203,
       "reference_only": 3
     }
   },
@@ -77,6 +77,13 @@
       "id": "ef118d4d-ef83-40a7-bb27-2bb3945473ee",
       "path": "hayabusa/builtin/Application/App_1022-1033_Info_MSI-Installed.yml",
       "sha256": "f42ce5744d726eb311ac8aaae50c622fd9fcc0fd419f139b38ae320da17e4799"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "a3d88370-012b-45cb-8539-a7bca08a29b0",
+      "path": "hayabusa/builtin/Application/App_1309_High_ASPNET-NemesIIS-AbortedRequest.yml",
+      "sha256": "a3d482d3b2cf95398f82258ad7fde2ccfc69981f9e4a750e5fe1cf9f6af03e1a"
     },
     {
       "adaptations": {},
@@ -2552,7 +2559,7 @@
     }
   ],
   "repository": "Yamato-Security/hayabusa-rules",
-  "revision": "3616c6d2f84de96136e32c019025d62f8c1ff81b",
+  "revision": "3c0023ca734422413dd2ad5785c133d883119ae6",
   "source": "hayabusa",
   "status": "validated",
   "tools": {

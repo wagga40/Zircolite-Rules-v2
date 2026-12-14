@@ -250223,6 +250223,47 @@
     "title": "Windows Defender Exploit Guard Tamper"
   },
   {
+    "author": "Zach Mathis (@yamatosecurity)",
+    "channel": [
+      "Application"
+    ],
+    "description": "ASP.NET logged an aborted request (web event code 3001). A single URL path contains a Visual Basic compiler directive followed by script shell object creation markers associated with NemesIIS (CVE-2026-142748). Check the IIS request log and worker process children to determine whether code ran. %Data[1]%: Web event code %Data[17]%: Application pool account %Data[18]%: Exception type %Data[22]%: Client IP address",
+    "eventid": [
+      1309
+    ],
+    "falsepositives": [
+      "Authorized vulnerability testing"
+    ],
+    "filename": "hayabusa/builtin/Application/App_1309_High_ASPNET-NemesIIS-AbortedRequest.yml",
+    "id": "a3d88370-012b-45cb-8539-a7bca08a29b0",
+    "level": "high",
+    "license": "DRL-1.1",
+    "logsource": {
+      "product": "windows",
+      "service": "application"
+    },
+    "required_fields": [
+      "Channel",
+      "Data",
+      "EventID",
+      "Provider_Name"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE (Channel='Application' AND Provider_Name LIKE 'ASP.NET%' ESCAPE '\\' AND EventID=1309 AND Data='3001') AND Data REGEXP '(?i)^https?://[^/?#\\s]+/[^?\\r\\n]*#end(?:[+\\s]|%20)+externalsource\\b[^?\\r\\n]*\\bcreateobject\\s*\\([^?\\r\\n]*\\bwscript\\.shell\\b'"
+    ],
+    "schema_version": 2,
+    "source": "hayabusa",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.initial-access",
+      "attack.t1190",
+      "cve.2026-142748"
+    ],
+    "title": "ASP.NET Aborted Request With NemesIIS Compilation and Shell Indicators"
+  },
+  {
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
