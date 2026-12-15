@@ -5266,11 +5266,11 @@
   "official_baseline": {
     "artifacts": {
       "rules_linux.json": "e77a767f3974683ed84df598fa2afa9224ebc06e4c82eebe51e4836f50491898",
-      "rules_windows_generic.json": "6fc62e1b203447b06d2c73c1b9be98808690cfad72087591e7b8db577210f0aa",
-      "rules_windows_sysmon.json": "040fab443f5efc33c137c90a4108768595971326c4951f05d900671d343436e7"
+      "rules_windows_generic.json": "0e3a604ca625de63524c47da912a354e08a9ccea9cf8acf5036a18222f640b31",
+      "rules_windows_sysmon.json": "0178354555074c97ec02b9f82f9ae13ccba73238957b5a71046aee378be36081"
     },
     "repository": "SigmaHQ/sigma",
-    "revision": "97a340da810a1dc0a0f937caf462c912a9923528"
+    "revision": "f4a212d3de9f708b25982eac20488578be00dc20"
   },
   "official_duplicates_removed": {
     "generic/correlations": 0,

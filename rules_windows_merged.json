@@ -55036,7 +55036,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((ParentImage LIKE '%\\\\7z%.exe' ESCAPE '\\' AND CommandLine LIKE '%\\\\AppData\\\\local\\\\temp\\\\7z%\\\\%' ESCAPE '\\') OR (ParentImage LIKE '%\\\\winrar.exe' ESCAPE '\\' AND CommandLine LIKE '%\\\\AppData\\\\local\\\\temp\\\\rar%\\\\%' ESCAPE '\\') OR (ParentImage LIKE '%\\\\explorer.exe' ESCAPE '\\' AND (CommandLine LIKE '%\\\\AppData\\\\local\\\\temp*.rar\\\\%' ESCAPE '\\' OR CommandLine LIKE '%\\\\AppData\\\\local\\\\temp*.zip\\\\%' ESCAPE '\\'))) AND ((Image LIKE '%\\\\cscript.exe' ESCAPE '\\' OR Image LIKE '%\\\\mshta.exe' ESCAPE '\\' OR Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR Image LIKE '%\\\\wscript.exe' ESCAPE '\\') AND (CommandLine LIKE '%.hta' ESCAPE '\\' OR CommandLine LIKE '%.js' ESCAPE '\\' OR CommandLine LIKE '%.jse' ESCAPE '\\' OR CommandLine LIKE '%.ps1' ESCAPE '\\' OR CommandLine LIKE '%.vbe' ESCAPE '\\' OR CommandLine LIKE '%.vbs' ESCAPE '\\' OR CommandLine LIKE '%.wsf' ESCAPE '\\' OR CommandLine LIKE '%.wsh' ESCAPE '\\'))))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((ParentImage LIKE '%\\\\7z%.exe' ESCAPE '\\' AND CommandLine LIKE '%\\\\AppData\\\\local\\\\temp\\\\7z%\\\\%' ESCAPE '\\') OR (ParentImage LIKE '%\\\\winrar.exe' ESCAPE '\\' AND CommandLine LIKE '%\\\\AppData\\\\local\\\\temp\\\\rar%\\\\%' ESCAPE '\\') OR (ParentImage LIKE '%\\\\explorer.exe' ESCAPE '\\' AND (CommandLine LIKE '%\\\\AppData\\\\local\\\\temp\\\\%.rar\\\\%' ESCAPE '\\' OR CommandLine LIKE '%\\\\AppData\\\\local\\\\temp\\\\%.zip\\\\%' ESCAPE '\\'))) AND ((Image LIKE '%\\\\cscript.exe' ESCAPE '\\' OR Image LIKE '%\\\\mshta.exe' ESCAPE '\\' OR Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR Image LIKE '%\\\\wscript.exe' ESCAPE '\\') AND (CommandLine LIKE '%.hta' ESCAPE '\\' OR CommandLine LIKE '%.js' ESCAPE '\\' OR CommandLine LIKE '%.jse' ESCAPE '\\' OR CommandLine LIKE '%.ps1' ESCAPE '\\' OR CommandLine LIKE '%.vbe' ESCAPE '\\' OR CommandLine LIKE '%.vbs' ESCAPE '\\' OR CommandLine LIKE '%.wsf' ESCAPE '\\' OR CommandLine LIKE '%.wsh' ESCAPE '\\'))))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -55078,7 +55078,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((ParentProcessName LIKE '%\\\\7z%.exe' ESCAPE '\\' AND CommandLine LIKE '%\\\\AppData\\\\local\\\\temp\\\\7z%\\\\%' ESCAPE '\\') OR (ParentProcessName LIKE '%\\\\winrar.exe' ESCAPE '\\' AND CommandLine LIKE '%\\\\AppData\\\\local\\\\temp\\\\rar%\\\\%' ESCAPE '\\') OR (ParentProcessName LIKE '%\\\\explorer.exe' ESCAPE '\\' AND (CommandLine LIKE '%\\\\AppData\\\\local\\\\temp*.rar\\\\%' ESCAPE '\\' OR CommandLine LIKE '%\\\\AppData\\\\local\\\\temp*.zip\\\\%' ESCAPE '\\'))) AND ((NewProcessName LIKE '%\\\\cscript.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\mshta.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wscript.exe' ESCAPE '\\') AND (CommandLine LIKE '%.hta' ESCAPE '\\' OR CommandLine LIKE '%.js' ESCAPE '\\' OR CommandLine LIKE '%.jse' ESCAPE '\\' OR CommandLine LIKE '%.ps1' ESCAPE '\\' OR CommandLine LIKE '%.vbe' ESCAPE '\\' OR CommandLine LIKE '%.vbs' ESCAPE '\\' OR CommandLine LIKE '%.wsf' ESCAPE '\\' OR CommandLine LIKE '%.wsh' ESCAPE '\\'))))"
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((ParentProcessName LIKE '%\\\\7z%.exe' ESCAPE '\\' AND CommandLine LIKE '%\\\\AppData\\\\local\\\\temp\\\\7z%\\\\%' ESCAPE '\\') OR (ParentProcessName LIKE '%\\\\winrar.exe' ESCAPE '\\' AND CommandLine LIKE '%\\\\AppData\\\\local\\\\temp\\\\rar%\\\\%' ESCAPE '\\') OR (ParentProcessName LIKE '%\\\\explorer.exe' ESCAPE '\\' AND (CommandLine LIKE '%\\\\AppData\\\\local\\\\temp\\\\%.rar\\\\%' ESCAPE '\\' OR CommandLine LIKE '%\\\\AppData\\\\local\\\\temp\\\\%.zip\\\\%' ESCAPE '\\'))) AND ((NewProcessName LIKE '%\\\\cscript.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\mshta.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wscript.exe' ESCAPE '\\') AND (CommandLine LIKE '%.hta' ESCAPE '\\' OR CommandLine LIKE '%.js' ESCAPE '\\' OR CommandLine LIKE '%.jse' ESCAPE '\\' OR CommandLine LIKE '%.ps1' ESCAPE '\\' OR CommandLine LIKE '%.vbe' ESCAPE '\\' OR CommandLine LIKE '%.vbs' ESCAPE '\\' OR CommandLine LIKE '%.wsf' ESCAPE '\\' OR CommandLine LIKE '%.wsh' ESCAPE '\\'))))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -91223,7 +91223,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((ParentImage LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR OriginalFileName='cmd.exe') AND ((ParentCommandLine LIKE '%/c%' ESCAPE '\\' OR ParentCommandLine LIKE '%/k%' ESCAPE '\\' OR ParentCommandLine LIKE '%/r%' ESCAPE '\\') OR (CommandLine LIKE '%/c%' ESCAPE '\\' OR CommandLine LIKE '%/k%' ESCAPE '\\' OR CommandLine LIKE '%/r%' ESCAPE '\\')) AND (ParentCommandLine='/../../' OR CommandLine LIKE '%/../../%' ESCAPE '\\')) AND (NOT COALESCE((CommandLine LIKE '%\\\\Tasktop\\\\keycloak\\\\bin\\\\/../../jre\\\\bin\\\\java%' ESCAPE '\\'), 0))))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((ParentImage LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR OriginalFileName='cmd.exe') AND ((ParentCommandLine LIKE '%/c%' ESCAPE '\\' OR ParentCommandLine LIKE '%/k%' ESCAPE '\\' OR ParentCommandLine LIKE '%/r%' ESCAPE '\\') OR (CommandLine LIKE '%/c%' ESCAPE '\\' OR CommandLine LIKE '%/k%' ESCAPE '\\' OR CommandLine LIKE '%/r%' ESCAPE '\\')) AND (ParentCommandLine LIKE '%/../../%' ESCAPE '\\' OR CommandLine LIKE '%/../../%' ESCAPE '\\')) AND (NOT COALESCE((CommandLine LIKE '%\\\\Tasktop\\\\keycloak\\\\bin\\\\/../../jre\\\\bin\\\\java%' ESCAPE '\\'), 0))))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -91266,7 +91266,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((ParentProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR OriginalFileName='cmd.exe') AND ((ParentCommandLine LIKE '%/c%' ESCAPE '\\' OR ParentCommandLine LIKE '%/k%' ESCAPE '\\' OR ParentCommandLine LIKE '%/r%' ESCAPE '\\') OR (CommandLine LIKE '%/c%' ESCAPE '\\' OR CommandLine LIKE '%/k%' ESCAPE '\\' OR CommandLine LIKE '%/r%' ESCAPE '\\')) AND (ParentCommandLine='/../../' OR CommandLine LIKE '%/../../%' ESCAPE '\\')) AND (NOT COALESCE((CommandLine LIKE '%\\\\Tasktop\\\\keycloak\\\\bin\\\\/../../jre\\\\bin\\\\java%' ESCAPE '\\'), 0))))"
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((ParentProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR OriginalFileName='cmd.exe') AND ((ParentCommandLine LIKE '%/c%' ESCAPE '\\' OR ParentCommandLine LIKE '%/k%' ESCAPE '\\' OR ParentCommandLine LIKE '%/r%' ESCAPE '\\') OR (CommandLine LIKE '%/c%' ESCAPE '\\' OR CommandLine LIKE '%/k%' ESCAPE '\\' OR CommandLine LIKE '%/r%' ESCAPE '\\')) AND (ParentCommandLine LIKE '%/../../%' ESCAPE '\\' OR CommandLine LIKE '%/../../%' ESCAPE '\\')) AND (NOT COALESCE((CommandLine LIKE '%\\\\Tasktop\\\\keycloak\\\\bin\\\\/../../jre\\\\bin\\\\java%' ESCAPE '\\'), 0))))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -130222,7 +130222,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (ParentImage LIKE '%\\\\explorer.exe' ESCAPE '\\' AND Image LIKE '%\\\\cmd.exe' ESCAPE '\\' AND (CommandLine LIKE '%/C %' ESCAPE '\\' AND CommandLine LIKE '% >> %\\\\AppData\\\\local\\\\temp*.bin%' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (ParentImage LIKE '%\\\\explorer.exe' ESCAPE '\\' AND Image LIKE '%\\\\cmd.exe' ESCAPE '\\' AND (CommandLine LIKE '%/C %' ESCAPE '\\' AND CommandLine LIKE '% >> %\\\\AppData\\\\local\\\\temp\\\\%.bin%' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -130264,7 +130264,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (ParentProcessName LIKE '%\\\\explorer.exe' ESCAPE '\\' AND NewProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' AND (CommandLine LIKE '%/C %' ESCAPE '\\' AND CommandLine LIKE '% >> %\\\\AppData\\\\local\\\\temp*.bin%' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (ParentProcessName LIKE '%\\\\explorer.exe' ESCAPE '\\' AND NewProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' AND (CommandLine LIKE '%/C %' ESCAPE '\\' AND CommandLine LIKE '% >> %\\\\AppData\\\\local\\\\temp\\\\%.bin%' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -158128,7 +158128,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((CommandLine LIKE '%-Sta%' ESCAPE '\\' AND CommandLine LIKE '%-Nop%' ESCAPE '\\' AND CommandLine LIKE '%-Window%' ESCAPE '\\' AND CommandLine LIKE '%Hidden%' ESCAPE '\\') AND (CommandLine LIKE '%-Command%' ESCAPE '\\' OR CommandLine LIKE '%-EncodedCommand%' ESCAPE '\\')) OR (CommandLine LIKE '%sv o (New-Object IO.MemorySteam);sv d %' ESCAPE '\\' OR CommandLine LIKE '%mshta file.hta%' ESCAPE '\\' OR CommandLine LIKE '%GruntHTTP%' ESCAPE '\\' OR CommandLine LIKE '%-EncodedCommand cwB2ACAAbwAgA%' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((CommandLine LIKE '%-Sta%' ESCAPE '\\' AND CommandLine LIKE '%-Nop%' ESCAPE '\\' AND CommandLine LIKE '%-Window%' ESCAPE '\\' AND CommandLine LIKE '%Hidden%' ESCAPE '\\') AND (CommandLine LIKE '%-Command%' ESCAPE '\\' OR CommandLine LIKE '%-EncodedCommand%' ESCAPE '\\')) OR (CommandLine LIKE '%sv o (New-Object IO.MemoryStream);sv d %' ESCAPE '\\' OR CommandLine LIKE '%mshta file.hta%' ESCAPE '\\' OR CommandLine LIKE '%GruntHTTP%' ESCAPE '\\' OR CommandLine LIKE '%-EncodedCommand cwB2ACAAbwAgA%' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "sigmahq",
@@ -158167,7 +158167,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((CommandLine LIKE '%-Sta%' ESCAPE '\\' AND CommandLine LIKE '%-Nop%' ESCAPE '\\' AND CommandLine LIKE '%-Window%' ESCAPE '\\' AND CommandLine LIKE '%Hidden%' ESCAPE '\\') AND (CommandLine LIKE '%-Command%' ESCAPE '\\' OR CommandLine LIKE '%-EncodedCommand%' ESCAPE '\\')) OR (CommandLine LIKE '%sv o (New-Object IO.MemorySteam);sv d %' ESCAPE '\\' OR CommandLine LIKE '%mshta file.hta%' ESCAPE '\\' OR CommandLine LIKE '%GruntHTTP%' ESCAPE '\\' OR CommandLine LIKE '%-EncodedCommand cwB2ACAAbwAgA%' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((CommandLine LIKE '%-Sta%' ESCAPE '\\' AND CommandLine LIKE '%-Nop%' ESCAPE '\\' AND CommandLine LIKE '%-Window%' ESCAPE '\\' AND CommandLine LIKE '%Hidden%' ESCAPE '\\') AND (CommandLine LIKE '%-Command%' ESCAPE '\\' OR CommandLine LIKE '%-EncodedCommand%' ESCAPE '\\')) OR (CommandLine LIKE '%sv o (New-Object IO.MemoryStream);sv d %' ESCAPE '\\' OR CommandLine LIKE '%mshta file.hta%' ESCAPE '\\' OR CommandLine LIKE '%GruntHTTP%' ESCAPE '\\' OR CommandLine LIKE '%-EncodedCommand cwB2ACAAbwAgA%' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "sigmahq",

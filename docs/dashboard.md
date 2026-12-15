@@ -4,28 +4,28 @@ Generated from the verified release on every update; do not edit.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
-  <img alt="15 of 15 sources current; 4,957 unique Windows detections (7,689 entries in rules_windows_all.json); 313 Linux rules; 50 experimental correlations; rules last changed 2026-12-14. Severity of unique detections: informational 139, low 365, medium 2,129, high 2,009, critical 320." src="assets/overview-light.svg" width="100%">
+  <img alt="15 of 15 sources current; 4,957 unique Windows detections (7,689 entries in rules_windows_all.json); 313 Linux rules; 50 experimental correlations; rules last changed 2026-12-15. Severity of unique detections: informational 139, low 365, medium 2,129, high 2,009, critical 320." src="assets/overview-light.svg" width="100%">
 </picture>
 
 ## Sources
 
 | Source | Status | License | Revision | Last success (UTC) | Detection rules |
 |---|---|---|---|---|---:|
-| [sigmahq](https://github.com/SigmaHQ/sigma) | current | DRL-1.1 | [97a340da810a](https://github.com/SigmaHQ/sigma/tree/97a340da810a1dc0a0f937caf462c912a9923528) | 2026-12-10 15:27 | 3,060 |
-| [adpack](https://github.com/404SecNotFound/Active-Directory-Pentest-Detection-Pack) | current | MIT | [00bfe53ad2da](https://github.com/404SecNotFound/Active-Directory-Pentest-Detection-Pack/tree/00bfe53ad2da9074cf2207d8473fc2e893d64e56) | 2026-12-10 15:27 | 208 |
-| [dragon](https://github.com/frknaykc/Dragon-ThreatResearchHQ) | current | MIT | [47b5f65e6e65](https://github.com/frknaykc/Dragon-ThreatResearchHQ/tree/47b5f65e6e65dc9ce1a4829242cf61ff6e12eb98) | 2026-12-10 15:28 | 37 |
-| [hatchepsoute](https://github.com/Hatchepsoute/sigma-rules) | current | Apache-2.0 | [a0e04d88249f](https://github.com/Hatchepsoute/sigma-rules/tree/a0e04d88249f410f7049cc7d0743031aedc8e384) | 2026-12-10 15:28 | 166 |
-| [hayabusa](https://github.com/Yamato-Security/hayabusa-rules) | current | DRL-1.1 | [3c0023ca7344](https://github.com/Yamato-Security/hayabusa-rules/tree/3c0023ca734422413dd2ad5785c133d883119ae6) | 2026-12-14 15:48 | 203 |
-| [huntress](https://github.com/huntresslabs/threat-intel) | current | MIT | [26d6787bc08e](https://github.com/huntresslabs/threat-intel/tree/26d6787bc08e430548d4a60cf22d23440989c714) | 2026-12-12 15:41 | 46 |
-| [joesecurity](https://github.com/joesecurity/sigma-rules) | current | GPL-3.0 | [cb91be06c8c9](https://github.com/joesecurity/sigma-rules/tree/cb91be06c8c95ce63aa9aa5006a7835678136a96) | 2026-12-10 15:28 | 110 |
-| [loldrivers](https://github.com/magicsword-io/LOLDrivers) | current | Apache-2.0 | [b5196a63758a](https://github.com/magicsword-io/LOLDrivers/tree/b5196a63758a28d1a0ca92f09d4d54be3b4746d9) | 2026-12-10 15:28 | 6 |
-| [lolrmm](https://github.com/magicsword-io/LOLRMM) | current | Apache-2.0 | [0c2d56639673](https://github.com/magicsword-io/LOLRMM/tree/0c2d56639673a232ff9d2548e16c6d045d3a1217) | 2026-12-10 15:28 | 702 |
-| [mbabinski](https://github.com/mbabinski/Sigma-Rules) | current | GPL-3.0 | [9dea7a5c15cf](https://github.com/mbabinski/Sigma-Rules/tree/9dea7a5c15cfd422ec320e7fabd93f0c3634181d) | 2026-12-10 15:28 | 208 |
-| [mdecrevoisier](https://github.com/mdecrevoisier/SIGMA-detection-rules) | current | CC0-1.0 | [d61408af8769](https://github.com/mdecrevoisier/SIGMA-detection-rules/tree/d61408af8769c74c96296b7ccc92d4bc3abb15af) | 2026-12-10 15:28 | 330 |
-| [reversinglabs](https://github.com/reversinglabs/reversinglabs-siem-rules) | current | MIT | [23fc452b527f](https://github.com/reversinglabs/reversinglabs-siem-rules/tree/23fc452b527f2f8e08c26c6dffc0f734e750a2be) | 2026-12-10 15:28 | 7 |
-| [tsale](https://github.com/tsale/Sigma_rules) | current | GPL-3.0 | [f5190e6b6c5b](https://github.com/tsale/Sigma_rules/tree/f5190e6b6c5ba9e6729845f13ac916590e90b0d8) | 2026-12-10 15:28 | 47 |
-| [tyrian](https://github.com/zshguy/tyrian-detection-pack) | current | MIT | [b2cea417bcbd](https://github.com/zshguy/tyrian-detection-pack/tree/b2cea417bcbd1316ac571b29a5dc459ce387a7c2) | 2026-12-10 15:28 | 73 |
-| [wrg11](https://github.com/WRG-11/wrg-sigma-rules) | current | MIT | [97dd777ca4bd](https://github.com/WRG-11/wrg-sigma-rules/tree/97dd777ca4bdb7bdaa1d254cdd106a37584bf7a9) | 2026-12-12 15:41 | 110 |
+| [sigmahq](https://github.com/SigmaHQ/sigma) | current | DRL-1.1 | [f4a212d3de9f](https://github.com/SigmaHQ/sigma/tree/f4a212d3de9f708b25982eac20488578be00dc20) | 2026-12-15 20:24 | 3,060 |
+| [adpack](https://github.com/404SecNotFound/Active-Directory-Pentest-Detection-Pack) | current | MIT | [00bfe53ad2da](https://github.com/404SecNotFound/Active-Directory-Pentest-Detection-Pack/tree/00bfe53ad2da9074cf2207d8473fc2e893d64e56) | 2026-12-15 20:25 | 208 |
+| [dragon](https://github.com/frknaykc/Dragon-ThreatResearchHQ) | current | MIT | [47b5f65e6e65](https://github.com/frknaykc/Dragon-ThreatResearchHQ/tree/47b5f65e6e65dc9ce1a4829242cf61ff6e12eb98) | 2026-12-15 20:25 | 37 |
+| [hatchepsoute](https://github.com/Hatchepsoute/sigma-rules) | current | Apache-2.0 | [a0e04d88249f](https://github.com/Hatchepsoute/sigma-rules/tree/a0e04d88249f410f7049cc7d0743031aedc8e384) | 2026-12-15 20:25 | 166 |
+| [hayabusa](https://github.com/Yamato-Security/hayabusa-rules) | current | DRL-1.1 | [f55e4953c846](https://github.com/Yamato-Security/hayabusa-rules/tree/f55e4953c8465770bc0ec38926fdbcb35ca4182c) | 2026-12-15 20:25 | 203 |
+| [huntress](https://github.com/huntresslabs/threat-intel) | current | MIT | [26d6787bc08e](https://github.com/huntresslabs/threat-intel/tree/26d6787bc08e430548d4a60cf22d23440989c714) | 2026-12-15 20:25 | 46 |
+| [joesecurity](https://github.com/joesecurity/sigma-rules) | current | GPL-3.0 | [cb91be06c8c9](https://github.com/joesecurity/sigma-rules/tree/cb91be06c8c95ce63aa9aa5006a7835678136a96) | 2026-12-15 20:25 | 110 |
+| [loldrivers](https://github.com/magicsword-io/LOLDrivers) | current | Apache-2.0 | [1c30dbea02b2](https://github.com/magicsword-io/LOLDrivers/tree/1c30dbea02b2ab130f4d80740a1a8eb78690adc9) | 2026-12-15 20:25 | 6 |
+| [lolrmm](https://github.com/magicsword-io/LOLRMM) | current | Apache-2.0 | [0c2d56639673](https://github.com/magicsword-io/LOLRMM/tree/0c2d56639673a232ff9d2548e16c6d045d3a1217) | 2026-12-15 20:25 | 702 |
+| [mbabinski](https://github.com/mbabinski/Sigma-Rules) | current | GPL-3.0 | [9dea7a5c15cf](https://github.com/mbabinski/Sigma-Rules/tree/9dea7a5c15cfd422ec320e7fabd93f0c3634181d) | 2026-12-15 20:25 | 208 |
+| [mdecrevoisier](https://github.com/mdecrevoisier/SIGMA-detection-rules) | current | CC0-1.0 | [d61408af8769](https://github.com/mdecrevoisier/SIGMA-detection-rules/tree/d61408af8769c74c96296b7ccc92d4bc3abb15af) | 2026-12-15 20:25 | 330 |
+| [reversinglabs](https://github.com/reversinglabs/reversinglabs-siem-rules) | current | MIT | [23fc452b527f](https://github.com/reversinglabs/reversinglabs-siem-rules/tree/23fc452b527f2f8e08c26c6dffc0f734e750a2be) | 2026-12-15 20:25 | 7 |
+| [tsale](https://github.com/tsale/Sigma_rules) | current | GPL-3.0 | [f5190e6b6c5b](https://github.com/tsale/Sigma_rules/tree/f5190e6b6c5ba9e6729845f13ac916590e90b0d8) | 2026-12-15 20:25 | 47 |
+| [tyrian](https://github.com/zshguy/tyrian-detection-pack) | current | MIT | [b2cea417bcbd](https://github.com/zshguy/tyrian-detection-pack/tree/b2cea417bcbd1316ac571b29a5dc459ce387a7c2) | 2026-12-15 20:25 | 73 |
+| [wrg11](https://github.com/WRG-11/wrg-sigma-rules) | current | MIT | [97dd777ca4bd](https://github.com/WRG-11/wrg-sigma-rules/tree/97dd777ca4bdb7bdaa1d254cdd106a37584bf7a9) | 2026-12-15 20:25 | 110 |
 
 ## Inside `rules_windows_all.json`
 

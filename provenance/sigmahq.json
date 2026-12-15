@@ -27836,7 +27836,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_cmd_path_traversal.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "669fcb6d30e0b4262649ccb9225c6e5efd822472f5470894cbec33d30a07c591"
+      "sha256": "6424022d5f98b25fec0b4231bf2ea51baaf2956a026a0a61d9b26e01ca0d7c4f"
     },
     {
       "document": "0",
@@ -28802,7 +28802,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_hktl_covenant.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "2606bc69510beaaf9bcc2fcc0fb0cc6d89a82b0221755e93c826bb5340fe2dc5"
+      "sha256": "e7669204f2abbc65cdbd4662ba37838b19309d5cdf0251c59b6b9af669c8b772"
     },
     {
       "document": "0",
@@ -39484,7 +39484,7 @@
       "path": "rules-emerging-threats/2023/Malware/Ursnif/proc_creation_win_malware_ursnif_cmd_redirection.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "66338c6029957479d6e29b0c1844a317bdf70068f467223a6a0e4fa1c8fdd0a9"
+      "sha256": "3846e8ceb2e2be7506aa800ec63d4c1b0780251deb3873f587af234ceaf1f6d2"
     },
     {
       "document": "0",
@@ -41304,7 +41304,7 @@
       "path": "rules-threat-hunting/windows/process_creation/proc_creation_win_susp_script_exec_from_compressed_parent.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "dc3bfb5d6d8c6cb96ef8493e99d7febc589fedc87dfba07fd1ae88cbe72d2bf6"
+      "sha256": "e5491ab36d0b24db85d2a3c6f044985abfa53a23a704d2c6792258d59d024cdb"
     },
     {
       "document": "0",
@@ -54773,7 +54773,7 @@
       "document": "0",
       "id": "087790e3-3287-436c-bccf-cbd0184a7db1",
       "path": "rules/windows/process_creation/proc_creation_win_cmd_path_traversal.yml",
-      "sha256": "669fcb6d30e0b4262649ccb9225c6e5efd822472f5470894cbec33d30a07c591"
+      "sha256": "6424022d5f98b25fec0b4231bf2ea51baaf2956a026a0a61d9b26e01ca0d7c4f"
     },
     {
       "adaptations": {},
@@ -55739,7 +55739,7 @@
       "document": "0",
       "id": "c260b6db-48ba-4b4a-a76f-2f67644e99d2",
       "path": "rules/windows/process_creation/proc_creation_win_hktl_covenant.yml",
-      "sha256": "2606bc69510beaaf9bcc2fcc0fb0cc6d89a82b0221755e93c826bb5340fe2dc5"
+      "sha256": "e7669204f2abbc65cdbd4662ba37838b19309d5cdf0251c59b6b9af669c8b772"
     },
     {
       "adaptations": {},
@@ -66484,7 +66484,7 @@
       "document": "0",
       "id": "7aaa5739-12fc-41aa-b98b-23ec27d42bdf",
       "path": "rules-emerging-threats/2023/Malware/Ursnif/proc_creation_win_malware_ursnif_cmd_redirection.yml",
-      "sha256": "66338c6029957479d6e29b0c1844a317bdf70068f467223a6a0e4fa1c8fdd0a9"
+      "sha256": "3846e8ceb2e2be7506aa800ec63d4c1b0780251deb3873f587af234ceaf1f6d2"
     },
     {
       "adaptations": {},
@@ -68507,7 +68507,7 @@
       "document": "0",
       "id": "95724fc1-a258-4674-97db-a30351981c5a",
       "path": "rules-threat-hunting/windows/process_creation/proc_creation_win_susp_script_exec_from_compressed_parent.yml",
-      "sha256": "dc3bfb5d6d8c6cb96ef8493e99d7febc589fedc87dfba07fd1ae88cbe72d2bf6"
+      "sha256": "e5491ab36d0b24db85d2a3c6f044985abfa53a23a704d2c6792258d59d024cdb"
     },
     {
       "adaptations": {},
@@ -68616,7 +68616,7 @@
     }
   ],
   "repository": "SigmaHQ/sigma",
-  "revision": "97a340da810a1dc0a0f937caf462c912a9923528",
+  "revision": "f4a212d3de9f708b25982eac20488578be00dc20",
   "source": "sigmahq",
   "status": "validated",
   "tools": {
