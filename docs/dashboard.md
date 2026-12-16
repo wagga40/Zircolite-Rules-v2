@@ -4,7 +4,7 @@ Generated from the verified release on every update; do not edit.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
-  <img alt="15 of 15 sources current; 4,957 unique Windows detections (7,689 entries in rules_windows_all.json); 313 Linux rules; 50 experimental correlations; rules last changed 2026-12-15. Severity of unique detections: informational 139, low 365, medium 2,129, high 2,009, critical 320." src="assets/overview-light.svg" width="100%">
+  <img alt="15 of 15 sources current; 4,957 unique Windows detections (7,689 entries in rules_windows_all.json); 313 Linux rules; 50 experimental correlations; rules last changed 2026-12-16. Severity of unique detections: informational 139, low 365, medium 2,129, high 2,009, critical 320." src="assets/overview-light.svg" width="100%">
 </picture>
 
 ## Sources
@@ -15,7 +15,7 @@ Generated from the verified release on every update; do not edit.
 | [adpack](https://github.com/404SecNotFound/Active-Directory-Pentest-Detection-Pack) | current | MIT | [00bfe53ad2da](https://github.com/404SecNotFound/Active-Directory-Pentest-Detection-Pack/tree/00bfe53ad2da9074cf2207d8473fc2e893d64e56) | 2026-12-15 20:25 | 208 |
 | [dragon](https://github.com/frknaykc/Dragon-ThreatResearchHQ) | current | MIT | [47b5f65e6e65](https://github.com/frknaykc/Dragon-ThreatResearchHQ/tree/47b5f65e6e65dc9ce1a4829242cf61ff6e12eb98) | 2026-12-15 20:25 | 37 |
 | [hatchepsoute](https://github.com/Hatchepsoute/sigma-rules) | current | Apache-2.0 | [a0e04d88249f](https://github.com/Hatchepsoute/sigma-rules/tree/a0e04d88249f410f7049cc7d0743031aedc8e384) | 2026-12-15 20:25 | 166 |
-| [hayabusa](https://github.com/Yamato-Security/hayabusa-rules) | current | DRL-1.1 | [f55e4953c846](https://github.com/Yamato-Security/hayabusa-rules/tree/f55e4953c8465770bc0ec38926fdbcb35ca4182c) | 2026-12-15 20:25 | 203 |
+| [hayabusa](https://github.com/Yamato-Security/hayabusa-rules) | current | DRL-1.1 | [f7f5fa9057ba](https://github.com/Yamato-Security/hayabusa-rules/tree/f7f5fa9057ba6cd1f219a6c48fe7181f34957ebe) | 2026-12-16 12:32 | 203 |
 | [huntress](https://github.com/huntresslabs/threat-intel) | current | MIT | [26d6787bc08e](https://github.com/huntresslabs/threat-intel/tree/26d6787bc08e430548d4a60cf22d23440989c714) | 2026-12-15 20:25 | 46 |
 | [joesecurity](https://github.com/joesecurity/sigma-rules) | current | GPL-3.0 | [cb91be06c8c9](https://github.com/joesecurity/sigma-rules/tree/cb91be06c8c95ce63aa9aa5006a7835678136a96) | 2026-12-15 20:25 | 110 |
 | [loldrivers](https://github.com/magicsword-io/LOLDrivers) | current | Apache-2.0 | [1c30dbea02b2](https://github.com/magicsword-io/LOLDrivers/tree/1c30dbea02b2ab130f4d80740a1a8eb78690adc9) | 2026-12-15 20:25 | 6 |
