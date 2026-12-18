@@ -5231,7 +5231,7 @@
       "rules_windows_sysmon.json": "0178354555074c97ec02b9f82f9ae13ccba73238957b5a71046aee378be36081"
     },
     "repository": "SigmaHQ/sigma",
-    "revision": "f4a212d3de9f708b25982eac20488578be00dc20"
+    "revision": "9860d0e7c7dff5cb1bc465b3fb4f0c9a781a1072"
   },
   "official_duplicates_removed": {
     "generic/correlations": 0,
@@ -7473,7 +7473,7 @@
     "pysigma-backend-sqlite": "2.3.0",
     "pysigma-pipeline-sysmon": "3.0.0",
     "pysigma-pipeline-windows": "3.0.0",
-    "python": "3.14.10",
+    "python": "3.14.11",
     "sqlite": "3.46.1"
   }
 }

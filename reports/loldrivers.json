@@ -13,7 +13,7 @@
       "rules_windows_sysmon.json": "0178354555074c97ec02b9f82f9ae13ccba73238957b5a71046aee378be36081"
     },
     "repository": "SigmaHQ/sigma",
-    "revision": "f4a212d3de9f708b25982eac20488578be00dc20"
+    "revision": "9860d0e7c7dff5cb1bc465b3fb4f0c9a781a1072"
   },
   "official_duplicates_removed": {
     "sysmon/correlations": 0,
@@ -73,7 +73,7 @@
     }
   ],
   "repository": "magicsword-io/LOLDrivers",
-  "revision": "1c30dbea02b2ab130f4d80740a1a8eb78690adc9",
+  "revision": "59c904e1c3f7b6cc4bc600e96950f980a91bd8c5",
   "source": "loldrivers",
   "status": "validated",
   "tools": {
@@ -81,7 +81,7 @@
     "pysigma-backend-sqlite": "2.3.0",
     "pysigma-pipeline-sysmon": "3.0.0",
     "pysigma-pipeline-windows": "3.0.0",
-    "python": "3.14.10",
+    "python": "3.14.11",
     "sqlite": "3.46.1"
   }
 }

@@ -64,7 +64,7 @@
       },
       "license": "Apache-2.0",
       "repository": "magicsword-io/LOLDrivers",
-      "revision": "1c30dbea02b2ab130f4d80740a1a8eb78690adc9",
+      "revision": "59c904e1c3f7b6cc4bc600e96950f980a91bd8c5",
       "status": "current"
     },
     "lolrmm": {
@@ -109,7 +109,7 @@
       },
       "license": "DRL-1.1",
       "repository": "SigmaHQ/sigma",
-      "revision": "f4a212d3de9f708b25982eac20488578be00dc20",
+      "revision": "9860d0e7c7dff5cb1bc465b3fb4f0c9a781a1072",
       "status": "current"
     },
     "tsale": {
@@ -136,7 +136,7 @@
       },
       "license": "MIT",
       "repository": "WRG-11/wrg-sigma-rules",
-      "revision": "97dd777ca4bdb7bdaa1d254cdd106a37584bf7a9",
+      "revision": "33d3a12d972dd6c5f249d039d74f264b8801e941",
       "status": "current"
     }
   },
