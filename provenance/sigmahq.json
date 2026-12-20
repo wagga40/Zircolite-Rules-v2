@@ -3900,6 +3900,13 @@
     },
     {
       "document": "0",
+      "path": "rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.yml",
+      "profile": "sysmon",
+      "reason": "logsource product 'linux' is outside this profile",
+      "sha256": "66ef9b63fb3540d8b8c05bc630eaa5d94cdc3808fee79044cd5a1f75d8c86670"
+    },
+    {
+      "document": "0",
       "path": "rules/linux/process_creation/proc_creation_lnx_system_info_discovery.yml",
       "profile": "sysmon",
       "reason": "logsource product 'linux' is outside this profile",
@@ -3967,13 +3974,6 @@
       "profile": "sysmon",
       "reason": "logsource product 'linux' is outside this profile",
       "sha256": "13805f6867c77130862866e5ed24bef49db9b404745abfc9fcea8ae9b9a5400b"
-    },
-    {
-      "document": "0",
-      "path": "rules/linux/process_creation/proc_creation_lnx_webshell_detection.yml",
-      "profile": "sysmon",
-      "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "1a10b19eb3b82e779a406480ce7bafafeb8f72e294c09ba45066b4b12cf144b0"
     },
     {
       "document": "0",
@@ -4855,7 +4855,7 @@
       "path": "rules/web/product/apache/web_apache_segfault.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "6d846938649299d6c26f064cf690323898619bc0762aa2643444aa2cb9c651b5"
+      "sha256": "58be5f270caf0b47a5de5d0f7c301ea31d0194bf45cece2e8407b64e177c26c8"
     },
     {
       "document": "0",
@@ -5233,14 +5233,14 @@
       "path": "rules-emerging-threats/2010/Exploits/CVE-2010-5278/web_cve_2010_5278_exploitation_attempt.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "ddec720cd0a115c0b312e88572d121ddee7855854f31c3aac47f0d8812fcd963"
+      "sha256": "71dc5cbd04d7978ba5e70bb8c6cfc06ddd031d7394130b34c969f9b3037acaec"
     },
     {
       "document": "0",
       "path": "rules-emerging-threats/2014/Exploits/CVE-2014-6287/web_cve_2014_6287_hfs_rce.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "6274872a01ecb1feaecb6e5e2ec5b7cfc6c98057a90821dd67585afb5fc0e612"
+      "sha256": "ccbdac179d2fd1c9d2cd7f3a6dbd3a79682f742dc5bc326048af0c3842d03de4"
     },
     {
       "document": "0",
@@ -5275,7 +5275,7 @@
       "path": "rules-emerging-threats/2019/Exploits/CVE-2019-11510/web_cve_2019_11510_pulsesecure_exploit.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "f0e193650c4023bfde90e849eeb94b2be03498203e647d9cede2e7267cfa3d7a"
+      "sha256": "d4f020c3e8f44dbaf08453cc9979098d3a167acd7a812c511439014eeef14e7f"
     },
     {
       "document": "0",
@@ -5366,7 +5366,7 @@
       "path": "rules-emerging-threats/2020/Exploits/CVE-2020-28188/web_cve_2020_28188_terramaster_rce_exploit.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "6e5d4fd655a9fef566bcd58a46c2f91a963f159cd46e4533a778099ea6be1fd2"
+      "sha256": "bef21593c65f98064662d9d80e0479168c06bd5142700e4182d230187dacba24"
     },
     {
       "document": "0",
@@ -5387,7 +5387,7 @@
       "path": "rules-emerging-threats/2020/Exploits/CVE-2020-8193/web_cve_2020_8193_8195_citrix_exploit.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "44f204c3f6d9b3d7312e0b2c0b1fa88bf16a2fb1073924076ac445281e01392a"
+      "sha256": "94d8e7489f64f1b8dba13e8c679ffd1dd0873959259f300a45e5847011ac36fa"
     },
     {
       "document": "0",
@@ -5450,7 +5450,7 @@
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-22005/web_cve_2021_22005_vmware_file_upload.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "d630b86f72700e2460a21849de83032c9ffff2013b77bbec4234e6f813dcd374"
+      "sha256": "3410e00190a5352e80f0770ccfee31eea7d2d3e0ed28df94e23cee076814f737"
     },
     {
       "document": "0",
@@ -5464,7 +5464,7 @@
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-22893/web_cve_2021_22893_pulse_secure_rce_exploit.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "96b1609750d7248558bb99f8646e370bea2d6e136ca9d1ec49cae2b46f32e5a7"
+      "sha256": "e30eaa44b2879f49e6670127c40012378fc4963ccfef2631a918c9738c5db022"
     },
     {
       "document": "0",
@@ -5478,7 +5478,7 @@
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-26814/web_cve_2021_26814_wzuh_rce.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "9c0990685106d2eca74233794bc8e3ac24c2f678195ba8d78a5cfa735375cb0f"
+      "sha256": "57d3a010e953ca5b70c6419870805c572c0e525418fd2d9d30f99147e5d191a7"
     },
     {
       "document": "0",
@@ -5492,7 +5492,7 @@
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-27905/web_cve_2021_27905_apache_solr_exploit.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "276f857e3dec669d3f123d8bd4bf80fd630d21c900804365a4c2d611a1f1ea76"
+      "sha256": "f0af3cbff974503f6ada643834f9b6aff7d0b1556663bd3458335637396952b1"
     },
     {
       "document": "0",
@@ -5576,7 +5576,7 @@
       "path": "rules-emerging-threats/2021/Exploits/ProxyShell-Exploit/web_exchange_proxyshell.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "e2c67214b90c8aae23d7f5b1c45f403c28cb8cd46d30bbb7e981810ec629e8a9"
+      "sha256": "4476641369cef0e8f0dda9fd3345aa1712c0feb3d7e942276d79f9a551048130"
     },
     {
       "document": "0",
@@ -5597,7 +5597,7 @@
       "path": "rules-emerging-threats/2021/Malware/Devil-Bait/proxy_malware_devil_bait_c2_communication.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "94943ff3d400cf644105e0c438914409234e1b96ed943491f4f6e99fee9d271d"
+      "sha256": "30571142e5b0437bf1958b3d3e7d5f0a6adc61ce6ec85fb6e3f15b9ee533ce59"
     },
     {
       "document": "0",
@@ -5625,14 +5625,14 @@
       "path": "rules-emerging-threats/2021/TA/UNC2546/web_unc2546_dewmode_php_webshell.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "b1d617847b6bd4b209f42540a9fa68eb257279ff5200471dca034d8c0193095c"
+      "sha256": "80aeb6a1643bfcc16737ab2db8f8eefe7083a7a24158f2184611850877b04e3e"
     },
     {
       "document": "0",
       "path": "rules-emerging-threats/2022/Exploits/CVE-2022-21587/web_cve_2022_21587_oracle_ebs.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "af886cfa5776a0187c002d45f5f8c7cb4000f3da47d4fcecc90b898004630866"
+      "sha256": "2e31ee20d19634c87bae25f876788d257547cf5fb8918beeb84e39627f10c59d"
     },
     {
       "document": "0",
@@ -5681,7 +5681,7 @@
       "path": "rules-emerging-threats/2022/Exploits/CVE-2022-33891/web_cve_2022_33891_spark_shell_command_injection.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "6e3e67ef91a6951e221159d3d4387c90807d35bbb5e5ca3a08d2b19ea76f3915"
+      "sha256": "e44d7dfce08849578f65093538c8320af419ec51f00c79581f7d6ad3630e67f1"
     },
     {
       "document": "0",
@@ -6087,7 +6087,7 @@
       "path": "rules-emerging-threats/2025/Exploits/CVE-2025-4427/web_invanti_epmm_cve_2025_4427_and_cve_2025_4428.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "cff91238e8aa672a2f558efb734a6bd3df5b8a0d13a5450449663c13ba22db02"
+      "sha256": "de83ef1069e1c4119b8fec2942b0108955b728b67d1913b47f9f992362b64e5d"
     },
     {
       "document": "0",
@@ -6207,6 +6207,13 @@
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
       "sha256": "2bed4c6cc2dc26d471d2508c2d419f8f98f097d2c7c5e505bd48be5b24236e31"
+    },
+    {
+      "document": "0",
+      "path": "rules-emerging-threats/2026/Exploits/php2shell/web_error_php_exploit_php2shell_indicators.yml",
+      "profile": "sysmon",
+      "reason": "logsource product None is outside this profile",
+      "sha256": "339454257f2988395404f3f285ab147b92924c3ed755c84f568f46ded4c911ec"
     },
     {
       "document": "0",
@@ -10312,6 +10319,13 @@
     },
     {
       "document": "0",
+      "path": "rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.yml",
+      "profile": "generic",
+      "reason": "logsource product 'linux' is outside this profile",
+      "sha256": "66ef9b63fb3540d8b8c05bc630eaa5d94cdc3808fee79044cd5a1f75d8c86670"
+    },
+    {
+      "document": "0",
       "path": "rules/linux/process_creation/proc_creation_lnx_system_info_discovery.yml",
       "profile": "generic",
       "reason": "logsource product 'linux' is outside this profile",
@@ -10379,13 +10393,6 @@
       "profile": "generic",
       "reason": "logsource product 'linux' is outside this profile",
       "sha256": "13805f6867c77130862866e5ed24bef49db9b404745abfc9fcea8ae9b9a5400b"
-    },
-    {
-      "document": "0",
-      "path": "rules/linux/process_creation/proc_creation_lnx_webshell_detection.yml",
-      "profile": "generic",
-      "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "1a10b19eb3b82e779a406480ce7bafafeb8f72e294c09ba45066b4b12cf144b0"
     },
     {
       "document": "0",
@@ -11267,7 +11274,7 @@
       "path": "rules/web/product/apache/web_apache_segfault.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "6d846938649299d6c26f064cf690323898619bc0762aa2643444aa2cb9c651b5"
+      "sha256": "58be5f270caf0b47a5de5d0f7c301ea31d0194bf45cece2e8407b64e177c26c8"
     },
     {
       "document": "0",
@@ -14746,14 +14753,14 @@
       "path": "rules-emerging-threats/2010/Exploits/CVE-2010-5278/web_cve_2010_5278_exploitation_attempt.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "ddec720cd0a115c0b312e88572d121ddee7855854f31c3aac47f0d8812fcd963"
+      "sha256": "71dc5cbd04d7978ba5e70bb8c6cfc06ddd031d7394130b34c969f9b3037acaec"
     },
     {
       "document": "0",
       "path": "rules-emerging-threats/2014/Exploits/CVE-2014-6287/web_cve_2014_6287_hfs_rce.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "6274872a01ecb1feaecb6e5e2ec5b7cfc6c98057a90821dd67585afb5fc0e612"
+      "sha256": "ccbdac179d2fd1c9d2cd7f3a6dbd3a79682f742dc5bc326048af0c3842d03de4"
     },
     {
       "document": "0",
@@ -14809,7 +14816,7 @@
       "path": "rules-emerging-threats/2019/Exploits/CVE-2019-11510/web_cve_2019_11510_pulsesecure_exploit.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "f0e193650c4023bfde90e849eeb94b2be03498203e647d9cede2e7267cfa3d7a"
+      "sha256": "d4f020c3e8f44dbaf08453cc9979098d3a167acd7a812c511439014eeef14e7f"
     },
     {
       "document": "0",
@@ -14900,7 +14907,7 @@
       "path": "rules-emerging-threats/2020/Exploits/CVE-2020-28188/web_cve_2020_28188_terramaster_rce_exploit.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "6e5d4fd655a9fef566bcd58a46c2f91a963f159cd46e4533a778099ea6be1fd2"
+      "sha256": "bef21593c65f98064662d9d80e0479168c06bd5142700e4182d230187dacba24"
     },
     {
       "document": "0",
@@ -14921,7 +14928,7 @@
       "path": "rules-emerging-threats/2020/Exploits/CVE-2020-8193/web_cve_2020_8193_8195_citrix_exploit.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "44f204c3f6d9b3d7312e0b2c0b1fa88bf16a2fb1073924076ac445281e01392a"
+      "sha256": "94d8e7489f64f1b8dba13e8c679ffd1dd0873959259f300a45e5847011ac36fa"
     },
     {
       "document": "0",
@@ -15005,7 +15012,7 @@
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-22005/web_cve_2021_22005_vmware_file_upload.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "d630b86f72700e2460a21849de83032c9ffff2013b77bbec4234e6f813dcd374"
+      "sha256": "3410e00190a5352e80f0770ccfee31eea7d2d3e0ed28df94e23cee076814f737"
     },
     {
       "document": "0",
@@ -15019,7 +15026,7 @@
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-22893/web_cve_2021_22893_pulse_secure_rce_exploit.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "96b1609750d7248558bb99f8646e370bea2d6e136ca9d1ec49cae2b46f32e5a7"
+      "sha256": "e30eaa44b2879f49e6670127c40012378fc4963ccfef2631a918c9738c5db022"
     },
     {
       "document": "0",
@@ -15033,7 +15040,7 @@
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-26814/web_cve_2021_26814_wzuh_rce.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "9c0990685106d2eca74233794bc8e3ac24c2f678195ba8d78a5cfa735375cb0f"
+      "sha256": "57d3a010e953ca5b70c6419870805c572c0e525418fd2d9d30f99147e5d191a7"
     },
     {
       "document": "0",
@@ -15054,7 +15061,7 @@
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-27905/web_cve_2021_27905_apache_solr_exploit.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "276f857e3dec669d3f123d8bd4bf80fd630d21c900804365a4c2d611a1f1ea76"
+      "sha256": "f0af3cbff974503f6ada643834f9b6aff7d0b1556663bd3458335637396952b1"
     },
     {
       "document": "0",
@@ -15166,7 +15173,7 @@
       "path": "rules-emerging-threats/2021/Exploits/ProxyShell-Exploit/web_exchange_proxyshell.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "e2c67214b90c8aae23d7f5b1c45f403c28cb8cd46d30bbb7e981810ec629e8a9"
+      "sha256": "4476641369cef0e8f0dda9fd3345aa1712c0feb3d7e942276d79f9a551048130"
     },
     {
       "document": "0",
@@ -15194,7 +15201,7 @@
       "path": "rules-emerging-threats/2021/Malware/Devil-Bait/proxy_malware_devil_bait_c2_communication.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "94943ff3d400cf644105e0c438914409234e1b96ed943491f4f6e99fee9d271d"
+      "sha256": "30571142e5b0437bf1958b3d3e7d5f0a6adc61ce6ec85fb6e3f15b9ee533ce59"
     },
     {
       "document": "0",
@@ -15271,14 +15278,14 @@
       "path": "rules-emerging-threats/2021/TA/UNC2546/web_unc2546_dewmode_php_webshell.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "b1d617847b6bd4b209f42540a9fa68eb257279ff5200471dca034d8c0193095c"
+      "sha256": "80aeb6a1643bfcc16737ab2db8f8eefe7083a7a24158f2184611850877b04e3e"
     },
     {
       "document": "0",
       "path": "rules-emerging-threats/2022/Exploits/CVE-2022-21587/web_cve_2022_21587_oracle_ebs.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "af886cfa5776a0187c002d45f5f8c7cb4000f3da47d4fcecc90b898004630866"
+      "sha256": "2e31ee20d19634c87bae25f876788d257547cf5fb8918beeb84e39627f10c59d"
     },
     {
       "document": "0",
@@ -15334,7 +15341,7 @@
       "path": "rules-emerging-threats/2022/Exploits/CVE-2022-33891/web_cve_2022_33891_spark_shell_command_injection.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "6e3e67ef91a6951e221159d3d4387c90807d35bbb5e5ca3a08d2b19ea76f3915"
+      "sha256": "e44d7dfce08849578f65093538c8320af419ec51f00c79581f7d6ad3630e67f1"
     },
     {
       "document": "0",
@@ -16055,7 +16062,7 @@
       "path": "rules-emerging-threats/2025/Exploits/CVE-2025-4427/web_invanti_epmm_cve_2025_4427_and_cve_2025_4428.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "cff91238e8aa672a2f558efb734a6bd3df5b8a0d13a5450449663c13ba22db02"
+      "sha256": "de83ef1069e1c4119b8fec2942b0108955b728b67d1913b47f9f992362b64e5d"
     },
     {
       "document": "0",
@@ -16217,6 +16224,13 @@
       "profile": "generic",
       "reason": "no mapping for logsource in this profile",
       "sha256": "ec2769b943b05e9bd154089e5ae88f7d5f95f4002bc917e68260816eae2a2bbc"
+    },
+    {
+      "document": "0",
+      "path": "rules-emerging-threats/2026/Exploits/php2shell/web_error_php_exploit_php2shell_indicators.yml",
+      "profile": "generic",
+      "reason": "logsource product None is outside this profile",
+      "sha256": "339454257f2988395404f3f285ab147b92924c3ed755c84f568f46ded4c911ec"
     },
     {
       "document": "0",
@@ -20080,7 +20094,7 @@
       "path": "rules/web/product/apache/web_apache_segfault.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "6d846938649299d6c26f064cf690323898619bc0762aa2643444aa2cb9c651b5"
+      "sha256": "58be5f270caf0b47a5de5d0f7c301ea31d0194bf45cece2e8407b64e177c26c8"
     },
     {
       "document": "0",
@@ -20605,7 +20619,7 @@
       "path": "rules/windows/builtin/appxdeployment_server/win_appxdeployment_server_full_trust_package_installation.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "e481c4db330c12351c8d5697f5e13ec6d43c1ebab76a9e3f859e880c023cc9cb"
+      "sha256": "1d0840e9b8a550b592f7ebe8d5f8e64bdeb16b1971ee720e2ba708497df5a6cc"
     },
     {
       "document": "0",
@@ -22684,7 +22698,7 @@
       "path": "rules/windows/builtin/wmi/win_wmi_persistence.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "4010a36e7d70db4bda95f1537a79c072963ec3b397b974ff53ac4cfefaf3a0c7"
+      "sha256": "58aeb9bd63a9bcd7f184efceb953a6bcc9d8a9b75d127c3c7bc5cafd868a7fb5"
     },
     {
       "document": "0",
@@ -25715,7 +25729,7 @@
       "path": "rules/windows/powershell/powershell_module/posh_pm_hktl_evil_winrm_execution.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "5f9962f6a06bb37e25310cd707e1da0161b19512af87cebc09ec0059b53e7361"
+      "sha256": "93580f692fd512f8929264dc3c7369e05e2de981d25b39b8beb7d574c982ff4e"
     },
     {
       "document": "0",
@@ -29425,7 +29439,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_icacls_deny.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "75635a9dce8b3db18d9e156461dfe97f8d9faba54fd5974bce312bbe3b2a952b"
+      "sha256": "62d6924d6d5c2a990b0ac78c41c0278c3d2631f8d2b9c450baeda2efffa467ed"
     },
     {
       "document": "0",
@@ -31756,7 +31770,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_pua_pingcastle_script_parent.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "a573a3bc429f7d4c0f968125135780e64afb40bae30e328ac87346584e61f518"
+      "sha256": "79b57cdb55a54e719e40cff64bcac0ad278876aa18d31f006dec4d025fb1a046"
     },
     {
       "document": "0",
@@ -33576,7 +33590,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_susp_browser_launch_from_document_reader_process.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "fa78456ddc8ac8dd0d285fcf3d674ff393c2239d99fb4e5930c5ec738f9a2bc7"
+      "sha256": "479a3cb16a1583d774beef081c25e55cdb95c8cdf46fe2cd8a8b553c94308362"
     },
     {
       "document": "0",
@@ -33926,7 +33940,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_susp_ms_appinstaller_download.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "ec493437e6cdecf54f12cb4a661a71a4a0cd6fae18370a0f8fcbf047351e5647"
+      "sha256": "9265d5015d9479f65114b2af276ca0e8b22b01e82132c30e0d2dc86e4c010ddb"
     },
     {
       "document": "0",
@@ -34249,6 +34263,34 @@
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
       "sha256": "4b24df0142b41edc50606e784314ed91835dcc2341cb65f88adffc8cd4f45855"
+    },
+    {
+      "document": "0",
+      "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process.yml",
+      "profile": "linux",
+      "reason": "logsource product 'windows' is outside this profile",
+      "sha256": "06ed670862147a6112965cfc387861aa1dba3d29762f1e26f2e0ce61e33ffa51"
+    },
+    {
+      "document": "0",
+      "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_hacking.yml",
+      "profile": "linux",
+      "reason": "logsource product 'windows' is outside this profile",
+      "sha256": "660364915dcabe8d062eaee8d69f02ce55330a2cff822e764e04977db5ceb1a4"
+    },
+    {
+      "document": "0",
+      "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_recon.yml",
+      "profile": "linux",
+      "reason": "logsource product 'windows' is outside this profile",
+      "sha256": "d35f03ee7c15a497c0d8ff808f8e6543e10a8a897fa803aa7a41cb9633566933"
+    },
+    {
+      "document": "0",
+      "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_scripting_enum.yml",
+      "profile": "linux",
+      "reason": "logsource product 'windows' is outside this profile",
+      "sha256": "163f6f1bbefcd941a4deda63211d9414c5948c1bb73ae4c2e4ca19e68e534c6a"
     },
     {
       "document": "0",
@@ -34956,34 +34998,6 @@
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
       "sha256": "bd83b28a410589b85ce907907a56adb48b973b2f6372a27c24c1be58464afc19"
-    },
-    {
-      "document": "0",
-      "path": "rules/windows/process_creation/proc_creation_win_webshell_hacking.yml",
-      "profile": "linux",
-      "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "7e798383219b76b934c3cd5b78117896600c70eb46e2f00d01f79e3f1059e39c"
-    },
-    {
-      "document": "0",
-      "path": "rules/windows/process_creation/proc_creation_win_webshell_recon_commands_and_processes.yml",
-      "profile": "linux",
-      "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "6baf7358a3a9d5159fb035e3654ebbc3ed046ab2e04767f663dedfa87c2d1390"
-    },
-    {
-      "document": "0",
-      "path": "rules/windows/process_creation/proc_creation_win_webshell_susp_process_spawned_from_webserver.yml",
-      "profile": "linux",
-      "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "b18e816611ec352cf26ce29e7834bef494a3b8b7e1227f304b25987a7126ed53"
-    },
-    {
-      "document": "0",
-      "path": "rules/windows/process_creation/proc_creation_win_webshell_tool_recon.yml",
-      "profile": "linux",
-      "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "ebb6955781783f6394bc7887940068b68f8f028996ee97ba426137152afa50c1"
     },
     {
       "document": "0",
@@ -36747,7 +36761,7 @@
       "path": "rules/windows/registry/registry_set/registry_set_persistence_event_viewer_events_asp.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "e542a273d500cd115160c2f3fdce10fb327c32dbd15c8f2312746ca254e404ad"
+      "sha256": "855767b12b62c896fc99bdec72c4791e25b687bd5a07f1238e63bd0c87537901"
     },
     {
       "document": "0",
@@ -37377,14 +37391,14 @@
       "path": "rules-emerging-threats/2010/Exploits/CVE-2010-5278/web_cve_2010_5278_exploitation_attempt.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "ddec720cd0a115c0b312e88572d121ddee7855854f31c3aac47f0d8812fcd963"
+      "sha256": "71dc5cbd04d7978ba5e70bb8c6cfc06ddd031d7394130b34c969f9b3037acaec"
     },
     {
       "document": "0",
       "path": "rules-emerging-threats/2014/Exploits/CVE-2014-6287/web_cve_2014_6287_hfs_rce.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "6274872a01ecb1feaecb6e5e2ec5b7cfc6c98057a90821dd67585afb5fc0e612"
+      "sha256": "ccbdac179d2fd1c9d2cd7f3a6dbd3a79682f742dc5bc326048af0c3842d03de4"
     },
     {
       "document": "0",
@@ -37685,7 +37699,7 @@
       "path": "rules-emerging-threats/2019/Exploits/CVE-2019-11510/web_cve_2019_11510_pulsesecure_exploit.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "f0e193650c4023bfde90e849eeb94b2be03498203e647d9cede2e7267cfa3d7a"
+      "sha256": "d4f020c3e8f44dbaf08453cc9979098d3a167acd7a812c511439014eeef14e7f"
     },
     {
       "document": "0",
@@ -37944,7 +37958,7 @@
       "path": "rules-emerging-threats/2020/Exploits/CVE-2020-28188/web_cve_2020_28188_terramaster_rce_exploit.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "6e5d4fd655a9fef566bcd58a46c2f91a963f159cd46e4533a778099ea6be1fd2"
+      "sha256": "bef21593c65f98064662d9d80e0479168c06bd5142700e4182d230187dacba24"
     },
     {
       "document": "0",
@@ -37965,7 +37979,7 @@
       "path": "rules-emerging-threats/2020/Exploits/CVE-2020-8193/web_cve_2020_8193_8195_citrix_exploit.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "44f204c3f6d9b3d7312e0b2c0b1fa88bf16a2fb1073924076ac445281e01392a"
+      "sha256": "94d8e7489f64f1b8dba13e8c679ffd1dd0873959259f300a45e5847011ac36fa"
     },
     {
       "document": "0",
@@ -38210,7 +38224,7 @@
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-22005/web_cve_2021_22005_vmware_file_upload.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "d630b86f72700e2460a21849de83032c9ffff2013b77bbec4234e6f813dcd374"
+      "sha256": "3410e00190a5352e80f0770ccfee31eea7d2d3e0ed28df94e23cee076814f737"
     },
     {
       "document": "0",
@@ -38224,7 +38238,7 @@
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-22893/web_cve_2021_22893_pulse_secure_rce_exploit.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "96b1609750d7248558bb99f8646e370bea2d6e136ca9d1ec49cae2b46f32e5a7"
+      "sha256": "e30eaa44b2879f49e6670127c40012378fc4963ccfef2631a918c9738c5db022"
     },
     {
       "document": "0",
@@ -38245,7 +38259,7 @@
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-26814/web_cve_2021_26814_wzuh_rce.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "9c0990685106d2eca74233794bc8e3ac24c2f678195ba8d78a5cfa735375cb0f"
+      "sha256": "57d3a010e953ca5b70c6419870805c572c0e525418fd2d9d30f99147e5d191a7"
     },
     {
       "document": "0",
@@ -38273,7 +38287,7 @@
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-27905/web_cve_2021_27905_apache_solr_exploit.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "276f857e3dec669d3f123d8bd4bf80fd630d21c900804365a4c2d611a1f1ea76"
+      "sha256": "f0af3cbff974503f6ada643834f9b6aff7d0b1556663bd3458335637396952b1"
     },
     {
       "document": "0",
@@ -38455,7 +38469,7 @@
       "path": "rules-emerging-threats/2021/Exploits/ProxyShell-Exploit/web_exchange_proxyshell.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "e2c67214b90c8aae23d7f5b1c45f403c28cb8cd46d30bbb7e981810ec629e8a9"
+      "sha256": "4476641369cef0e8f0dda9fd3345aa1712c0feb3d7e942276d79f9a551048130"
     },
     {
       "document": "0",
@@ -38553,7 +38567,7 @@
       "path": "rules-emerging-threats/2021/Malware/Devil-Bait/proxy_malware_devil_bait_c2_communication.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "94943ff3d400cf644105e0c438914409234e1b96ed943491f4f6e99fee9d271d"
+      "sha256": "30571142e5b0437bf1958b3d3e7d5f0a6adc61ce6ec85fb6e3f15b9ee533ce59"
     },
     {
       "document": "0",
@@ -38700,7 +38714,7 @@
       "path": "rules-emerging-threats/2021/TA/UNC2546/web_unc2546_dewmode_php_webshell.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "b1d617847b6bd4b209f42540a9fa68eb257279ff5200471dca034d8c0193095c"
+      "sha256": "80aeb6a1643bfcc16737ab2db8f8eefe7083a7a24158f2184611850877b04e3e"
     },
     {
       "document": "0",
@@ -38714,7 +38728,7 @@
       "path": "rules-emerging-threats/2022/Exploits/CVE-2022-21587/web_cve_2022_21587_oracle_ebs.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "af886cfa5776a0187c002d45f5f8c7cb4000f3da47d4fcecc90b898004630866"
+      "sha256": "2e31ee20d19634c87bae25f876788d257547cf5fb8918beeb84e39627f10c59d"
     },
     {
       "document": "0",
@@ -38784,7 +38798,7 @@
       "path": "rules-emerging-threats/2022/Exploits/CVE-2022-33891/web_cve_2022_33891_spark_shell_command_injection.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "6e3e67ef91a6951e221159d3d4387c90807d35bbb5e5ca3a08d2b19ea76f3915"
+      "sha256": "e44d7dfce08849578f65093538c8320af419ec51f00c79581f7d6ad3630e67f1"
     },
     {
       "document": "0",
@@ -40128,7 +40142,7 @@
       "path": "rules-emerging-threats/2025/Exploits/CVE-2025-4427/web_invanti_epmm_cve_2025_4427_and_cve_2025_4428.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "cff91238e8aa672a2f558efb734a6bd3df5b8a0d13a5450449663c13ba22db02"
+      "sha256": "de83ef1069e1c4119b8fec2942b0108955b728b67d1913b47f9f992362b64e5d"
     },
     {
       "document": "0",
@@ -40296,7 +40310,7 @@
       "path": "rules-emerging-threats/2026/Exploits/CVE-2026-33829/proc_creation_win_exploit_cve_2026_33829.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "d153297c0bf50235aafb2c0d87fd9400229a2a4a3e4442e45b14e00984c9223b"
+      "sha256": "44abe38eb22e5435489ac6924c2e522180e1bb1bb1cdb67f4d6ba4d5f3b621d1"
     },
     {
       "document": "0",
@@ -40374,6 +40388,13 @@
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
       "sha256": "5ac2722939bc7bc1172280a31d34d4819f5bfc798402b033ca639db241fa1181"
+    },
+    {
+      "document": "0",
+      "path": "rules-emerging-threats/2026/Exploits/php2shell/web_error_php_exploit_php2shell_indicators.yml",
+      "profile": "linux",
+      "reason": "logsource product None is outside this profile",
+      "sha256": "339454257f2988395404f3f285ab147b92924c3ed755c84f568f46ded4c911ec"
     },
     {
       "document": "0",
@@ -41509,7 +41530,7 @@
       "error": "Keyword search requires fulltext_field and a populated TEXT column; configure fulltext_field and re-ingest old events.",
       "path": "rules/windows/builtin/wmi/win_wmi_persistence.yml",
       "profile": "sysmon",
-      "sha256": "4010a36e7d70db4bda95f1537a79c072963ec3b397b974ff53ac4cfefaf3a0c7",
+      "sha256": "58aeb9bd63a9bcd7f184efceb953a6bcc9d8a9b75d127c3c7bc5cafd868a7fb5",
       "stage": "convert"
     },
     {
@@ -41680,7 +41701,7 @@
       "error": "Keyword search requires fulltext_field and a populated TEXT column; configure fulltext_field and re-ingest old events.",
       "path": "rules/windows/builtin/wmi/win_wmi_persistence.yml",
       "profile": "generic",
-      "sha256": "4010a36e7d70db4bda95f1537a79c072963ec3b397b974ff53ac4cfefaf3a0c7",
+      "sha256": "58aeb9bd63a9bcd7f184efceb953a6bcc9d8a9b75d127c3c7bc5cafd868a7fb5",
       "stage": "convert"
     },
     {
@@ -42135,7 +42156,7 @@
     }
   ],
   "ignored": [],
-  "input_documents": 3778,
+  "input_documents": 3779,
   "official_duplicates_removed": {
     "generic/correlations": 0,
     "generic/events": 0,
@@ -46063,6 +46084,13 @@
     {
       "adaptations": {},
       "document": "0",
+      "id": "818f7b24-0fba-4c49-a073-8b755573b9c7",
+      "path": "rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.yml",
+      "sha256": "66ef9b63fb3540d8b8c05bc630eaa5d94cdc3808fee79044cd5a1f75d8c86670"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
       "id": "42df45e7-e6e9-43b5-8f26-bec5b39cc239",
       "path": "rules/linux/process_creation/proc_creation_lnx_system_info_discovery.yml",
       "sha256": "b9ab4e09bf027bbaf8f58404b4414251219ee7b200321218ea755e40590d01d3"
@@ -46129,13 +46157,6 @@
       "id": "7ab8f73a-fcff-428b-84aa-6a5ff7877dea",
       "path": "rules/linux/process_creation/proc_creation_lnx_vim_shell_execution.yml",
       "sha256": "13805f6867c77130862866e5ed24bef49db9b404745abfc9fcea8ae9b9a5400b"
-    },
-    {
-      "adaptations": {},
-      "document": "0",
-      "id": "818f7b24-0fba-4c49-a073-8b755573b9c7",
-      "path": "rules/linux/process_creation/proc_creation_lnx_webshell_detection.yml",
-      "sha256": "1a10b19eb3b82e779a406480ce7bafafeb8f72e294c09ba45066b4b12cf144b0"
     },
     {
       "adaptations": {},
@@ -47017,7 +47038,7 @@
       "document": "0",
       "id": "1da8ce0b-855d-4004-8860-7d64d42063b1",
       "path": "rules/web/product/apache/web_apache_segfault.yml",
-      "sha256": "6d846938649299d6c26f064cf690323898619bc0762aa2643444aa2cb9c651b5"
+      "sha256": "58be5f270caf0b47a5de5d0f7c301ea31d0194bf45cece2e8407b64e177c26c8"
     },
     {
       "adaptations": {},
@@ -47542,7 +47563,7 @@
       "document": "0",
       "id": "e54279c7-4910-4e2c-902c-c56a25b549f6",
       "path": "rules/windows/builtin/appxdeployment_server/win_appxdeployment_server_full_trust_package_installation.yml",
-      "sha256": "e481c4db330c12351c8d5697f5e13ec6d43c1ebab76a9e3f859e880c023cc9cb"
+      "sha256": "1d0840e9b8a550b592f7ebe8d5f8e64bdeb16b1971ee720e2ba708497df5a6cc"
     },
     {
       "adaptations": {},
@@ -49621,7 +49642,7 @@
       "document": "0",
       "id": "0b7889b4-5577-4521-a60a-3376ee7f9f7b",
       "path": "rules/windows/builtin/wmi/win_wmi_persistence.yml",
-      "sha256": "4010a36e7d70db4bda95f1537a79c072963ec3b397b974ff53ac4cfefaf3a0c7"
+      "sha256": "58aeb9bd63a9bcd7f184efceb953a6bcc9d8a9b75d127c3c7bc5cafd868a7fb5"
     },
     {
       "adaptations": {},
@@ -52652,7 +52673,7 @@
       "document": "0",
       "id": "9fe55ea2-4cd6-4491-8a54-dd6871651b51",
       "path": "rules/windows/powershell/powershell_module/posh_pm_hktl_evil_winrm_execution.yml",
-      "sha256": "5f9962f6a06bb37e25310cd707e1da0161b19512af87cebc09ec0059b53e7361"
+      "sha256": "93580f692fd512f8929264dc3c7369e05e2de981d25b39b8beb7d574c982ff4e"
     },
     {
       "adaptations": {},
@@ -56362,7 +56383,7 @@
       "document": "0",
       "id": "4ae81040-fc1c-4249-bfa3-938d260214d9",
       "path": "rules/windows/process_creation/proc_creation_win_icacls_deny.yml",
-      "sha256": "75635a9dce8b3db18d9e156461dfe97f8d9faba54fd5974bce312bbe3b2a952b"
+      "sha256": "62d6924d6d5c2a990b0ac78c41c0278c3d2631f8d2b9c450baeda2efffa467ed"
     },
     {
       "adaptations": {},
@@ -58693,7 +58714,7 @@
       "document": "0",
       "id": "b37998de-a70b-4f33-b219-ec36bf433dc0",
       "path": "rules/windows/process_creation/proc_creation_win_pua_pingcastle_script_parent.yml",
-      "sha256": "a573a3bc429f7d4c0f968125135780e64afb40bae30e328ac87346584e61f518"
+      "sha256": "79b57cdb55a54e719e40cff64bcac0ad278876aa18d31f006dec4d025fb1a046"
     },
     {
       "adaptations": {},
@@ -60513,7 +60534,7 @@
       "document": "0",
       "id": "1193d960-2369-499f-a158-7b50a31df682",
       "path": "rules/windows/process_creation/proc_creation_win_susp_browser_launch_from_document_reader_process.yml",
-      "sha256": "fa78456ddc8ac8dd0d285fcf3d674ff393c2239d99fb4e5930c5ec738f9a2bc7"
+      "sha256": "479a3cb16a1583d774beef081c25e55cdb95c8cdf46fe2cd8a8b553c94308362"
     },
     {
       "adaptations": {},
@@ -60863,7 +60884,7 @@
       "document": "0",
       "id": "180c7c5c-d64b-4a63-86e9-68910451bc8b",
       "path": "rules/windows/process_creation/proc_creation_win_susp_ms_appinstaller_download.yml",
-      "sha256": "ec493437e6cdecf54f12cb4a661a71a4a0cd6fae18370a0f8fcbf047351e5647"
+      "sha256": "9265d5015d9479f65114b2af276ca0e8b22b01e82132c30e0d2dc86e4c010ddb"
     },
     {
       "adaptations": {},
@@ -61186,6 +61207,34 @@
       "id": "9fc51a3c-81b3-4fa7-b35f-7c02cf10fd2d",
       "path": "rules/windows/process_creation/proc_creation_win_susp_web_request_cmd_and_cmdlets.yml",
       "sha256": "4b24df0142b41edc50606e784314ed91835dcc2341cb65f88adffc8cd4f45855"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "8202070f-edeb-4d31-a010-a26c72ac5600",
+      "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process.yml",
+      "sha256": "06ed670862147a6112965cfc387861aa1dba3d29762f1e26f2e0ce61e33ffa51"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "4ebc877f-4612-45cb-b3a5-8e3834db36c9",
+      "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_hacking.yml",
+      "sha256": "660364915dcabe8d062eaee8d69f02ce55330a2cff822e764e04977db5ceb1a4"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "bed2a484-9348-4143-8a8a-b801c979301c",
+      "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_recon.yml",
+      "sha256": "d35f03ee7c15a497c0d8ff808f8e6543e10a8a897fa803aa7a41cb9633566933"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "f64e5c19-879c-4bae-b471-6d84c8339677",
+      "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_scripting_enum.yml",
+      "sha256": "163f6f1bbefcd941a4deda63211d9414c5948c1bb73ae4c2e4ca19e68e534c6a"
     },
     {
       "adaptations": {},
@@ -61893,34 +61942,6 @@
       "id": "fa3c117a-bc0d-416e-a31b-0c0e80653efb",
       "path": "rules/windows/process_creation/proc_creation_win_webshell_chopper.yml",
       "sha256": "bd83b28a410589b85ce907907a56adb48b973b2f6372a27c24c1be58464afc19"
-    },
-    {
-      "adaptations": {},
-      "document": "0",
-      "id": "4ebc877f-4612-45cb-b3a5-8e3834db36c9",
-      "path": "rules/windows/process_creation/proc_creation_win_webshell_hacking.yml",
-      "sha256": "7e798383219b76b934c3cd5b78117896600c70eb46e2f00d01f79e3f1059e39c"
-    },
-    {
-      "adaptations": {},
-      "document": "0",
-      "id": "bed2a484-9348-4143-8a8a-b801c979301c",
-      "path": "rules/windows/process_creation/proc_creation_win_webshell_recon_commands_and_processes.yml",
-      "sha256": "6baf7358a3a9d5159fb035e3654ebbc3ed046ab2e04767f663dedfa87c2d1390"
-    },
-    {
-      "adaptations": {},
-      "document": "0",
-      "id": "8202070f-edeb-4d31-a010-a26c72ac5600",
-      "path": "rules/windows/process_creation/proc_creation_win_webshell_susp_process_spawned_from_webserver.yml",
-      "sha256": "b18e816611ec352cf26ce29e7834bef494a3b8b7e1227f304b25987a7126ed53"
-    },
-    {
-      "adaptations": {},
-      "document": "0",
-      "id": "f64e5c19-879c-4bae-b471-6d84c8339677",
-      "path": "rules/windows/process_creation/proc_creation_win_webshell_tool_recon.yml",
-      "sha256": "ebb6955781783f6394bc7887940068b68f8f028996ee97ba426137152afa50c1"
     },
     {
       "adaptations": {},
@@ -63684,7 +63705,7 @@
       "document": "0",
       "id": "a1e11042-a74a-46e6-b07c-c4ce8ecc239b",
       "path": "rules/windows/registry/registry_set/registry_set_persistence_event_viewer_events_asp.yml",
-      "sha256": "e542a273d500cd115160c2f3fdce10fb327c32dbd15c8f2312746ca254e404ad"
+      "sha256": "855767b12b62c896fc99bdec72c4791e25b687bd5a07f1238e63bd0c87537901"
     },
     {
       "adaptations": {},
@@ -64314,14 +64335,14 @@
       "document": "0",
       "id": "a4a899e8-fd7a-49dd-b5a8-7044def72d61",
       "path": "rules-emerging-threats/2010/Exploits/CVE-2010-5278/web_cve_2010_5278_exploitation_attempt.yml",
-      "sha256": "ddec720cd0a115c0b312e88572d121ddee7855854f31c3aac47f0d8812fcd963"
+      "sha256": "71dc5cbd04d7978ba5e70bb8c6cfc06ddd031d7394130b34c969f9b3037acaec"
     },
     {
       "adaptations": {},
       "document": "0",
       "id": "a133193c-2daa-4a29-8022-018695fcf0ae",
       "path": "rules-emerging-threats/2014/Exploits/CVE-2014-6287/web_cve_2014_6287_hfs_rce.yml",
-      "sha256": "6274872a01ecb1feaecb6e5e2ec5b7cfc6c98057a90821dd67585afb5fc0e612"
+      "sha256": "ccbdac179d2fd1c9d2cd7f3a6dbd3a79682f742dc5bc326048af0c3842d03de4"
     },
     {
       "adaptations": {},
@@ -64629,7 +64650,7 @@
       "document": "0",
       "id": "2dbc10d7-a797-49a8-8776-49efa6442e60",
       "path": "rules-emerging-threats/2019/Exploits/CVE-2019-11510/web_cve_2019_11510_pulsesecure_exploit.yml",
-      "sha256": "f0e193650c4023bfde90e849eeb94b2be03498203e647d9cede2e7267cfa3d7a"
+      "sha256": "d4f020c3e8f44dbaf08453cc9979098d3a167acd7a812c511439014eeef14e7f"
     },
     {
       "adaptations": {},
@@ -64902,7 +64923,7 @@
       "document": "0",
       "id": "15c312b9-00d0-4feb-8870-7d940a4bdc5e",
       "path": "rules-emerging-threats/2020/Exploits/CVE-2020-28188/web_cve_2020_28188_terramaster_rce_exploit.yml",
-      "sha256": "6e5d4fd655a9fef566bcd58a46c2f91a963f159cd46e4533a778099ea6be1fd2"
+      "sha256": "bef21593c65f98064662d9d80e0479168c06bd5142700e4182d230187dacba24"
     },
     {
       "adaptations": {},
@@ -64923,7 +64944,7 @@
       "document": "0",
       "id": "0d0d9a8a-a49e-4e27-b061-7ce4b936cfb7",
       "path": "rules-emerging-threats/2020/Exploits/CVE-2020-8193/web_cve_2020_8193_8195_citrix_exploit.yml",
-      "sha256": "44f204c3f6d9b3d7312e0b2c0b1fa88bf16a2fb1073924076ac445281e01392a"
+      "sha256": "94d8e7489f64f1b8dba13e8c679ffd1dd0873959259f300a45e5847011ac36fa"
     },
     {
       "adaptations": {},
@@ -65168,7 +65189,7 @@
       "document": "0",
       "id": "b014ea07-8ea0-4859-b517-50a4e5b7ecec",
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-22005/web_cve_2021_22005_vmware_file_upload.yml",
-      "sha256": "d630b86f72700e2460a21849de83032c9ffff2013b77bbec4234e6f813dcd374"
+      "sha256": "3410e00190a5352e80f0770ccfee31eea7d2d3e0ed28df94e23cee076814f737"
     },
     {
       "adaptations": {},
@@ -65182,7 +65203,7 @@
       "document": "0",
       "id": "5525edac-f599-4bfd-b926-3fa69860e766",
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-22893/web_cve_2021_22893_pulse_secure_rce_exploit.yml",
-      "sha256": "96b1609750d7248558bb99f8646e370bea2d6e136ca9d1ec49cae2b46f32e5a7"
+      "sha256": "e30eaa44b2879f49e6670127c40012378fc4963ccfef2631a918c9738c5db022"
     },
     {
       "adaptations": {},
@@ -65203,7 +65224,7 @@
       "document": "0",
       "id": "b9888738-29ed-4c54-96a4-f38c57b84bb3",
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-26814/web_cve_2021_26814_wzuh_rce.yml",
-      "sha256": "9c0990685106d2eca74233794bc8e3ac24c2f678195ba8d78a5cfa735375cb0f"
+      "sha256": "57d3a010e953ca5b70c6419870805c572c0e525418fd2d9d30f99147e5d191a7"
     },
     {
       "adaptations": {},
@@ -65231,7 +65252,7 @@
       "document": "0",
       "id": "0bbcd74b-0596-41a4-94a0-4e88a76ffdb3",
       "path": "rules-emerging-threats/2021/Exploits/CVE-2021-27905/web_cve_2021_27905_apache_solr_exploit.yml",
-      "sha256": "276f857e3dec669d3f123d8bd4bf80fd630d21c900804365a4c2d611a1f1ea76"
+      "sha256": "f0af3cbff974503f6ada643834f9b6aff7d0b1556663bd3458335637396952b1"
     },
     {
       "adaptations": {},
@@ -65420,7 +65441,7 @@
       "document": "0",
       "id": "23eee45e-933b-49f9-ae1b-df706d2d52ef",
       "path": "rules-emerging-threats/2021/Exploits/ProxyShell-Exploit/web_exchange_proxyshell.yml",
-      "sha256": "e2c67214b90c8aae23d7f5b1c45f403c28cb8cd46d30bbb7e981810ec629e8a9"
+      "sha256": "4476641369cef0e8f0dda9fd3345aa1712c0feb3d7e942276d79f9a551048130"
     },
     {
       "adaptations": {},
@@ -65518,7 +65539,7 @@
       "document": "0",
       "id": "514c50c9-373a-46e5-9012-f0327c526c8f",
       "path": "rules-emerging-threats/2021/Malware/Devil-Bait/proxy_malware_devil_bait_c2_communication.yml",
-      "sha256": "94943ff3d400cf644105e0c438914409234e1b96ed943491f4f6e99fee9d271d"
+      "sha256": "30571142e5b0437bf1958b3d3e7d5f0a6adc61ce6ec85fb6e3f15b9ee533ce59"
     },
     {
       "adaptations": {},
@@ -65665,7 +65686,7 @@
       "document": "0",
       "id": "fdf96c90-42d5-4406-8a9c-14a2c9a016b5",
       "path": "rules-emerging-threats/2021/TA/UNC2546/web_unc2546_dewmode_php_webshell.yml",
-      "sha256": "b1d617847b6bd4b209f42540a9fa68eb257279ff5200471dca034d8c0193095c"
+      "sha256": "80aeb6a1643bfcc16737ab2db8f8eefe7083a7a24158f2184611850877b04e3e"
     },
     {
       "adaptations": {},
@@ -65679,7 +65700,7 @@
       "document": "0",
       "id": "d033cb8a-8669-4a8e-a974-48d4185a8503",
       "path": "rules-emerging-threats/2022/Exploits/CVE-2022-21587/web_cve_2022_21587_oracle_ebs.yml",
-      "sha256": "af886cfa5776a0187c002d45f5f8c7cb4000f3da47d4fcecc90b898004630866"
+      "sha256": "2e31ee20d19634c87bae25f876788d257547cf5fb8918beeb84e39627f10c59d"
     },
     {
       "adaptations": {},
@@ -65770,7 +65791,7 @@
       "document": "0",
       "id": "1a9a04fd-02d1-465c-abad-d733fd409f9c",
       "path": "rules-emerging-threats/2022/Exploits/CVE-2022-33891/web_cve_2022_33891_spark_shell_command_injection.yml",
-      "sha256": "6e3e67ef91a6951e221159d3d4387c90807d35bbb5e5ca3a08d2b19ea76f3915"
+      "sha256": "e44d7dfce08849578f65093538c8320af419ec51f00c79581f7d6ad3630e67f1"
     },
     {
       "adaptations": {},
@@ -67198,7 +67219,7 @@
       "document": "0",
       "id": "41956f7c-7a6b-46d6-b6bb-da6eb2e83fbe",
       "path": "rules-emerging-threats/2025/Exploits/CVE-2025-4427/web_invanti_epmm_cve_2025_4427_and_cve_2025_4428.yml",
-      "sha256": "cff91238e8aa672a2f558efb734a6bd3df5b8a0d13a5450449663c13ba22db02"
+      "sha256": "de83ef1069e1c4119b8fec2942b0108955b728b67d1913b47f9f992362b64e5d"
     },
     {
       "adaptations": {},
@@ -67429,7 +67450,7 @@
       "document": "0",
       "id": "7c3a5b1d-9e2f-4a8c-b5d7-1e0f3c6a9b2d",
       "path": "rules-emerging-threats/2026/Exploits/CVE-2026-33829/proc_creation_win_exploit_cve_2026_33829.yml",
-      "sha256": "d153297c0bf50235aafb2c0d87fd9400229a2a4a3e4442e45b14e00984c9223b"
+      "sha256": "44abe38eb22e5435489ac6924c2e522180e1bb1bb1cdb67f4d6ba4d5f3b621d1"
     },
     {
       "adaptations": {},
@@ -67507,6 +67528,13 @@
       "id": "a7c3e5f2-8b1d-4e9a-b6c2-3d7f5e8a9b4c",
       "path": "rules-emerging-threats/2026/Exploits/RedSun/win_defender_exploit_redsun_tiering_engine_detected_as_eicar.yml",
       "sha256": "5ac2722939bc7bc1172280a31d34d4819f5bfc798402b033ca639db241fa1181"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
+      "id": "b06a77af-8470-40ab-b661-1bab468beadf",
+      "path": "rules-emerging-threats/2026/Exploits/php2shell/web_error_php_exploit_php2shell_indicators.yml",
+      "sha256": "339454257f2988395404f3f285ab147b92924c3ed755c84f568f46ded4c911ec"
     },
     {
       "adaptations": {},
@@ -68616,7 +68644,7 @@
     }
   ],
   "repository": "SigmaHQ/sigma",
-  "revision": "9860d0e7c7dff5cb1bc465b3fb4f0c9a781a1072",
+  "revision": "5ba74f214919cf937f1f1c37ea0044940913eca0",
   "source": "sigmahq",
   "status": "validated",
   "tools": {
