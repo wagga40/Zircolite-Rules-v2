@@ -2,7 +2,7 @@
   "aggregates": {
     "windows_all": {
       "artifacts": {
-        "provenance/windows_all.json": "87a871648c2d84555289507f5eb5a8e1cd899840c3cadb45b55dd57070269170",
+        "provenance/windows_all.json": "9ab68b31a881928bb406699b34cbdeb7180e57fdbb04481869ddf94bfb8ea61a",
         "rules_windows_all.json": "7569b7d4bc589205c74abb3c84db5da3e6b3299f757c149ef1cf4dd4a7801e70"
       },
       "inputs": {
@@ -75,7 +75,7 @@
           },
           "license": "Apache-2.0",
           "repository": "magicsword-io/LOLRMM",
-          "revision": "0c2d56639673a232ff9d2548e16c6d045d3a1217",
+          "revision": "080b33950dfcbb52fcbcc107d3db60cd392326f0",
           "status": "current"
         },
         "mbabinski": {
@@ -350,15 +350,15 @@
     "lolrmm": {
       "artifacts": {
         "licenses/lolrmm.txt": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
-        "provenance/lolrmm.json": "ef754a5c5bfe983842dedbef96a4f59dff857593ec9f9c335840bb32d7125acd",
+        "provenance/lolrmm.json": "3a413a6540a67c88d5c2d10c21d052ecfc129b49397465287cc670960b301f9c",
         "rules_lolrmm_windows_generic.json": "cd7244050fa82b577bde7278c8f5e0fb1d5e3164240903e941f8b2024b0ff2cc",
         "rules_lolrmm_windows_merged.json": "db39f4fda13e3562de2e9ab9fcc027e09e7bcc22ec767a62ea385c867c5a9369",
         "rules_lolrmm_windows_sysmon.json": "ea1322c0ecc0e9b4802738c197c89c67d6ed11ad36b07cd33bfde9f5aba221a6"
       },
-      "last_success": "2026-12-20T06:35:25+00:00",
+      "last_success": "2026-12-21T07:23:34+00:00",
       "license": "Apache-2.0",
       "repository": "magicsword-io/LOLRMM",
-      "revision": "0c2d56639673a232ff9d2548e16c6d045d3a1217",
+      "revision": "080b33950dfcbb52fcbcc107d3db60cd392326f0",
       "rule_counts": {
         "rules_lolrmm_windows_generic.json": 376,
         "rules_lolrmm_windows_merged.json": 1078,

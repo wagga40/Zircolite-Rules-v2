@@ -4,7 +4,7 @@ Generated from the verified release on every update; do not edit.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
-  <img alt="15 of 15 sources current; 4,957 unique Windows detections (7,689 entries in rules_windows_all.json); 313 Linux rules; 50 experimental correlations; rules last changed 2026-12-20. Severity of unique detections: informational 139, low 365, medium 2,129, high 2,009, critical 320." src="assets/overview-light.svg" width="100%">
+  <img alt="15 of 15 sources current; 4,957 unique Windows detections (7,689 entries in rules_windows_all.json); 313 Linux rules; 50 experimental correlations; rules last changed 2026-12-21. Severity of unique detections: informational 139, low 365, medium 2,129, high 2,009, critical 320." src="assets/overview-light.svg" width="100%">
 </picture>
 
 ## Sources
@@ -19,7 +19,7 @@ Generated from the verified release on every update; do not edit.
 | [huntress](https://github.com/huntresslabs/threat-intel) | current | MIT | [26d6787bc08e](https://github.com/huntresslabs/threat-intel/tree/26d6787bc08e430548d4a60cf22d23440989c714) | 2026-12-20 06:35 | 46 |
 | [joesecurity](https://github.com/joesecurity/sigma-rules) | current | GPL-3.0 | [cb91be06c8c9](https://github.com/joesecurity/sigma-rules/tree/cb91be06c8c95ce63aa9aa5006a7835678136a96) | 2026-12-20 06:35 | 110 |
 | [loldrivers](https://github.com/magicsword-io/LOLDrivers) | current | Apache-2.0 | [59c904e1c3f7](https://github.com/magicsword-io/LOLDrivers/tree/59c904e1c3f7b6cc4bc600e96950f980a91bd8c5) | 2026-12-20 06:35 | 6 |
-| [lolrmm](https://github.com/magicsword-io/LOLRMM) | current | Apache-2.0 | [0c2d56639673](https://github.com/magicsword-io/LOLRMM/tree/0c2d56639673a232ff9d2548e16c6d045d3a1217) | 2026-12-20 06:35 | 702 |
+| [lolrmm](https://github.com/magicsword-io/LOLRMM) | current | Apache-2.0 | [080b33950dfc](https://github.com/magicsword-io/LOLRMM/tree/080b33950dfcbb52fcbcc107d3db60cd392326f0) | 2026-12-21 07:23 | 702 |
 | [mbabinski](https://github.com/mbabinski/Sigma-Rules) | current | GPL-3.0 | [9dea7a5c15cf](https://github.com/mbabinski/Sigma-Rules/tree/9dea7a5c15cfd422ec320e7fabd93f0c3634181d) | 2026-12-20 06:35 | 208 |
 | [mdecrevoisier](https://github.com/mdecrevoisier/SIGMA-detection-rules) | current | CC0-1.0 | [d61408af8769](https://github.com/mdecrevoisier/SIGMA-detection-rules/tree/d61408af8769c74c96296b7ccc92d4bc3abb15af) | 2026-12-20 06:35 | 330 |
 | [reversinglabs](https://github.com/reversinglabs/reversinglabs-siem-rules) | current | MIT | [23fc452b527f](https://github.com/reversinglabs/reversinglabs-siem-rules/tree/23fc452b527f2f8e08c26c6dffc0f734e750a2be) | 2026-12-20 06:35 | 7 |
