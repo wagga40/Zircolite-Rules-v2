@@ -3819,7 +3819,7 @@
       "path": "rules/linux/process_creation/proc_creation_lnx_susp_hktl_execution.yml",
       "profile": "sysmon",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "a2feefb4d5c0e858f3dc1f45ec35f873463c364d98846728a15592ad75128301"
+      "sha256": "90d8182e9a64e6df086b58db2d2c2d7e342037aefcf1740dda357d444dd90dcc"
     },
     {
       "document": "0",
@@ -10238,7 +10238,7 @@
       "path": "rules/linux/process_creation/proc_creation_lnx_susp_hktl_execution.yml",
       "profile": "generic",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "a2feefb4d5c0e858f3dc1f45ec35f873463c364d98846728a15592ad75128301"
+      "sha256": "90d8182e9a64e6df086b58db2d2c2d7e342037aefcf1740dda357d444dd90dcc"
     },
     {
       "document": "0",
@@ -46002,7 +46002,7 @@
       "document": "0",
       "id": "a015e032-146d-4717-8944-7a1884122111",
       "path": "rules/linux/process_creation/proc_creation_lnx_susp_hktl_execution.yml",
-      "sha256": "a2feefb4d5c0e858f3dc1f45ec35f873463c364d98846728a15592ad75128301"
+      "sha256": "90d8182e9a64e6df086b58db2d2c2d7e342037aefcf1740dda357d444dd90dcc"
     },
     {
       "adaptations": {},
@@ -68644,7 +68644,7 @@
     }
   ],
   "repository": "SigmaHQ/sigma",
-  "revision": "5ba74f214919cf937f1f1c37ea0044940913eca0",
+  "revision": "f76bd016a2a63de3c87ac88324b4a875ae137435",
   "source": "sigmahq",
   "status": "validated",
   "tools": {

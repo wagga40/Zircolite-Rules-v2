@@ -140,12 +140,12 @@
   "input_documents": 13,
   "official_baseline": {
     "artifacts": {
-      "rules_linux.json": "40285cf3efbda008defb7f754d3eacf5f804a313f7974943c20046c454c6df2b",
+      "rules_linux.json": "b8140a99d3b9e8b303ce07c16bcb4c567c0c8a41f137e050e3a8fa833ec88fa8",
       "rules_windows_generic.json": "a03d3d3085782759c086e339a3e1e3313d6f430f61eb4fabfd11fe040552e340",
       "rules_windows_sysmon.json": "ed19a50fab5fb0150b4dc669f8becbf747a7e83495dd89294180f566660adaf3"
     },
     "repository": "SigmaHQ/sigma",
-    "revision": "5ba74f214919cf937f1f1c37ea0044940913eca0"
+    "revision": "f76bd016a2a63de3c87ac88324b4a875ae137435"
   },
   "official_duplicates_removed": {
     "generic/correlations": 0,
