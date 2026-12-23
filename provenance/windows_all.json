@@ -37,7 +37,7 @@
       },
       "license": "DRL-1.1",
       "repository": "Yamato-Security/hayabusa-rules",
-      "revision": "dc3b911255c468fd5d8f9e7dbc99b15111aa8f6d",
+      "revision": "06047f1e3833c35c0c76b9b4519fdab083385176",
       "status": "current"
     },
     "huntress": {
@@ -105,11 +105,11 @@
     },
     "sigmahq": {
       "artifacts": {
-        "rules_windows_merged.json": "825c68a4b644a08f79269473fed00db9bcf5d86408d02f4f2a69410c53b06e99"
+        "rules_windows_merged.json": "e3aa14356ee5ffeb515f6b515246048bf6c8cbd7397f3bf80c80cb6333313919"
       },
       "license": "DRL-1.1",
       "repository": "SigmaHQ/sigma",
-      "revision": "f76bd016a2a63de3c87ac88324b4a875ae137435",
+      "revision": "7e5653f48a85fd2e12f79f2ead7451776e49dce0",
       "status": "current"
     },
     "tsale": {

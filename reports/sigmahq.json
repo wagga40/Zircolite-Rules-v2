@@ -5674,14 +5674,14 @@
       "path": "rules-emerging-threats/2022/Exploits/CVE-2022-33891/proc_creation_lnx_exploit_cve_2022_33891_spark_shell_command_injection.yml",
       "profile": "sysmon",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "22c4cd68a11cc6463a15608b6910f28141e6663dd03e44e92a3b7f6070fbfc83"
+      "sha256": "3f2114032ade23467cdb076ed4a88360c454120eb23c306dac7c45ad65310ee8"
     },
     {
       "document": "0",
       "path": "rules-emerging-threats/2022/Exploits/CVE-2022-33891/web_cve_2022_33891_spark_shell_command_injection.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "e44d7dfce08849578f65093538c8320af419ec51f00c79581f7d6ad3630e67f1"
+      "sha256": "e1071e6688946985595561994a61eee90d44f90d9316cfc0e19f6b8329195d27"
     },
     {
       "document": "0",
@@ -14690,7 +14690,7 @@
       "path": "rules/windows/registry/registry_delete/registry_delete_removal_com_hijacking_registry_key.yml",
       "profile": "generic",
       "reason": "no mapping for logsource in this profile",
-      "sha256": "334ff2d7a7283e4812a69c5fc309634c41e36ea38f46e32bab352dced72bc7d6"
+      "sha256": "3fc571fa2bf38751bf5b7c225d3c7d44b81612760c3e97afc8082a762264d7a0"
     },
     {
       "document": "0",
@@ -15334,14 +15334,14 @@
       "path": "rules-emerging-threats/2022/Exploits/CVE-2022-33891/proc_creation_lnx_exploit_cve_2022_33891_spark_shell_command_injection.yml",
       "profile": "generic",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "22c4cd68a11cc6463a15608b6910f28141e6663dd03e44e92a3b7f6070fbfc83"
+      "sha256": "3f2114032ade23467cdb076ed4a88360c454120eb23c306dac7c45ad65310ee8"
     },
     {
       "document": "0",
       "path": "rules-emerging-threats/2022/Exploits/CVE-2022-33891/web_cve_2022_33891_spark_shell_command_injection.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "e44d7dfce08849578f65093538c8320af419ec51f00c79581f7d6ad3630e67f1"
+      "sha256": "e1071e6688946985595561994a61eee90d44f90d9316cfc0e19f6b8329195d27"
     },
     {
       "document": "0",
@@ -35634,7 +35634,7 @@
       "path": "rules/windows/registry/registry_delete/registry_delete_removal_com_hijacking_registry_key.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "334ff2d7a7283e4812a69c5fc309634c41e36ea38f46e32bab352dced72bc7d6"
+      "sha256": "3fc571fa2bf38751bf5b7c225d3c7d44b81612760c3e97afc8082a762264d7a0"
     },
     {
       "document": "0",
@@ -38798,7 +38798,7 @@
       "path": "rules-emerging-threats/2022/Exploits/CVE-2022-33891/web_cve_2022_33891_spark_shell_command_injection.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "e44d7dfce08849578f65093538c8320af419ec51f00c79581f7d6ad3630e67f1"
+      "sha256": "e1071e6688946985595561994a61eee90d44f90d9316cfc0e19f6b8329195d27"
     },
     {
       "document": "0",
@@ -62578,7 +62578,7 @@
       "document": "0",
       "id": "96f697b0-b499-4e5d-9908-a67bec11cdb6",
       "path": "rules/windows/registry/registry_delete/registry_delete_removal_com_hijacking_registry_key.yml",
-      "sha256": "334ff2d7a7283e4812a69c5fc309634c41e36ea38f46e32bab352dced72bc7d6"
+      "sha256": "3fc571fa2bf38751bf5b7c225d3c7d44b81612760c3e97afc8082a762264d7a0"
     },
     {
       "adaptations": {},
@@ -65784,14 +65784,14 @@
       "document": "0",
       "id": "c8a5f584-cdc8-42cc-8cce-0398e4265de3",
       "path": "rules-emerging-threats/2022/Exploits/CVE-2022-33891/proc_creation_lnx_exploit_cve_2022_33891_spark_shell_command_injection.yml",
-      "sha256": "22c4cd68a11cc6463a15608b6910f28141e6663dd03e44e92a3b7f6070fbfc83"
+      "sha256": "3f2114032ade23467cdb076ed4a88360c454120eb23c306dac7c45ad65310ee8"
     },
     {
       "adaptations": {},
       "document": "0",
       "id": "1a9a04fd-02d1-465c-abad-d733fd409f9c",
       "path": "rules-emerging-threats/2022/Exploits/CVE-2022-33891/web_cve_2022_33891_spark_shell_command_injection.yml",
-      "sha256": "e44d7dfce08849578f65093538c8320af419ec51f00c79581f7d6ad3630e67f1"
+      "sha256": "e1071e6688946985595561994a61eee90d44f90d9316cfc0e19f6b8329195d27"
     },
     {
       "adaptations": {},
@@ -68644,7 +68644,7 @@
     }
   ],
   "repository": "SigmaHQ/sigma",
-  "revision": "f76bd016a2a63de3c87ac88324b4a875ae137435",
+  "revision": "7e5653f48a85fd2e12f79f2ead7451776e49dce0",
   "source": "sigmahq",
   "status": "validated",
   "tools": {
