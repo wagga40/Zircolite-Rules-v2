@@ -4,7 +4,7 @@ Generated from the verified release on every update; do not edit.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
-  <img alt="15 of 15 sources current; 4,957 unique Windows detections (7,689 entries in rules_windows_all.json); 313 Linux rules; 50 experimental correlations; rules last changed 2026-12-23. Severity of unique detections: informational 139, low 365, medium 2,129, high 2,009, critical 320." src="assets/overview-light.svg" width="100%">
+  <img alt="15 of 15 sources current; 4,963 unique Windows detections (7,697 entries in rules_windows_all.json); 311 Linux rules; 55 experimental correlations; rules last changed 2026-12-24. Severity of unique detections: informational 139, low 369, medium 2,130, high 2,010, critical 320." src="assets/overview-light.svg" width="100%">
 </picture>
 
 ## Sources
@@ -15,7 +15,7 @@ Generated from the verified release on every update; do not edit.
 | [adpack](https://github.com/404SecNotFound/Active-Directory-Pentest-Detection-Pack) | current | MIT | [00bfe53ad2da](https://github.com/404SecNotFound/Active-Directory-Pentest-Detection-Pack/tree/00bfe53ad2da9074cf2207d8473fc2e893d64e56) | 2026-12-23 07:22 | 208 |
 | [dragon](https://github.com/frknaykc/Dragon-ThreatResearchHQ) | current | MIT | [47b5f65e6e65](https://github.com/frknaykc/Dragon-ThreatResearchHQ/tree/47b5f65e6e65dc9ce1a4829242cf61ff6e12eb98) | 2026-12-23 07:22 | 37 |
 | [hatchepsoute](https://github.com/Hatchepsoute/sigma-rules) | current | Apache-2.0 | [a0e04d88249f](https://github.com/Hatchepsoute/sigma-rules/tree/a0e04d88249f410f7049cc7d0743031aedc8e384) | 2026-12-23 07:22 | 166 |
-| [hayabusa](https://github.com/Yamato-Security/hayabusa-rules) | current | DRL-1.1 | [06047f1e3833](https://github.com/Yamato-Security/hayabusa-rules/tree/06047f1e3833c35c0c76b9b4519fdab083385176) | 2026-12-23 07:22 | 203 |
+| [hayabusa](https://github.com/Yamato-Security/hayabusa-rules) | current | DRL-1.1 | [b40ee7b28c3e](https://github.com/Yamato-Security/hayabusa-rules/tree/b40ee7b28c3ecb335d520d8ba6beb756fa7f17ef) | 2026-12-24 07:31 | 203 |
 | [huntress](https://github.com/huntresslabs/threat-intel) | current | MIT | [26d6787bc08e](https://github.com/huntresslabs/threat-intel/tree/26d6787bc08e430548d4a60cf22d23440989c714) | 2026-12-23 07:22 | 46 |
 | [joesecurity](https://github.com/joesecurity/sigma-rules) | current | GPL-3.0 | [cb91be06c8c9](https://github.com/joesecurity/sigma-rules/tree/cb91be06c8c95ce63aa9aa5006a7835678136a96) | 2026-12-23 07:22 | 110 |
 | [loldrivers](https://github.com/magicsword-io/LOLDrivers) | current | Apache-2.0 | [59c904e1c3f7](https://github.com/magicsword-io/LOLDrivers/tree/59c904e1c3f7b6cc4bc600e96950f980a91bd8c5) | 2026-12-23 07:22 | 6 |
@@ -25,7 +25,7 @@ Generated from the verified release on every update; do not edit.
 | [reversinglabs](https://github.com/reversinglabs/reversinglabs-siem-rules) | current | MIT | [23fc452b527f](https://github.com/reversinglabs/reversinglabs-siem-rules/tree/23fc452b527f2f8e08c26c6dffc0f734e750a2be) | 2026-12-23 07:22 | 7 |
 | [tsale](https://github.com/tsale/Sigma_rules) | current | GPL-3.0 | [f5190e6b6c5b](https://github.com/tsale/Sigma_rules/tree/f5190e6b6c5ba9e6729845f13ac916590e90b0d8) | 2026-12-23 07:22 | 47 |
 | [tyrian](https://github.com/zshguy/tyrian-detection-pack) | current | MIT | [b2cea417bcbd](https://github.com/zshguy/tyrian-detection-pack/tree/b2cea417bcbd1316ac571b29a5dc459ce387a7c2) | 2026-12-23 07:22 | 73 |
-| [wrg11](https://github.com/WRG-11/wrg-sigma-rules) | current | MIT | [33d3a12d972d](https://github.com/WRG-11/wrg-sigma-rules/tree/33d3a12d972dd6c5f249d039d74f264b8801e941) | 2026-12-23 07:22 | 110 |
+| [wrg11](https://github.com/WRG-11/wrg-sigma-rules) | current | MIT | [313b4ceec3e5](https://github.com/WRG-11/wrg-sigma-rules/tree/313b4ceec3e515de9a925753fcf1a9680d2eb708) | 2026-12-24 07:31 | 114 |
 
 ## Inside `rules_windows_all.json`
 
@@ -33,7 +33,7 @@ Unique detections per severity, counting each rule once:
 
 | Info | Low | Medium | High | Critical |
 |---:|---:|---:|---:|---:|
-| 139 | 365 | 2,129 | 2,009 | 320 |
+| 139 | 369 | 2,130 | 2,010 | 320 |
 
 A rule with several tactics counts once per tactic.
 
@@ -63,7 +63,7 @@ A rule with several tactics counts once per tactic.
 | Command and Control | 946 |
 | Exfiltration | 69 |
 | Impact | 116 |
-| (no tactic tag) | 365 |
+| (no tactic tag) | 371 |
 
 </details>
 
@@ -77,20 +77,20 @@ A rule with several tactics counts once per tactic.
 
 | Log source (top 15) | Rules |
 |---|---:|
-| process_creation | 2,311 |
-| service: security | 470 |
-| file_event | 383 |
-| network_connection | 311 |
+| process_creation | 2,313 |
+| service: security | 475 |
+| file_event | 378 |
+| network_connection | 310 |
 | registry_set | 248 |
 | ps_script | 224 |
-| image_load | 140 |
+| image_load | 142 |
 | service: sysmon | 115 |
 | service: system | 115 |
 | registry_event | 114 |
 | ps_module | 70 |
 | process_access | 42 |
 | service: application | 42 |
-| dns_query | 36 |
+| dns_query | 39 |
 | ps_classic_script | 35 |
 
 </details>
@@ -99,7 +99,7 @@ A rule with several tactics counts once per tactic.
 
 | Ruleset | Entries | Unique IDs | Info | Low | Medium | High | Critical |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [rules_windows_all.json](../rules_windows_all.json) | 7,689 | 4,957 | 146 | 547 | 3,310 | 3,170 | 516 |
+| [rules_windows_all.json](../rules_windows_all.json) | 7,697 | 4,963 | 146 | 551 | 3,316 | 3,169 | 515 |
 | [rules_linux.json](../rules_linux.json) | 217 | 217 | 6 | 56 | 71 | 79 | 5 |
 | [rules_windows_generic.json](../rules_windows_generic.json) | 2,279 | 2,279 | 11 | 164 | 906 | 1,098 | 100 |
 | [rules_windows_merged.json](../rules_windows_merged.json) | 4,527 | 2,843 | 17 | 296 | 1,792 | 2,217 | 205 |
@@ -142,10 +142,10 @@ A rule with several tactics counts once per tactic.
 | [rules_tyrian_windows_generic.json](../rules_tyrian_windows_generic.json) | 57 | 57 | 0 | 0 | 9 | 29 | 19 |
 | [rules_tyrian_windows_merged.json](../rules_tyrian_windows_merged.json) | 61 | 58 | 0 | 0 | 9 | 33 | 19 |
 | [rules_tyrian_windows_sysmon.json](../rules_tyrian_windows_sysmon.json) | 58 | 58 | 0 | 0 | 9 | 30 | 19 |
-| [rules_wrg11_linux.json](../rules_wrg11_linux.json) | 18 | 18 | 0 | 0 | 3 | 11 | 4 |
-| [rules_wrg11_windows_generic.json](../rules_wrg11_windows_generic.json) | 67 | 67 | 1 | 0 | 39 | 25 | 2 |
-| [rules_wrg11_windows_merged.json](../rules_wrg11_windows_merged.json) | 150 | 92 | 1 | 0 | 87 | 58 | 4 |
-| [rules_wrg11_windows_sysmon.json](../rules_wrg11_windows_sysmon.json) | 91 | 91 | 0 | 0 | 54 | 35 | 2 |
+| [rules_wrg11_linux.json](../rules_wrg11_linux.json) | 16 | 16 | 0 | 0 | 5 | 8 | 3 |
+| [rules_wrg11_windows_generic.json](../rules_wrg11_windows_generic.json) | 74 | 74 | 1 | 4 | 44 | 24 | 1 |
+| [rules_wrg11_windows_merged.json](../rules_wrg11_windows_merged.json) | 158 | 98 | 1 | 4 | 93 | 57 | 3 |
+| [rules_wrg11_windows_sysmon.json](../rules_wrg11_windows_sysmon.json) | 97 | 97 | 0 | 4 | 55 | 36 | 2 |
 
 ## Experimental correlation rulesets
 
@@ -165,8 +165,9 @@ Zircolite 4.1 or newer runs these; see [experimental/](../experimental/README.md
 | [rules_mdecrevoisier_windows_generic_correlation.json](../experimental/rules_mdecrevoisier_windows_generic_correlation.json) | 7 | 7 | 0 | 0 | 0 | 7 | 0 |
 | [rules_mdecrevoisier_windows_merged_correlation.json](../experimental/rules_mdecrevoisier_windows_merged_correlation.json) | 7 | 7 | 0 | 0 | 0 | 7 | 0 |
 | [rules_mdecrevoisier_windows_sysmon_correlation.json](../experimental/rules_mdecrevoisier_windows_sysmon_correlation.json) | 7 | 7 | 0 | 0 | 0 | 7 | 0 |
-| [rules_wrg11_windows_generic_correlation.json](../experimental/rules_wrg11_windows_generic_correlation.json) | 12 | 12 | 2 | 0 | 3 | 6 | 1 |
-| [rules_wrg11_windows_merged_correlation.json](../experimental/rules_wrg11_windows_merged_correlation.json) | 24 | 18 | 2 | 0 | 7 | 13 | 2 |
-| [rules_wrg11_windows_sysmon_correlation.json](../experimental/rules_wrg11_windows_sysmon_correlation.json) | 18 | 18 | 2 | 0 | 5 | 9 | 2 |
+| [rules_wrg11_linux_correlation.json](../experimental/rules_wrg11_linux_correlation.json) | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| [rules_wrg11_windows_generic_correlation.json](../experimental/rules_wrg11_windows_generic_correlation.json) | 12 | 12 | 0 | 0 | 7 | 5 | 0 |
+| [rules_wrg11_windows_merged_correlation.json](../experimental/rules_wrg11_windows_merged_correlation.json) | 25 | 21 | 0 | 0 | 11 | 13 | 1 |
+| [rules_wrg11_windows_sysmon_correlation.json](../experimental/rules_wrg11_windows_sysmon_correlation.json) | 21 | 21 | 0 | 0 | 10 | 10 | 1 |
 
 Entries are exported rule objects; SQL variants of one rule share its ID. Profiles overlap, so do not add counts across files. Severity columns count entries at each exact level.

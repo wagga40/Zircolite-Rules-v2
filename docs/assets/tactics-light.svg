@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="504" viewBox="0 0 860 504" role="img" aria-labelledby="title desc">
 <title id="title">ATT&amp;CK tactics</title>
-<desc id="desc">Unique detections in rules_windows_all.json per tactic; a rule can have several. Reconnaissance: 14; Resource Development: 29; Initial Access: 161; Execution: 1,175; Persistence: 875; Privilege Escalation: 724; Defense Evasion: 290; Defense Impairment: 343; Stealth: 933; Credential Access: 476; Discovery: 225; Lateral Movement: 242; Collection: 93; Command and Control: 946; Exfiltration: 69; Impact: 116; (no tactic tag): 365.</desc>
+<desc id="desc">Unique detections in rules_windows_all.json per tactic; a rule can have several. Reconnaissance: 14; Resource Development: 29; Initial Access: 161; Execution: 1,175; Persistence: 875; Privilege Escalation: 724; Defense Evasion: 290; Defense Impairment: 343; Stealth: 933; Credential Access: 476; Discovery: 225; Lateral Movement: 242; Collection: 93; Command and Control: 946; Exfiltration: 69; Impact: 116; (no tactic tag): 371.</desc>
 <style>
 text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0b0b0b; }
 .secondary { fill: #52514e; }
@@ -70,6 +70,6 @@ text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans
 <path class="grow" style="animation-delay:795ms" fill="#2a78d6" d="M224.0 442.0H275.7Q279.7 442.0 279.7 446.0V452.0Q279.7 456.0 275.7 456.0H224.0Z"/>
 <text class="fade secondary" style="animation-delay:1375ms" x="287.7" y="453" font-size="12">116</text>
 <text x="214" y="477" font-size="12" text-anchor="end" class="secondary">(no tactic tag)</text>
-<path class="grow" style="animation-delay:840ms" fill="#898781" d="M224.0 466.0H395.2Q399.2 466.0 399.2 470.0V476.0Q399.2 480.0 395.2 480.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1420ms" x="407.2" y="477" font-size="12">365</text>
+<path class="grow" style="animation-delay:840ms" fill="#898781" d="M224.0 466.0H398.1Q402.1 466.0 402.1 470.0V476.0Q402.1 480.0 398.1 480.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1420ms" x="410.1" y="477" font-size="12">371</text>
 </svg>
