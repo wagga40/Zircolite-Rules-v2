@@ -2,8 +2,8 @@
   "aggregates": {
     "windows_all": {
       "artifacts": {
-        "provenance/windows_all.json": "b433e20234c5bf312a190be7d8350089cfc853b6628dfc3edc2d2afa327d190f",
-        "rules_windows_all.json": "539a81e97f643e1a6e2a435fa17edbc257c09e4b6209fe650865abd07ea7b6e8"
+        "provenance/windows_all.json": "a4ed422b8d1d6dd0175bd634b8251b79eb9447b87001354f43e5ef0f551c0ec0",
+        "rules_windows_all.json": "936529edbcc4bd8d38f72f83cb9489710331448bad0551db6bbcb93c6582a1bd"
       },
       "inputs": {
         "adpack": {
@@ -39,7 +39,7 @@
           },
           "license": "DRL-1.1",
           "repository": "Yamato-Security/hayabusa-rules",
-          "revision": "b40ee7b28c3ecb335d520d8ba6beb756fa7f17ef",
+          "revision": "259081afba55d11a2d121dc86116243a46781051",
           "status": "current"
         },
         "huntress": {
@@ -134,16 +134,16 @@
         },
         "wrg11": {
           "artifacts": {
-            "rules_wrg11_windows_merged.json": "6e9573958f398a70bfb1075f924a54422053552790e774a5c1c57c39857706c1"
+            "rules_wrg11_windows_merged.json": "e0ad9d9e40bcb1dce1b56be99dc28e4a0badea05f09cbd912d7627c6b65be901"
           },
           "license": "MIT",
           "repository": "WRG-11/wrg-sigma-rules",
-          "revision": "313b4ceec3e515de9a925753fcf1a9680d2eb708",
+          "revision": "af0c34458c3c9397b37978cc46f8619bdfe84364",
           "status": "current"
         }
       },
       "rule_counts": {
-        "rules_windows_all.json": 7697
+        "rules_windows_all.json": 7742
       },
       "status": "current"
     }
@@ -249,13 +249,13 @@
       "artifacts": {
         "experimental/rules_hayabusa_windows_native_correlation.json": "84221228be562d93c5582547797f15e0bd98a900df6adf3d8b7a797f2c2c6c33",
         "licenses/hayabusa.txt": "d5f4c36a0528e01cfdd9e4fc60879201d3af49b41c520200643d321fe53da5f9",
-        "provenance/hayabusa.json": "56a9d1e89cde4efbc05026cd080e52b7a9c1ad758345edeace353d46464e55d8",
+        "provenance/hayabusa.json": "788bec21fef27a15cb3b6c88c23ebac28b82e6844deaa0fc2e3142ae37d95a78",
         "rules_hayabusa_windows_native.json": "cfbb6a1facff4c2e1c1e0421204019a517caaa2d9f53b32b2b5b475c26411d7a"
       },
-      "last_success": "2026-12-24T07:31:36+00:00",
+      "last_success": "2026-12-25T07:46:00+00:00",
       "license": "DRL-1.1",
       "repository": "Yamato-Security/hayabusa-rules",
-      "revision": "b40ee7b28c3ecb335d520d8ba6beb756fa7f17ef",
+      "revision": "259081afba55d11a2d121dc86116243a46781051",
       "rule_counts": {
         "experimental/rules_hayabusa_windows_native_correlation.json": 3,
         "rules_hayabusa_windows_native.json": 203
@@ -555,29 +555,29 @@
     "wrg11": {
       "artifacts": {
         "experimental/rules_wrg11_linux_correlation.json": "9f5353926d3e0a3fbf8b9d3a47ead916d7c43325e1ba426343a4b6e8d9e86fe3",
-        "experimental/rules_wrg11_windows_generic_correlation.json": "0de9a8a01937cb841c43269bfc90a0ef24e5d9205212cac32c49b0ceb7ca5083",
-        "experimental/rules_wrg11_windows_merged_correlation.json": "619831377ea91841679bdf7bb78262bd4784b7c56164f9411c8edd279a36fa0e",
-        "experimental/rules_wrg11_windows_sysmon_correlation.json": "730069352327f86a4b132dd4aa750a4ce8a5e02de94480a38ce5d2330ee5c35a",
+        "experimental/rules_wrg11_windows_generic_correlation.json": "94befe5bee167fc00d475525b7b40713a70e17d3b729eac5a6716b836aedd63d",
+        "experimental/rules_wrg11_windows_merged_correlation.json": "29d997866d1e1abf6f87656a1280e7e7bc9e9b9b4990d912f353bb1c9f230055",
+        "experimental/rules_wrg11_windows_sysmon_correlation.json": "82d073004c0efee64849ccb08285d26e02299e2d4cfb035a916e429605db587b",
         "licenses/wrg11.txt": "2af072a300d0c32eac227a1649b34221128b2396c2e44f7571716ff45154c5a1",
-        "provenance/wrg11.json": "19f4ea4d560dde1d76e12384e5a86d63125c6b405e6f19d4816608b3ae0ad2e1",
-        "rules_wrg11_linux.json": "c1b2f34af1ba493019e41579808e37c0970a7f0b68d79614f6e628fc86b0214e",
-        "rules_wrg11_windows_generic.json": "88fe0e6dac253e863bde52e30a6e14314eaab66f428f002a18f2b9e69e96bac3",
-        "rules_wrg11_windows_merged.json": "6e9573958f398a70bfb1075f924a54422053552790e774a5c1c57c39857706c1",
-        "rules_wrg11_windows_sysmon.json": "42afbeeeb819512becdf624a1c90f98a98356fdcced3083e69c1bdecb717fab3"
+        "provenance/wrg11.json": "b90a869a7f56496bbb9f850c8d864f9be560c4d8e56854fc5c1c0d2950701d50",
+        "rules_wrg11_linux.json": "ddf503c8079e48cfe8b211ced6682007e85ef68618a2f4695514a090e2d81bac",
+        "rules_wrg11_windows_generic.json": "17bc0c250b22238141037fc34cb34682670d18d017d7e88164daf8b01d9df5e5",
+        "rules_wrg11_windows_merged.json": "e0ad9d9e40bcb1dce1b56be99dc28e4a0badea05f09cbd912d7627c6b65be901",
+        "rules_wrg11_windows_sysmon.json": "9c117cd79a4f789eaf7bab08ec6ae5f2489f0582bb7d3c3c5aef1e2817718be9"
       },
-      "last_success": "2026-12-24T07:31:56+00:00",
+      "last_success": "2026-12-25T07:46:21+00:00",
       "license": "MIT",
       "repository": "WRG-11/wrg-sigma-rules",
-      "revision": "313b4ceec3e515de9a925753fcf1a9680d2eb708",
+      "revision": "af0c34458c3c9397b37978cc46f8619bdfe84364",
       "rule_counts": {
         "experimental/rules_wrg11_linux_correlation.json": 2,
         "experimental/rules_wrg11_windows_generic_correlation.json": 12,
         "experimental/rules_wrg11_windows_merged_correlation.json": 25,
         "experimental/rules_wrg11_windows_sysmon_correlation.json": 21,
-        "rules_wrg11_linux.json": 16,
-        "rules_wrg11_windows_generic.json": 74,
-        "rules_wrg11_windows_merged.json": 158,
-        "rules_wrg11_windows_sysmon.json": 97
+        "rules_wrg11_linux.json": 29,
+        "rules_wrg11_windows_generic.json": 86,
+        "rules_wrg11_windows_merged.json": 203,
+        "rules_wrg11_windows_sysmon.json": 130
       },
       "status": "current",
       "tools": {

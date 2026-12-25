@@ -911,6 +911,49 @@
     "title": "Template -- Trusted Relationship (third-party/contractor pivot)"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "UAT-6275 (Silent Lynx) shortcuts start PowerShell to fetch and run a script from GitHub for a remote shell.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "A developer who starts an install one-liner from a shortcut or the Run box."
+    ],
+    "filename": "resources/examples/execution/observed_silent_lynx_shortcut_github_script_t1059_001.yml",
+    "id": "4eabd710-f5e3-5dea-bdea-9499be8dd505",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName",
+      "ParentProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (ParentProcessName LIKE '%\\\\explorer.exe' ESCAPE '\\' AND NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' AND CommandLine LIKE '%raw.githubusercontent.com%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1059.001",
+      "wrg.observed",
+      "wrg.severity.medium"
+    ],
+    "title": "Explorer Starts PowerShell That Fetches From GitHub"
+  },
+  {
     "author": "WinstonRedGuard -- sigma plugin canonical templates",
     "channel": [
       "Security"
@@ -1758,6 +1801,47 @@
     "title": "Template -- Windows account created"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "Counterfeit software installers staged the first stage as C:\\Users\\Public\\<random>\\<random>.exe; Microsoft advises pivoting on this shape because names and hashes change on every download.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "A vendor updater that unpacks into a randomly named folder under Public."
+    ],
+    "filename": "resources/examples/execution/observed_counterfeit_installer_public_random_exe_t1204.yml",
+    "id": "baa525b1-068d-5727-b5b0-5ccf72299c2a",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND NewProcessName REGEXP '(?i)\\\\Users\\\\Public\\\\[a-z0-9]{6}\\\\[a-z0-9]{6,8}\\.exe$')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1204.002",
+      "wrg.observed",
+      "wrg.severity.medium"
+    ],
+    "title": "Random-Named Program Under A Random Public Folder"
+  },
+  {
     "author": "WinstonRedGuard -- sigma plugin canonical templates",
     "channel": [
       "Security"
@@ -2304,6 +2388,48 @@
     "title": "Template -- PowerShell .NET Reflection Assembly Load"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "Before running Chaos ransomware the operator fetched the msaRAT installer with curl over plain HTTP on port 443 and saved it in ProgramData.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "An in-house deployment script that serves installers over plain HTTP on port 443."
+    ],
+    "filename": "resources/examples/command_and_control/observed_chaos_msarat_msi_download_to_programdata_t1105.yml",
+    "id": "400c84e1-87bf-5da5-b0ce-05bcd245328a",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\curl.exe' ESCAPE '\\' AND (CommandLine LIKE '%http://%' ESCAPE '\\' AND CommandLine LIKE '%:443/%' ESCAPE '\\' AND CommandLine LIKE '%.msi%' ESCAPE '\\' AND CommandLine LIKE '%\\\\programdata\\\\%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1105",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "curl Downloads An MSI Over Plain HTTP On Port 443 Into ProgramData"
+  },
+  {
     "author": "WinstonRedGuard -- sigma plugin canonical templates",
     "channel": [
       "Security"
@@ -2438,6 +2564,48 @@
     "title": "Template -- Clear Windows Event Logs"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "A UAT-12643 shortcut posing as a PDF uses MpCmdRun.exe -DownloadFile to fetch the payload.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "An administrator testing Defender's download function."
+    ],
+    "filename": "resources/examples/command_and_control/observed_uat12643_mpcmdrun_download_t1105.yml",
+    "id": "5d1a4500-2ea9-53d7-850f-c8521e4acbcd",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\MpCmdRun.exe' ESCAPE '\\' AND CommandLine LIKE '%-DownloadFile%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1105",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "MpCmdRun Downloads A File"
+  },
+  {
     "author": "WRG-11",
     "channel": [
       "Security"
@@ -2485,6 +2653,47 @@
     "title": "Photo ZIP campaign Node.js implant persistence via HKCU Run key -- T1547.001"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "A ClickFix chain installs a fake PDF Viewer extension, an hourly task PDFViewerMaintenance and a runner that drives the OpenCode agent.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "None known for these names."
+    ],
+    "filename": "resources/examples/persistence/observed_clickfix_pdfviewer_task_runner_t1053_005.yml",
+    "id": "6e124732-2966-5b73-90c9-6aabde18ee62",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (CommandLine LIKE '%PDFViewerMaintenance%' ESCAPE '\\' OR CommandLine LIKE '%\\\\PDFViewer\\\\run-ai.ps1%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1053.005",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "PDFViewer Maintenance Task Or Runner Script"
+  },
+  {
     "author": "WinstonRedGuard -- sigma plugin canonical templates",
     "channel": [
       "Security"
@@ -2526,6 +2735,132 @@
       "wrg.tactic.initial_access"
     ],
     "title": "Template -- Computer account renamed to a name without a trailing $ (noPac, CVE-2021-42278/42287)"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "Trojanized installers of a fake download campaign create SYSTEM tasks that run proxy components from C:\\Program Files\\WorldProxyPool.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "Deliberately installed proxy monetization software."
+    ],
+    "filename": "resources/examples/persistence/observed_worldproxypool_scheduled_tasks_t1053_005.yml",
+    "id": "6f9539f8-4dc0-5c4e-adaa-0e442677f6dd",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\schtasks.exe' ESCAPE '\\' AND CommandLine LIKE '%WorldProxyPool%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1053.005",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "WorldProxyPool Components Scheduled As SYSTEM"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "The tampered SoftwareOK installers unpack a Python RAT under C:\\ProgramData\\Microsoft\\DeviceSync and start it with python.exe or pythonw.exe.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "None known."
+    ],
+    "filename": "resources/examples/execution/observed_softwareok_devicesync_python_t1059_006.yml",
+    "id": "70479874-da26-51f4-84f4-090abb3336a2",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\ProgramData\\\\Microsoft\\\\DeviceSync\\\\%' ESCAPE '\\' AND (NewProcessName LIKE '%\\\\python.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pythonw.exe' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1059.006",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Python Runs From The DeviceSync Folder"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "After exploiting NemesIIS (CVE-2026-142748) attackers ran certutil from the IIS worker process to fetch or decode the next stage.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "An administrator script started from a command prompt that fetches a certificate."
+    ],
+    "filename": "resources/examples/initial_access/observed_iis_nemesiis_worker_certutil_download_t1190.yml",
+    "id": "771030a2-70ce-53a6-aa9c-8071fc886734",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName",
+      "ParentProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((ParentProcessName LIKE '%\\\\w3wp.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\') AND (NewProcessName LIKE '%\\\\certutil.exe' ESCAPE '\\' AND (CommandLine LIKE '%-urlcache%' ESCAPE '\\' OR CommandLine LIKE '%-decode%' ESCAPE '\\')) AND (CommandLine LIKE '%http%' ESCAPE '\\' OR CommandLine LIKE '%\\\\Windows\\\\Temp\\\\%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.initial-access",
+      "attack.t1190",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "IIS Worker Leads To A certutil Download"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
@@ -2748,6 +3083,49 @@
     "title": "INC Ransom -- T1566.001"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "A Run key that starts a script kept in the Users Public solidity folder. Unit 42 reports that typosquatted Solidity extensions on Open VSX drop compiler.js to that folder as solidity-compiler.js and register it to run through cscript.exe at every logon.",
+    "eventid": [
+      4657
+    ],
+    "falsepositives": [
+      "A development tool that keeps its own autostart script in that exact folder."
+    ],
+    "filename": "resources/examples/persistence/observed_openvsx_solidity_extensions_t1547_001.yml",
+    "id": "b1317d1f-9c94-5767-86b1-d62951943e35",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "NewValue",
+      "ObjectName",
+      "OperationType"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND ((EventID=4657 AND OperationType='Existing registry value modified') AND (ObjectName LIKE '%\\\\CurrentVersion\\\\Run\\\\%' ESCAPE '\\' AND NewValue LIKE '%\\\\Users\\\\Public\\\\solidity\\\\%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1547.001",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Fake Solidity Extension - Run Key For A Script Under Users Public"
+  },
+  {
     "author": "WinstonRedGuard -- sigma plugin canonical templates",
     "channel": [
       "Security"
@@ -2788,6 +3166,90 @@
       "wrg.tactic.credential_access"
     ],
     "title": "Template -- Input Capture: Keylogging (PowerShell keyboard hook)"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "The Neural Override RAT persists through a Run value named SystemHelper.",
+    "eventid": [
+      4657
+    ],
+    "falsepositives": [
+      "Software that names its autostart value this way."
+    ],
+    "filename": "resources/examples/persistence/observed_neural_override_systemhelper_run_key_t1547_001.yml",
+    "id": "b22efa0c-9a55-5d21-b7d9-cc83e1958992",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "ObjectName",
+      "OperationType"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND ((EventID=4657 AND OperationType='Existing registry value modified') AND ObjectName LIKE '%\\\\CurrentVersion\\\\Run\\\\SystemHelper' ESCAPE '\\')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1547.001",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Run Value SystemHelper Set"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "After a fake IT support session an MSI installs a portable Node.js under LocalAppData and starts it through WScript to run an encrypted implant.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "An application that ships its own Node.js and starts it from a script."
+    ],
+    "filename": "resources/examples/execution/observed_teams_itsupport_node_from_appdata_t1059_007.yml",
+    "id": "c48d5db1-d155-5fba-8b67-bf238ad1ac50",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "NewProcessName",
+      "ParentProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (ParentProcessName LIKE '%\\\\wscript.exe' ESCAPE '\\' AND NewProcessName LIKE '%\\\\node.exe' ESCAPE '\\' AND NewProcessName LIKE '%\\\\AppData\\\\Local\\\\%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1059.007",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Script Host Starts Node.js From LocalAppData"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules",
@@ -3059,6 +3521,48 @@
       "wrg.severity.high"
     ],
     "title": "Unknown (JDownloader supply-chain 2026-05) \u2014 T1036.005"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "The NIK C2 implant registers a fake lock screen under a Run value named SystemLock.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "A kiosk product that names its autostart value this way."
+    ],
+    "filename": "resources/examples/persistence/observed_nikc2_systemlock_run_key_t1547_001.yml",
+    "id": "f3175c75-8036-51ed-ab91-9fff8140287d",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\reg.exe' ESCAPE '\\' AND (CommandLine LIKE '%CurrentVersion\\\\Run%' ESCAPE '\\' AND CommandLine LIKE '%SystemLock%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1547.001",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Run Key SystemLock Added"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin canonical templates",

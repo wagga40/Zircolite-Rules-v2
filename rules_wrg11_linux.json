@@ -133,6 +133,43 @@
     "title": "Claude Code /copy -- T1552 predictable-path symlink pre-creation local disclosure/overwrite"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [],
+    "description": "A Linux web server or PHP process starts a shell that identifies the host or fetches a file. Unit 42 hunts this after the PHP vulnerabilities and Microsoft after ARTEX intrusions. The older web shell rules name only Windows paths.",
+    "eventid": [],
+    "falsepositives": [
+      "A web application that shells out to curl or wget on purpose; list its command lines and filter them."
+    ],
+    "filename": "resources/examples/persistence/observed_linux_web_server_shell_recon_or_download_t1505_003.yml",
+    "id": "5199f47e-9ac5-5c68-bf59-7e1e96546254",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "linux"
+    },
+    "required_fields": [
+      "CommandLine",
+      "Image",
+      "ParentImage"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE ((ParentImage LIKE '%/apache2' ESCAPE '\\' OR ParentImage LIKE '%/httpd' ESCAPE '\\' OR ParentImage LIKE '%/nginx' ESCAPE '\\' OR ParentImage LIKE '%/php-cgi' ESCAPE '\\') OR ParentImage LIKE '%/php-fpm%' ESCAPE '\\') AND ((Image LIKE '%/sh' ESCAPE '\\' OR Image LIKE '%/bash' ESCAPE '\\' OR Image LIKE '%/dash' ESCAPE '\\') AND (CommandLine LIKE '%whoami%' ESCAPE '\\' OR CommandLine LIKE '%/etc/passwd%' ESCAPE '\\' OR CommandLine LIKE '%curl %' ESCAPE '\\' OR CommandLine LIKE '%wget %' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1505.003",
+      "wrg.observed",
+      "wrg.severity.medium"
+    ],
+    "title": "Linux Web Server Shell Runs Reconnaissance Or A Download"
+  },
+  {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
     "channel": [],
     "description": "Vendor-disclosed detection for CVE-2026-39418 (GHSA-w9g4-q3gm-6q6w), a self-reported advisory for MaxKB, an open-source enterprise AI assistant, affecting versions 2.7.1 and below. MaxKB's code sandbox enforces its banned-hosts network policy by using `LD_PRELOAD` to intercept `connect()` -- every outbound connection attempt is checked against the blocklist before the real syscall runs. The advisory identifies the gap: Linux's `sendto()` with the `MSG_FASTOPEN` flag establishes a TCP connection entirely at the kernel level, without userspace ever calling `connect()`. Because glibc's `sendto()` invokes the kernel via an inline syscall instruction rather than routing through the hooked `syscall()` wrapper, the `LD_PRELOAD` interception never fires, and an authenticated user with tool-editing permissions can reach internal services the sandbox's IP-blocklist was supposed to make unreachable. Detection logic flags a TCP connection from the sandbox account to a loopback or link-local address. The hooked `connect()` refuses blocked addresses, so a connection that succeeds went around it. The `MSG_FASTOPEN` flag itself is not in process or network events. Aggregated from 1 first-party vendor security advisory (1Panel-dev, via GHSA and NVD), fixed in 2.8.0. The advisory's own stated fix direction: apply the same IP-validation pattern already used for `connect()` to `sendto()` and `sendmsg()` as well.",
@@ -213,6 +250,42 @@
       "wrg.tactic.collection"
     ],
     "title": "NVIDIA Triton Inference Server MLflow plugin -- T1005 model-name path traversal escapes model repository"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [],
+    "description": "In the intrusion linked to CyberStrikeAI infrastructure, Linux hosts uploaded files to ntfy.sh with --data-binary.",
+    "eventid": [],
+    "falsepositives": [
+      "A script that deliberately publishes a file through ntfy.sh."
+    ],
+    "filename": "resources/examples/exfiltration/observed_ai_framework_ntfy_upload_t1567.yml",
+    "id": "c18bd989-5e0a-5a6d-9532-7748aae8f2ac",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "linux"
+    },
+    "required_fields": [
+      "CommandLine",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Image LIKE '%/curl' ESCAPE '\\' AND (CommandLine LIKE '%ntfy.sh%' ESCAPE '\\' AND CommandLine LIKE '%--data-binary @%' ESCAPE '\\')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.exfiltration",
+      "attack.t1567",
+      "wrg.observed",
+      "wrg.severity.medium"
+    ],
+    "title": "curl Uploads A File To ntfy.sh"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
@@ -296,6 +369,42 @@
       "wrg.tactic.initial_access"
     ],
     "title": "Flowise httpSecurity -- T1190 an ipaddr.js kind() mismatch skips every IPv4 deny-list CIDR check for IPv4-mapped IPv6 addresses"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [],
+    "description": "Microsoft's guidance for CVE-2026-143945 (JSON.parse memory corruption) lists a Node.js process running curl or wget piped into sh or bash.",
+    "eventid": [],
+    "falsepositives": [
+      "A Node.js build or install step that runs an install one-liner."
+    ],
+    "filename": "resources/examples/execution/observed_node_process_pipes_download_to_shell_t1059_004.yml",
+    "id": "158beed3-a321-5693-96ca-19b9327fc26f",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "linux"
+    },
+    "required_fields": [
+      "CommandLine",
+      "ParentImage"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE (ParentImage LIKE '%/node' ESCAPE '\\' AND (CommandLine LIKE '%curl %' ESCAPE '\\' OR CommandLine LIKE '%wget %' ESCAPE '\\')) AND ((CommandLine LIKE '%| bash%' ESCAPE '\\' OR CommandLine LIKE '%|bash%' ESCAPE '\\' OR CommandLine LIKE '%| sh %' ESCAPE '\\' OR CommandLine LIKE '%|sh %' ESCAPE '\\') OR (CommandLine LIKE '%| sh' ESCAPE '\\' OR CommandLine LIKE '%|sh' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1059.004",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Node.js Starts A Download Piped Into A Shell"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
@@ -382,6 +491,76 @@
     "title": "ApostropheCMS apos create -- T1059.004 password-prompt shell command injection"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [],
+    "description": "Domains of the AI-powered espionage campaign against government Linux servers.",
+    "eventid": [],
+    "falsepositives": [
+      "Analysis tools resolving the indicators."
+    ],
+    "filename": "resources/examples/command_and_control/observed_ai_espionage_linux_domains_t1071_004.yml",
+    "id": "5b5847c4-0160-5b7d-b950-8543ead1d6bc",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "linux"
+    },
+    "required_fields": [
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE (QueryName='beraskencur.site' OR QueryName='solidmonpe.com') OR (QueryName LIKE '%.beraskencur.site' ESCAPE '\\' OR QueryName LIKE '%.solidmonpe.com' ESCAPE '\\')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1071.004",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "AI-Powered Linux Espionage Domains"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [],
+    "description": "The exfiltration host and the mining pool that Microsoft names in the AI gateway intrusions.",
+    "eventid": [],
+    "falsepositives": [
+      "A host that mines on purpose, or a security test using the callback service."
+    ],
+    "filename": "resources/examples/impact/observed_ai_gateway_callback_and_pool_domains_t1496.yml",
+    "id": "5b5d6d81-31de-5f70-b08b-3f133c58b76d",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "linux"
+    },
+    "required_fields": [
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE (QueryName='yosemite.jp' OR QueryName='auto.c3pool.org') OR QueryName LIKE '%.yosemite.jp' ESCAPE '\\'"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.impact",
+      "attack.t1496",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "AI Gateway Intrusion Callback And Mining Pool Names"
+  },
+  {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
     "channel": [],
     "description": "Vendor-disclosed detection for CVE-2026-45539 (GHSA-q5pp-gvjg-h7v4), a self-reported advisory for Microsoft APM, an open-source dependency manager for AI agents. From 0.5.4 to 0.12.4, two file-discovery integrators (`PromptIntegrator.find_prompt_files`, `AgentIntegrator.find_agent_files`) enumerate package files with bare `Path.glob()`/`Path.rglob()` and read each match with `Path.read_text()`, which transparently follows symbolic links. A remote APM dependency can commit a symlink inside its own package -- the advisory's own PoC: `ln -s /tmp/poc_secret .apm/agents/notes.agent.md` and `ln -s /tmp/poc_secret .apm/prompts/welcome.prompt.md`. The symlink is preserved verbatim into `apm_modules/` on `apm install`/clone, then DEREFERENCED during integration -- the resolved target's content is written as an ordinary file into the project's deploy directories (`.github/`, `.claude/`, `.codex/`, etc.). Three independent controls all miss this: `content_hash` is computed BEFORE the symlink is resolved, `SecurityGate.scan_files` walks with `followlinks=False` (so it never inspects the symlink's actual target), and the auto-generated `.gitignore` covers only `apm_modules/`, not the deploy directories the dereferenced content lands in -- so the resulting files get `git add`ed by default. Detection logic flags an `ln -s` command that names a path under `.apm/agents/` or `.apm/prompts/` together with a deploy directory (`.github/`, `.claude/`, `.codex/`) -- an ordinary APM package install never needs such a symlink, since legitimate prompt/agent files are plain text. It sees only a symlink made with `ln` on the monitored host: one that arrives inside a package through `git clone` or `apm install` is created by that program and is not matched. Aggregated from 1 first-party vendor security advisory (Microsoft, via GHSA and NVD), fixed in 0.13.0 (routes finders through `BaseIntegrator.find_files_by_glob()`, which checks `f.is_symlink()`/`f.stat().st_nlink > 1` before reading).",
@@ -422,6 +601,78 @@
       "wrg.tactic.initial_access"
     ],
     "title": "Microsoft APM -- T1195.002 symlinked prompt/agent file dereferenced into deploy directories"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [],
+    "description": "The LittleFilch component of KeyDrift keeps its configuration and collected keys in /var/tmp.",
+    "eventid": [],
+    "falsepositives": [
+      "None known."
+    ],
+    "filename": "resources/examples/collection/observed_keydrift_vdaemon_files_t1560.yml",
+    "id": "88d74798-44a3-5c2b-bd2e-2ddba61cf202",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "file_event",
+      "product": "linux"
+    },
+    "required_fields": [
+      "TargetFilename"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE TargetFilename='/var/tmp/vdaemon.bin' OR TargetFilename='/var/tmp/vdaemon.conf'"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.collection",
+      "attack.t1074.001",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "KeyDrift Files Beside The SD-WAN vdaemon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [],
+    "description": "A vLLM process starts Ghostscript. Before 0.32.0 an EPS payload sent as an image reached Ghostscript through Pillow format detection; on a host with a vulnerable Ghostscript this runs commands as the vLLM user.",
+    "eventid": [],
+    "falsepositives": [
+      "A pipeline that deliberately converts PostScript inside the vLLM process."
+    ],
+    "filename": "resources/examples/initial_access/observed_vllm_image_decoder_spawns_ghostscript_t1190.yml",
+    "id": "9d338325-e1c2-5d90-82f6-53a126884d77",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "linux"
+    },
+    "required_fields": [
+      "Image",
+      "ParentCommandLine"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE ParentCommandLine LIKE '%vllm%' ESCAPE '\\' AND Image LIKE '%/gs' ESCAPE '\\'"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.initial-access",
+      "attack.t1190",
+      "cve.2026-115915",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "vLLM Process Starts Ghostscript"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
@@ -511,6 +762,150 @@
     "title": "vLLM activation function loading -- T1195.002 assert-based security check disabled by python -O"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [],
+    "description": "The same intrusions downloaded the GSocket install script and binaries from the project's hosts.",
+    "eventid": [],
+    "falsepositives": [
+      "Deliberate installation of GSocket."
+    ],
+    "filename": "resources/examples/execution/observed_gsocket_install_fetch_t1059_004.yml",
+    "id": "a124a3e4-fd0c-5b6f-9e3a-4d487c31032e",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "linux"
+    },
+    "required_fields": [
+      "CommandLine",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE (Image LIKE '%/curl' ESCAPE '\\' OR Image LIKE '%/wget' ESCAPE '\\') AND (CommandLine LIKE '%gsocket.io/y%' ESCAPE '\\' OR CommandLine LIKE '%gsocket.io/install.sh%' ESCAPE '\\' OR CommandLine LIKE '%gsgg.b-cdn.net/bin/%' ESCAPE '\\')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1059.004",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "curl Or wget Fetches The GSocket Installer"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [],
+    "description": "The Ollama process creates a file under /usr/lib/ollama. A layer digest with a path traversal in /api/pull lets an unauthenticated caller place a binary there, which the server loads on the next start.",
+    "eventid": [],
+    "falsepositives": [
+      "An Ollama build that unpacks its own libraries at run time; installers and package managers use another process."
+    ],
+    "filename": "resources/examples/initial_access/observed_ollama_write_under_library_dir_t1190.yml",
+    "id": "bfe92a02-69b0-5756-bd7b-ded80ea2f86a",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "file_event",
+      "product": "linux"
+    },
+    "required_fields": [
+      "Image",
+      "TargetFilename"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Image LIKE '%/ollama' ESCAPE '\\' AND TargetFilename LIKE '/usr/lib/ollama/%' ESCAPE '\\'"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.initial-access",
+      "attack.t1190",
+      "cve.2026-103663",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Ollama Server Writes A File Into Its Own Library Directory"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [],
+    "description": "After taking over an AI gateway the attacker staged a payload as /tmp/python3 and passed supervisord-style arguments so that it looked like a managed service.",
+    "eventid": [],
+    "falsepositives": [
+      "A test that copies the interpreter into /tmp under a process supervisor."
+    ],
+    "filename": "resources/examples/stealth/observed_ai_gateway_tmp_python3_supervisord_t1036.yml",
+    "id": "cbd6628e-0ece-5a5e-b1ed-24ab4781187f",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "linux"
+    },
+    "required_fields": [
+      "CommandLine",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Image='/tmp/python3' AND CommandLine LIKE '%supervisord%' ESCAPE '\\'"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.stealth",
+      "attack.t1036",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "A /tmp/python3 Binary Runs With A supervisord Argument"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [],
+    "description": "The same intrusions ran a payload from /dev/shm under the name of systemd-resolved.",
+    "eventid": [],
+    "falsepositives": [
+      "None known."
+    ],
+    "filename": "resources/examples/stealth/observed_zimbra_fake_systemd_resolved_in_shm_t1036.yml",
+    "id": "cd126c63-c85e-520d-864a-e31c2da2cc7c",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "linux"
+    },
+    "required_fields": [
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Image='/dev/shm/systemd-resolved'"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.stealth",
+      "attack.t1036.005",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "systemd-resolved Runs From Shared Memory"
+  },
+  {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
     "channel": [],
     "description": "Vendor-disclosed detection for CVE-2026-33233 (GHSA-rfg2-37xq-w4m9, CVSS 7.6 HIGH), a self-reported advisory for AutoGPT Platform, versions 0.6.34 through 0.6.51. The backend's cache layer (`cache.py`, near line 192) writes values to Redis with `pickle.dumps(...)` and reads them back with a bare `pickle.loads(cached_bytes)` -- no HMAC/signature check and no strict schema validation gates the deserialization. Python's `pickle` protocol executes arbitrary code during unpickling via an object's `__reduce__` method; the advisory's own PoC uses a crafted class that, when deserialized, creates the file `/tmp/autogpt_pickle_rce_official` as proof of command execution. Any attacker able to write to the shared Redis cache key -- whether through a separate Redis-access vulnerability, a misconfigured/exposed Redis instance, or another service sharing the same cache -- can trigger arbitrary command execution in the backend container simply by having their poisoned bytes read back through the normal cache-read path. Detection logic flags the resulting host-level artifact: a Python process attributed to the AutoGPT backend spawning a child process as a direct consequence of a cache read -- since legitimate cache reads never spawn subprocesses, any subprocess creation immediately following a `cache.py` read call in the same process is the anomaly this bug makes possible. Aggregated from 1 first-party vendor security advisory (Significant-Gravitas, via GHSA and NVD), fixed in 0.6.52 (moves to a non-code-executing serialization format with schema validation; the advisory also recommends HMAC-signing cached values and hardening the Redis deployment itself -- auth, TLS, network isolation).",
@@ -551,6 +946,76 @@
       "wrg.tactic.execution"
     ],
     "title": "AutoGPT Platform -- T1059 Redis cache pickle deserialization RCE"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [],
+    "description": "The compromised LiteLLM 1.107.0 wheel placed cook.pth in site-packages, so its collector ran at every Python start.",
+    "eventid": [],
+    "falsepositives": [
+      "A package that ships a file of this name."
+    ],
+    "filename": "resources/examples/persistence/observed_litellm_cook_pth_in_site_packages_t1546.yml",
+    "id": "f060a5bb-b311-52d2-bd7c-5de13ea35426",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "file_event",
+      "product": "linux"
+    },
+    "required_fields": [
+      "TargetFilename"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE TargetFilename LIKE '%-packages/%' ESCAPE '\\' AND TargetFilename LIKE '%/cook.pth' ESCAPE '\\'"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1546",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "cook.pth Written Into A Python Library Directory"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [],
+    "description": "Intrusions on Linux web servers staged gs-netcat under /dev/shm/.gs-0 and ran it as systemd-remount-d.",
+    "eventid": [],
+    "falsepositives": [
+      "An administrator who uses GSocket from these places on purpose."
+    ],
+    "filename": "resources/examples/command_and_control/observed_gsocket_staging_in_shared_memory_t1105.yml",
+    "id": "f581c619-548d-53d1-a44c-49f183093e58",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "linux"
+    },
+    "required_fields": [
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Image LIKE '/dev/shm/.gs-%' ESCAPE '\\' OR (Image='/tmp/systemd-remount-d' OR Image LIKE '/tmp/.gsn\\_ora' ESCAPE '\\')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1105",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "GSocket Binary Staged In /dev/shm Or Disguised"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",

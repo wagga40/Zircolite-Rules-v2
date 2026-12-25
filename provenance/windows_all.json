@@ -1,8 +1,8 @@
 {
   "deduplication": "Same ID and SQL; prefer SigmaHQ, then source name order. Distinct SQL variants remain.",
   "duplicates_removed": 0,
-  "entries": 7697,
-  "input_entries": 7697,
+  "entries": 7742,
+  "input_entries": 7742,
   "inputs": {
     "adpack": {
       "artifacts": {
@@ -37,7 +37,7 @@
       },
       "license": "DRL-1.1",
       "repository": "Yamato-Security/hayabusa-rules",
-      "revision": "b40ee7b28c3ecb335d520d8ba6beb756fa7f17ef",
+      "revision": "259081afba55d11a2d121dc86116243a46781051",
       "status": "current"
     },
     "huntress": {
@@ -132,11 +132,11 @@
     },
     "wrg11": {
       "artifacts": {
-        "rules_wrg11_windows_merged.json": "6e9573958f398a70bfb1075f924a54422053552790e774a5c1c57c39857706c1"
+        "rules_wrg11_windows_merged.json": "e0ad9d9e40bcb1dce1b56be99dc28e4a0badea05f09cbd912d7627c6b65be901"
       },
       "license": "MIT",
       "repository": "WRG-11/wrg-sigma-rules",
-      "revision": "313b4ceec3e515de9a925753fcf1a9680d2eb708",
+      "revision": "af0c34458c3c9397b37978cc46f8619bdfe84364",
       "status": "current"
     }
   },

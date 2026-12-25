@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="456" viewBox="0 0 860 456" role="img" aria-labelledby="title desc">
 <title id="title">Log sources</title>
-<desc id="desc">Unique detections in rules_windows_all.json per Sigma category or service, top 15. process_creation: 2,313; service: security: 475; file_event: 378; network_connection: 310; registry_set: 248; ps_script: 224; image_load: 142; service: sysmon: 115; service: system: 115; registry_event: 114; ps_module: 70; process_access: 42; service: application: 42; dns_query: 39; ps_classic_script: 35.</desc>
+<desc id="desc">Unique detections in rules_windows_all.json per Sigma category or service, top 15. process_creation: 2,323; service: security: 475; file_event: 383; network_connection: 310; registry_set: 250; ps_script: 224; image_load: 145; service: sysmon: 115; service: system: 115; registry_event: 114; ps_module: 70; dns_query: 52; process_access: 42; service: application: 42; ps_classic_script: 35.</desc>
 <style>
 text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0efec; }
 .secondary { fill: #c3c2b7; }
@@ -23,46 +23,46 @@ text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans
 <line x1="224" y1="76" x2="224" y2="438" stroke="#2c2c2a"/>
 <text x="214" y="93" font-size="12" text-anchor="end" class="secondary">process_creation</text>
 <path class="grow" style="animation-delay:120ms" fill="#3987e5" d="M224.0 82.0H784.0Q788.0 82.0 788.0 86.0V92.0Q788.0 96.0 784.0 96.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:700ms" x="796.0" y="93" font-size="12">2,313</text>
+<text class="fade secondary" style="animation-delay:700ms" x="796.0" y="93" font-size="12">2,323</text>
 <text x="214" y="117" font-size="12" text-anchor="end" class="secondary">service: security</text>
-<path class="grow" style="animation-delay:165ms" fill="#3987e5" d="M224.0 106.0H335.8Q339.8 106.0 339.8 110.0V116.0Q339.8 120.0 335.8 120.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:745ms" x="347.8" y="117" font-size="12">475</text>
+<path class="grow" style="animation-delay:165ms" fill="#3987e5" d="M224.0 106.0H335.3Q339.3 106.0 339.3 110.0V116.0Q339.3 120.0 335.3 120.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:745ms" x="347.3" y="117" font-size="12">475</text>
 <text x="214" y="141" font-size="12" text-anchor="end" class="secondary">file_event</text>
-<path class="grow" style="animation-delay:210ms" fill="#3987e5" d="M224.0 130.0H312.2Q316.2 130.0 316.2 134.0V140.0Q316.2 144.0 312.2 144.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:790ms" x="324.2" y="141" font-size="12">378</text>
+<path class="grow" style="animation-delay:210ms" fill="#3987e5" d="M224.0 130.0H313.0Q317.0 130.0 317.0 134.0V140.0Q317.0 144.0 313.0 144.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:790ms" x="325.0" y="141" font-size="12">383</text>
 <text x="214" y="165" font-size="12" text-anchor="end" class="secondary">network_connection</text>
-<path class="grow" style="animation-delay:255ms" fill="#3987e5" d="M224.0 154.0H295.6Q299.6 154.0 299.6 158.0V164.0Q299.6 168.0 295.6 168.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:835ms" x="307.6" y="165" font-size="12">310</text>
+<path class="grow" style="animation-delay:255ms" fill="#3987e5" d="M224.0 154.0H295.3Q299.3 154.0 299.3 158.0V164.0Q299.3 168.0 295.3 168.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:835ms" x="307.3" y="165" font-size="12">310</text>
 <text x="214" y="189" font-size="12" text-anchor="end" class="secondary">registry_set</text>
-<path class="grow" style="animation-delay:300ms" fill="#3987e5" d="M224.0 178.0H280.5Q284.5 178.0 284.5 182.0V188.0Q284.5 192.0 280.5 192.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:880ms" x="292.5" y="189" font-size="12">248</text>
+<path class="grow" style="animation-delay:300ms" fill="#3987e5" d="M224.0 178.0H280.7Q284.7 178.0 284.7 182.0V188.0Q284.7 192.0 280.7 192.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:880ms" x="292.7" y="189" font-size="12">250</text>
 <text x="214" y="213" font-size="12" text-anchor="end" class="secondary">ps_script</text>
-<path class="grow" style="animation-delay:345ms" fill="#3987e5" d="M224.0 202.0H274.6Q278.6 202.0 278.6 206.0V212.0Q278.6 216.0 274.6 216.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:925ms" x="286.6" y="213" font-size="12">224</text>
+<path class="grow" style="animation-delay:345ms" fill="#3987e5" d="M224.0 202.0H274.4Q278.4 202.0 278.4 206.0V212.0Q278.4 216.0 274.4 216.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:925ms" x="286.4" y="213" font-size="12">224</text>
 <text x="214" y="237" font-size="12" text-anchor="end" class="secondary">image_load</text>
-<path class="grow" style="animation-delay:390ms" fill="#3987e5" d="M224.0 226.0H254.6Q258.6 226.0 258.6 230.0V236.0Q258.6 240.0 254.6 240.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:970ms" x="266.6" y="237" font-size="12">142</text>
+<path class="grow" style="animation-delay:390ms" fill="#3987e5" d="M224.0 226.0H255.2Q259.2 226.0 259.2 230.0V236.0Q259.2 240.0 255.2 240.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:970ms" x="267.2" y="237" font-size="12">145</text>
 <text x="214" y="261" font-size="12" text-anchor="end" class="secondary">service: sysmon</text>
-<path class="grow" style="animation-delay:435ms" fill="#3987e5" d="M224.0 250.0H248.0Q252.0 250.0 252.0 254.0V260.0Q252.0 264.0 248.0 264.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1015ms" x="260.0" y="261" font-size="12">115</text>
+<path class="grow" style="animation-delay:435ms" fill="#3987e5" d="M224.0 250.0H247.9Q251.9 250.0 251.9 254.0V260.0Q251.9 264.0 247.9 264.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1015ms" x="259.9" y="261" font-size="12">115</text>
 <text x="214" y="285" font-size="12" text-anchor="end" class="secondary">service: system</text>
-<path class="grow" style="animation-delay:480ms" fill="#3987e5" d="M224.0 274.0H248.0Q252.0 274.0 252.0 278.0V284.0Q252.0 288.0 248.0 288.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1060ms" x="260.0" y="285" font-size="12">115</text>
+<path class="grow" style="animation-delay:480ms" fill="#3987e5" d="M224.0 274.0H247.9Q251.9 274.0 251.9 278.0V284.0Q251.9 288.0 247.9 288.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1060ms" x="259.9" y="285" font-size="12">115</text>
 <text x="214" y="309" font-size="12" text-anchor="end" class="secondary">registry_event</text>
-<path class="grow" style="animation-delay:525ms" fill="#3987e5" d="M224.0 298.0H247.8Q251.8 298.0 251.8 302.0V308.0Q251.8 312.0 247.8 312.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1105ms" x="259.8" y="309" font-size="12">114</text>
+<path class="grow" style="animation-delay:525ms" fill="#3987e5" d="M224.0 298.0H247.7Q251.7 298.0 251.7 302.0V308.0Q251.7 312.0 247.7 312.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1105ms" x="259.7" y="309" font-size="12">114</text>
 <text x="214" y="333" font-size="12" text-anchor="end" class="secondary">ps_module</text>
-<path class="grow" style="animation-delay:570ms" fill="#3987e5" d="M224.0 322.0H237.1Q241.1 322.0 241.1 326.0V332.0Q241.1 336.0 237.1 336.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1150ms" x="249.1" y="333" font-size="12">70</text>
-<text x="214" y="357" font-size="12" text-anchor="end" class="secondary">process_access</text>
-<path class="grow" style="animation-delay:615ms" fill="#3987e5" d="M224.0 346.0H230.2Q234.2 346.0 234.2 350.0V356.0Q234.2 360.0 230.2 360.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1195ms" x="242.2" y="357" font-size="12">42</text>
-<text x="214" y="381" font-size="12" text-anchor="end" class="secondary">service: application</text>
+<path class="grow" style="animation-delay:570ms" fill="#3987e5" d="M224.0 322.0H237.0Q241.0 322.0 241.0 326.0V332.0Q241.0 336.0 237.0 336.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1150ms" x="249.0" y="333" font-size="12">70</text>
+<text x="214" y="357" font-size="12" text-anchor="end" class="secondary">dns_query</text>
+<path class="grow" style="animation-delay:615ms" fill="#3987e5" d="M224.0 346.0H232.6Q236.6 346.0 236.6 350.0V356.0Q236.6 360.0 232.6 360.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1195ms" x="244.6" y="357" font-size="12">52</text>
+<text x="214" y="381" font-size="12" text-anchor="end" class="secondary">process_access</text>
 <path class="grow" style="animation-delay:660ms" fill="#3987e5" d="M224.0 370.0H230.2Q234.2 370.0 234.2 374.0V380.0Q234.2 384.0 230.2 384.0H224.0Z"/>
 <text class="fade secondary" style="animation-delay:1240ms" x="242.2" y="381" font-size="12">42</text>
-<text x="214" y="405" font-size="12" text-anchor="end" class="secondary">dns_query</text>
-<path class="grow" style="animation-delay:705ms" fill="#3987e5" d="M224.0 394.0H229.5Q233.5 394.0 233.5 398.0V404.0Q233.5 408.0 229.5 408.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1285ms" x="241.5" y="405" font-size="12">39</text>
+<text x="214" y="405" font-size="12" text-anchor="end" class="secondary">service: application</text>
+<path class="grow" style="animation-delay:705ms" fill="#3987e5" d="M224.0 394.0H230.2Q234.2 394.0 234.2 398.0V404.0Q234.2 408.0 230.2 408.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1285ms" x="242.2" y="405" font-size="12">42</text>
 <text x="214" y="429" font-size="12" text-anchor="end" class="secondary">ps_classic_script</text>
 <path class="grow" style="animation-delay:750ms" fill="#3987e5" d="M224.0 418.0H228.5Q232.5 418.0 232.5 422.0V428.0Q232.5 432.0 228.5 432.0H224.0Z"/>
 <text class="fade secondary" style="animation-delay:1330ms" x="240.5" y="429" font-size="12">35</text>

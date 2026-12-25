@@ -27845,6 +27845,48 @@
     "title": "Unauthorized System Time Modification"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The VOLTA stealer assembles its collection in Identity_Report.txt before sending it to a language model service.",
+    "eventid": [
+      11
+    ],
+    "falsepositives": [
+      "Identity software that writes a report of this name."
+    ],
+    "filename": "resources/examples/collection/observed_volta_identity_report_file_t1005.yml",
+    "id": "faa59268-f910-5e27-ad61-f3686b5100fd",
+    "level": "low",
+    "license": "MIT",
+    "logsource": {
+      "category": "file_event",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "TargetFilename"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=11 AND TargetFilename LIKE '%\\\\Identity\\_Report.txt' ESCAPE '\\')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.collection",
+      "attack.t1005",
+      "wrg.observed",
+      "wrg.severity.low"
+    ],
+    "title": "Identity_Report.txt Written"
+  },
+  {
     "author": "frack113",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -69602,6 +69644,93 @@
     "title": "Potential LogMeIn rescue RMM Tool Network Activity"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "UAT-6275 (Silent Lynx) shortcuts start PowerShell to fetch and run a script from GitHub for a remote shell.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "A developer who starts an install one-liner from a shortcut or the Run box."
+    ],
+    "filename": "resources/examples/execution/observed_silent_lynx_shortcut_github_script_t1059_001.yml",
+    "id": "4eabd710-f5e3-5dea-bdea-9499be8dd505",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image",
+      "ParentImage"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (ParentImage LIKE '%\\\\explorer.exe' ESCAPE '\\' AND Image LIKE '%\\\\powershell.exe' ESCAPE '\\' AND CommandLine LIKE '%raw.githubusercontent.com%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1059.001",
+      "wrg.observed",
+      "wrg.severity.medium"
+    ],
+    "title": "Explorer Starts PowerShell That Fetches From GitHub - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "UAT-6275 (Silent Lynx) shortcuts start PowerShell to fetch and run a script from GitHub for a remote shell.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "A developer who starts an install one-liner from a shortcut or the Run box."
+    ],
+    "filename": "resources/examples/execution/observed_silent_lynx_shortcut_github_script_t1059_001.yml",
+    "id": "4eabd710-f5e3-5dea-bdea-9499be8dd505",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName",
+      "ParentProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (ParentProcessName LIKE '%\\\\explorer.exe' ESCAPE '\\' AND NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' AND CommandLine LIKE '%raw.githubusercontent.com%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1059.001",
+      "wrg.observed",
+      "wrg.severity.medium"
+    ],
+    "title": "Explorer Starts PowerShell That Fetches From GitHub - Generic"
+  },
+  {
     "author": "LOLRMM Project",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -75873,6 +76002,49 @@
       "attack.t1562.010"
     ],
     "title": "SMB insecure guest authentication activated (native)"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "An archive sent in a chat unpacked a malicious lpk.dll. A DLL of that name next to a program is loaded in place of the Windows one.",
+    "eventid": [
+      11
+    ],
+    "falsepositives": [
+      "Unpacking a Windows component backup that contains lpk.dll."
+    ],
+    "filename": "resources/examples/stealth/observed_winrar_extracts_lpk_dll_t1574.yml",
+    "id": "5b1dd880-24fd-52cc-8c6d-b0ce21de0a13",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "file_event",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Image",
+      "TargetFilename"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=11 AND (Image LIKE '%\\\\WinRAR.exe' ESCAPE '\\' AND TargetFilename LIKE '%\\\\lpk.dll' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1574",
+      "wrg.observed",
+      "wrg.severity.medium"
+    ],
+    "title": "WinRAR Extracts An lpk.dll"
   },
   {
     "author": "Adama ASSIONGBON (SOC & CTI Consultant), https://linkedin.com/in/adama-assiongbon-9029893a",
@@ -117702,6 +117874,48 @@
     "title": "NTLMv1 or LM Network Logon (Relay Downgrade or Hygiene Finding)"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "A second-stage installer drops Adblock.dll into Temp; the DLL forges Chrome's preference HMAC to plant an extension.",
+    "eventid": [
+      11
+    ],
+    "falsepositives": [
+      "An ad blocking product that unpacks a library of this name."
+    ],
+    "filename": "resources/examples/persistence/observed_commodity_loader_adblock_dll_temp_t1176.yml",
+    "id": "a54033d2-1b88-5a73-80b7-b25fbbc6f1ba",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "file_event",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "TargetFilename"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=11 AND TargetFilename LIKE '%\\\\AppData\\\\Local\\\\Temp\\\\Adblock.dll' ESCAPE '\\')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1176",
+      "wrg.observed",
+      "wrg.severity.medium"
+    ],
+    "title": "Adblock.dll Dropped Into Temp"
+  },
+  {
     "author": "Andreas Hunkeler (@Karneades)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -129447,6 +129661,89 @@
       "attack.t1016"
     ],
     "title": "Firewall configuration enumerated (PowerShell)"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Counterfeit software installers staged the first stage as C:\\Users\\Public\\<random>\\<random>.exe; Microsoft advises pivoting on this shape because names and hashes change on every download.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "A vendor updater that unpacks into a randomly named folder under Public."
+    ],
+    "filename": "resources/examples/execution/observed_counterfeit_installer_public_random_exe_t1204.yml",
+    "id": "baa525b1-068d-5727-b5b0-5ccf72299c2a",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND Image REGEXP '(?i)\\\\Users\\\\Public\\\\[a-z0-9]{6}\\\\[a-z0-9]{6,8}\\.exe$')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1204.002",
+      "wrg.observed",
+      "wrg.severity.medium"
+    ],
+    "title": "Random-Named Program Under A Random Public Folder - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "Counterfeit software installers staged the first stage as C:\\Users\\Public\\<random>\\<random>.exe; Microsoft advises pivoting on this shape because names and hashes change on every download.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "A vendor updater that unpacks into a randomly named folder under Public."
+    ],
+    "filename": "resources/examples/execution/observed_counterfeit_installer_public_random_exe_t1204.yml",
+    "id": "baa525b1-068d-5727-b5b0-5ccf72299c2a",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND NewProcessName REGEXP '(?i)\\\\Users\\\\Public\\\\[a-z0-9]{6}\\\\[a-z0-9]{6,8}\\.exe$')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1204.002",
+      "wrg.observed",
+      "wrg.severity.medium"
+    ],
+    "title": "Random-Named Program Under A Random Public Folder - Generic"
   },
   {
     "author": "LOLRMM Project",
@@ -181140,6 +181437,49 @@
     "title": "Disabled guest or builtin account activated (command) - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "A DNS lookup of the command server found in an extracted ShadowWraith configuration. Microsoft attributes the backdoor to Storm-2453, a likely sub-cluster of Secret Blizzard. The host serves a script inside a WordPress plugin folder, so it is probably a compromised site.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Legitimate visits to the compromised site before its owner cleans it."
+    ],
+    "filename": "resources/examples/command_and_control/observed_turla_shadowwraith_c2_t1071_001.yml",
+    "id": "1da712bd-1b4c-583b-abf5-bc87fed24a31",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND QueryName='ai104xrppc.smartrelease.jp')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1071.001",
+      "wrg.observed",
+      "wrg.observed.actor.turla",
+      "wrg.severity.high"
+    ],
+    "title": "Turla ShadowWraith - Lookup Of The Embedded C2 Host"
+  },
+  {
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -181268,6 +181608,48 @@
       "detection.emerging-threats"
     ],
     "title": "Turla Service Install"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Look-alike domains of the AI-assisted executive impersonation and invoice fraud campaign.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Analysis tools resolving the indicators."
+    ],
+    "filename": "resources/examples/initial_access/observed_exec_impersonation_invoice_domains_t1566.yml",
+    "id": "1e07c4c2-aa35-5ba4-96c3-75cf87190979",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND ((QueryName='service-nowinc.com' OR QueryName='domainlify.net') OR (QueryName LIKE '%.service-nowinc.com' ESCAPE '\\' OR QueryName LIKE '%.domainlify.net' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.initial-access",
+      "attack.t1566",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Executive Impersonation Invoice Fraud Domains"
   },
   {
     "author": "Zach Mathis, Fukusuke Takahashi",
@@ -187504,6 +187886,49 @@
       "attack.t1204.002"
     ],
     "title": "Suspicious User-Initiated Process Execution on External Drive (Old) - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The Antino backdoor is a slc.dll next to the signed ADK program GatherOsState.exe.",
+    "eventid": [
+      7
+    ],
+    "falsepositives": [
+      "None known: the signed program loads the system copy."
+    ],
+    "filename": "resources/examples/stealth/observed_uat11587_slc_dll_sideload_t1574.yml",
+    "id": "2a4b29dc-7df3-5e31-ba12-320fcb54aaf6",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "image_load",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Image",
+      "ImageLoaded"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=7 AND ((Image LIKE '%\\\\GatherOsState.exe' ESCAPE '\\' AND ImageLoaded LIKE '%\\\\slc.dll' ESCAPE '\\') AND (NOT COALESCE((ImageLoaded LIKE 'C:\\\\Windows\\\\%' ESCAPE '\\'), 0))))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1574",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "GatherOsState Loads slc.dll From Its Own Folder"
   },
   {
     "author": "Nasreddine Bencherchali (Nextron Systems), Swachchhanda Shrawan Poudel",
@@ -195806,6 +196231,49 @@
     "title": "Shrpubw Execution from Unexpected File Path - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The official DEUTZ SerDia updater was used to write .vbs scripts, a launcher and DLLs on diagnostic workstations.",
+    "eventid": [
+      11
+    ],
+    "falsepositives": [
+      "A vendor update that really ships a script."
+    ],
+    "filename": "resources/examples/initial_access/observed_deutz_updater_writes_scripts_t1195_002.yml",
+    "id": "3be4816f-54cf-5d43-ab2c-b83e39fcdee2",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "file_event",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Image",
+      "TargetFilename"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=11 AND ((Image LIKE '%\\\\DeutzUpdateTool.exe' ESCAPE '\\' AND (TargetFilename LIKE '%.vbs' ESCAPE '\\' OR TargetFilename LIKE '%.lnk' ESCAPE '\\')) OR TargetFilename LIKE '%\\\\ProgramData\\\\zz9911probe\\\\%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.initial-access",
+      "attack.t1195.002",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "DeutzUpdateTool Writes A Script"
+  },
+  {
     "author": "frack113, Nasreddine Bencherchali (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-PowerShell/Operational",
@@ -197869,6 +198337,91 @@
     "title": "Chrome Spawned by Powershell with Load-Extension in Command Line - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Before running Chaos ransomware the operator fetched the msaRAT installer with curl over plain HTTP on port 443 and saved it in ProgramData.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "An in-house deployment script that serves installers over plain HTTP on port 443."
+    ],
+    "filename": "resources/examples/command_and_control/observed_chaos_msarat_msi_download_to_programdata_t1105.yml",
+    "id": "400c84e1-87bf-5da5-b0ce-05bcd245328a",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\curl.exe' ESCAPE '\\' AND (CommandLine LIKE '%http://%' ESCAPE '\\' AND CommandLine LIKE '%:443/%' ESCAPE '\\' AND CommandLine LIKE '%.msi%' ESCAPE '\\' AND CommandLine LIKE '%\\\\programdata\\\\%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1105",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "curl Downloads An MSI Over Plain HTTP On Port 443 Into ProgramData - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "Before running Chaos ransomware the operator fetched the msaRAT installer with curl over plain HTTP on port 443 and saved it in ProgramData.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "An in-house deployment script that serves installers over plain HTTP on port 443."
+    ],
+    "filename": "resources/examples/command_and_control/observed_chaos_msarat_msi_download_to_programdata_t1105.yml",
+    "id": "400c84e1-87bf-5da5-b0ce-05bcd245328a",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\curl.exe' ESCAPE '\\' AND (CommandLine LIKE '%http://%' ESCAPE '\\' AND CommandLine LIKE '%:443/%' ESCAPE '\\' AND CommandLine LIKE '%.msi%' ESCAPE '\\' AND CommandLine LIKE '%\\\\programdata\\\\%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1105",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "curl Downloads An MSI Over Plain HTTP On Port 443 Into ProgramData - Generic"
+  },
+  {
     "author": "mdecrevoisier",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -198993,6 +199546,48 @@
       "attack.t1201"
     ],
     "title": "HackTool - CrackMapExec Execution - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "C2 and look-alike domains of the Blinder Tunnel campaign.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Analysis tools resolving the indicators."
+    ],
+    "filename": "resources/examples/command_and_control/observed_blinder_tunnel_domains_t1071_004.yml",
+    "id": "42aa3187-8f81-56c7-92fc-5f36513006c4",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND ((QueryName='cloud.g-drive.cam' OR QueryName='googeldrive.cam' OR QueryName='drivegoogel.cam' OR QueryName='meetonline.cam') OR (QueryName LIKE '%.cloud.g-drive.cam' ESCAPE '\\' OR QueryName LIKE '%.googeldrive.cam' ESCAPE '\\' OR QueryName LIKE '%.drivegoogel.cam' ESCAPE '\\' OR QueryName LIKE '%.meetonline.cam' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1071.004",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Blinder Tunnel Look-Alike Domains"
   },
   {
     "author": "404secnotfound",
@@ -210626,6 +211221,48 @@
     "title": "Impacket WMIexec process execution - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Dynamic DNS names of the SCKit campaign infrastructure.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Analysis tools resolving the indicators."
+    ],
+    "filename": "resources/examples/command_and_control/observed_sckit_dynamic_dns_names_t1071_004.yml",
+    "id": "5a59d1cc-2527-5bb8-a121-5c561aa02ba4",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND ((QueryName='newnewnew.gotdns.org' OR QueryName='soxnewwork.homedns.org') OR (QueryName LIKE '%.newnewnew.gotdns.org' ESCAPE '\\' OR QueryName LIKE '%.soxnewwork.homedns.org' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1071.004",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "SCKit Dynamic DNS Names"
+  },
+  {
     "author": "Matt Anderson (Huntress)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -212458,6 +213095,91 @@
       "attack.stealth"
     ],
     "title": "Suspicious Process Execution From Fake Recycle.Bin Folder - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "A UAT-12643 shortcut posing as a PDF uses MpCmdRun.exe -DownloadFile to fetch the payload.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "An administrator testing Defender's download function."
+    ],
+    "filename": "resources/examples/command_and_control/observed_uat12643_mpcmdrun_download_t1105.yml",
+    "id": "5d1a4500-2ea9-53d7-850f-c8521e4acbcd",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\MpCmdRun.exe' ESCAPE '\\' AND CommandLine LIKE '%-DownloadFile%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1105",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "MpCmdRun Downloads A File - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "A UAT-12643 shortcut posing as a PDF uses MpCmdRun.exe -DownloadFile to fetch the payload.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "An administrator testing Defender's download function."
+    ],
+    "filename": "resources/examples/command_and_control/observed_uat12643_mpcmdrun_download_t1105.yml",
+    "id": "5d1a4500-2ea9-53d7-850f-c8521e4acbcd",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\MpCmdRun.exe' ESCAPE '\\' AND CommandLine LIKE '%-DownloadFile%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1105",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "MpCmdRun Downloads A File - Generic"
   },
   {
     "author": "404secnotfound",
@@ -218211,6 +218933,48 @@
     "title": "Service abuse with backdoored \"command failure\" (Reg via PowerShell)"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The SCKit loader writes %TEMP%\\k<32 hex>.ps1 and runs it hidden.",
+    "eventid": [
+      11
+    ],
+    "falsepositives": [
+      "None known for this name shape."
+    ],
+    "filename": "resources/examples/execution/observed_sckit_random_ps1_in_temp_t1059_001.yml",
+    "id": "68979e18-cd24-5857-b402-2beef11ed717",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "file_event",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "TargetFilename"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=11 AND TargetFilename REGEXP '(?i)\\\\Temp\\\\k[0-9a-f]{32}\\.ps1$')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1059.001",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "PowerShell Script Named k And 32 Hex Digits In Temp"
+  },
+  {
     "author": "Florian Roth (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -220985,6 +221749,89 @@
     "title": "PUA - Restic Backup Tool Execution - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "A ClickFix chain installs a fake PDF Viewer extension, an hourly task PDFViewerMaintenance and a runner that drives the OpenCode agent.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "None known for these names."
+    ],
+    "filename": "resources/examples/persistence/observed_clickfix_pdfviewer_task_runner_t1053_005.yml",
+    "id": "6e124732-2966-5b73-90c9-6aabde18ee62",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (CommandLine LIKE '%PDFViewerMaintenance%' ESCAPE '\\' OR CommandLine LIKE '%\\\\PDFViewer\\\\run-ai.ps1%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1053.005",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "PDFViewer Maintenance Task Or Runner Script - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "A ClickFix chain installs a fake PDF Viewer extension, an hourly task PDFViewerMaintenance and a runner that drives the OpenCode agent.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "None known for these names."
+    ],
+    "filename": "resources/examples/persistence/observed_clickfix_pdfviewer_task_runner_t1053_005.yml",
+    "id": "6e124732-2966-5b73-90c9-6aabde18ee62",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (CommandLine LIKE '%PDFViewerMaintenance%' ESCAPE '\\' OR CommandLine LIKE '%\\\\PDFViewer\\\\run-ai.ps1%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1053.005",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "PDFViewer Maintenance Task Or Runner Script - Generic"
+  },
+  {
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -221776,6 +222623,91 @@
     "title": "HackTool - CrackMapExec PowerShell Obfuscation - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Trojanized installers of a fake download campaign create SYSTEM tasks that run proxy components from C:\\Program Files\\WorldProxyPool.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "Deliberately installed proxy monetization software."
+    ],
+    "filename": "resources/examples/persistence/observed_worldproxypool_scheduled_tasks_t1053_005.yml",
+    "id": "6f9539f8-4dc0-5c4e-adaa-0e442677f6dd",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\schtasks.exe' ESCAPE '\\' AND CommandLine LIKE '%WorldProxyPool%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1053.005",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "WorldProxyPool Components Scheduled As SYSTEM - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "Trojanized installers of a fake download campaign create SYSTEM tasks that run proxy components from C:\\Program Files\\WorldProxyPool.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "Deliberately installed proxy monetization software."
+    ],
+    "filename": "resources/examples/persistence/observed_worldproxypool_scheduled_tasks_t1053_005.yml",
+    "id": "6f9539f8-4dc0-5c4e-adaa-0e442677f6dd",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\schtasks.exe' ESCAPE '\\' AND CommandLine LIKE '%WorldProxyPool%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1053.005",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "WorldProxyPool Components Scheduled As SYSTEM - Generic"
+  },
+  {
     "author": "Bartlomiej Czyz, Relativity",
     "channel": [
       "Security"
@@ -221984,6 +222916,89 @@
       "attack.t1218"
     ],
     "title": "Potential Provisioning Registry Key Abuse For Binary Proxy Execution - REG - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The tampered SoftwareOK installers unpack a Python RAT under C:\\ProgramData\\Microsoft\\DeviceSync and start it with python.exe or pythonw.exe.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "None known."
+    ],
+    "filename": "resources/examples/execution/observed_softwareok_devicesync_python_t1059_006.yml",
+    "id": "70479874-da26-51f4-84f4-090abb3336a2",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\ProgramData\\\\Microsoft\\\\DeviceSync\\\\%' ESCAPE '\\' AND (Image LIKE '%\\\\python.exe' ESCAPE '\\' OR Image LIKE '%\\\\pythonw.exe' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1059.006",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Python Runs From The DeviceSync Folder - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "The tampered SoftwareOK installers unpack a Python RAT under C:\\ProgramData\\Microsoft\\DeviceSync and start it with python.exe or pythonw.exe.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "None known."
+    ],
+    "filename": "resources/examples/execution/observed_softwareok_devicesync_python_t1059_006.yml",
+    "id": "70479874-da26-51f4-84f4-090abb3336a2",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\ProgramData\\\\Microsoft\\\\DeviceSync\\\\%' ESCAPE '\\' AND (NewProcessName LIKE '%\\\\python.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pythonw.exe' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1059.006",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Python Runs From The DeviceSync Folder - Generic"
   },
   {
     "author": "Matt Anderson, Craig Sweeney (Huntress)",
@@ -224492,6 +225507,48 @@
     "title": "Suspicious Executable File Creation"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The domain that resolved to the NIK C2 server.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Analysis tools resolving the indicators."
+    ],
+    "filename": "resources/examples/command_and_control/observed_nikc2_server_domain_t1071_004.yml",
+    "id": "74fef39b-169d-574f-9c41-9ad90e2e68b5",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND (QueryName='total-sitevv.lol' OR QueryName LIKE '%.total-sitevv.lol' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1071.004",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "NIK C2 Server Domain"
+  },
+  {
     "author": "CD_R0M_",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -225574,6 +226631,93 @@
       "attack.t1021.002"
     ],
     "title": "Wmiprvse Wbemcomn DLL Hijack"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "After exploiting NemesIIS (CVE-2026-142748) attackers ran certutil from the IIS worker process to fetch or decode the next stage.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "An administrator script started from a command prompt that fetches a certificate."
+    ],
+    "filename": "resources/examples/initial_access/observed_iis_nemesiis_worker_certutil_download_t1190.yml",
+    "id": "771030a2-70ce-53a6-aa9c-8071fc886734",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image",
+      "ParentImage"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((ParentImage LIKE '%\\\\w3wp.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\cmd.exe' ESCAPE '\\') AND (Image LIKE '%\\\\certutil.exe' ESCAPE '\\' AND (CommandLine LIKE '%-urlcache%' ESCAPE '\\' OR CommandLine LIKE '%-decode%' ESCAPE '\\')) AND (CommandLine LIKE '%http%' ESCAPE '\\' OR CommandLine LIKE '%\\\\Windows\\\\Temp\\\\%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.initial-access",
+      "attack.t1190",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "IIS Worker Leads To A certutil Download - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "After exploiting NemesIIS (CVE-2026-142748) attackers ran certutil from the IIS worker process to fetch or decode the next stage.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "An administrator script started from a command prompt that fetches a certificate."
+    ],
+    "filename": "resources/examples/initial_access/observed_iis_nemesiis_worker_certutil_download_t1190.yml",
+    "id": "771030a2-70ce-53a6-aa9c-8071fc886734",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName",
+      "ParentProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((ParentProcessName LIKE '%\\\\w3wp.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\') AND (NewProcessName LIKE '%\\\\certutil.exe' ESCAPE '\\' AND (CommandLine LIKE '%-urlcache%' ESCAPE '\\' OR CommandLine LIKE '%-decode%' ESCAPE '\\')) AND (CommandLine LIKE '%http%' ESCAPE '\\' OR CommandLine LIKE '%\\\\Windows\\\\Temp\\\\%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.initial-access",
+      "attack.t1190",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "IIS Worker Leads To A certutil Download - Generic"
   },
   {
     "author": "Florian Roth (Nextron Systems), Nasreddine Bencherchali",
@@ -237863,6 +239007,49 @@
     "title": "Suspicious Renamed Comsvcs DLL Loaded By Rundll32"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The Blinder Tunnel campaign side-loads its tunnelling library Blackwood.dll into the signed vshost32.exe.",
+    "eventid": [
+      7
+    ],
+    "falsepositives": [
+      "None known."
+    ],
+    "filename": "resources/examples/stealth/observed_blinder_tunnel_blackwood_sideload_t1574.yml",
+    "id": "8cf38e9e-5bb9-5cc1-9ba8-7809b26110e1",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "image_load",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Image",
+      "ImageLoaded"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=7 AND (Image LIKE '%\\\\vshost32.exe' ESCAPE '\\' AND ImageLoaded LIKE '%\\\\Blackwood.dll' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1574",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "vshost32 Loads Blackwood.dll"
+  },
+  {
     "author": "Florian Roth (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -238626,6 +239813,48 @@
     "title": "Age of Empires II DE Executable Write to Sensitive Location - STRICT"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The IT help desk look-alike domain of the identity extortion operation.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Analysis tools resolving the indicators."
+    ],
+    "filename": "resources/examples/initial_access/observed_thecom_it_help_domain_t1566.yml",
+    "id": "8ef2a84e-20c5-56b6-b963-42e4b4b5f30c",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND (QueryName='itkeyhelp.com' OR QueryName LIKE '%.itkeyhelp.com' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.initial-access",
+      "attack.t1566.002",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "The Com Help Desk Look-Alike Domain"
+  },
+  {
     "author": "Teymur Kheirkhabarov (idea), Ryan Plas (rule), oscd.community",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -239332,6 +240561,48 @@
       "attack.stealth"
     ],
     "title": "HackTool - GMER Rootkit Detector and Remover Execution - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "msaRAT asks this Workers host for the relay configuration of its browser-driven C2 channel.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Analysis tools resolving the indicator."
+    ],
+    "filename": "resources/examples/command_and_control/observed_chaos_msarat_workers_c2_t1102.yml",
+    "id": "909134dd-0f08-5de0-a6c7-568cedba8025",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND QueryName='is-01-ast.ols-img-12.workers.dev')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1102",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "msaRAT Cloudflare Workers Relay Name"
   },
   {
     "author": "Nasreddine Bencherchali (Nextron Systems)",
@@ -240383,6 +241654,49 @@
       "attack.persistence"
     ],
     "title": "Potential Persistence Via Mpnotify - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The TerminalFix campaign drops the signed LockScreenContentServer.exe into ProgramData with its own dui70.dll, which the program loads instead of the Windows one.",
+    "eventid": [
+      7
+    ],
+    "falsepositives": [
+      "None known: the Windows program loads the system copy."
+    ],
+    "filename": "resources/examples/stealth/observed_terminalfix_dui70_sideload_t1574.yml",
+    "id": "92797e29-fa9d-5c24-9b14-5f510b73ce4e",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "image_load",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Image",
+      "ImageLoaded"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=7 AND ((Image LIKE '%\\\\LockScreenContentServer.exe' ESCAPE '\\' AND ImageLoaded LIKE '%\\\\dui70.dll' ESCAPE '\\') AND (NOT COALESCE((ImageLoaded LIKE 'C:\\\\Windows\\\\%' ESCAPE '\\'), 0))))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1574",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "LockScreenContentServer Loads dui70.dll Outside Windows"
   },
   {
     "author": "Trent Liffick (@tliffick)",
@@ -247930,6 +249244,48 @@
     "title": "Suspicious Process Access to LSASS with Dbgcore/Dbghelp DLLs"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "A fake download site of the counterfeit installer campaign.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Analysis tools resolving the indicators."
+    ],
+    "filename": "resources/examples/initial_access/observed_counterfeit_installer_site_t1189.yml",
+    "id": "9f72f6a2-782a-5e3a-8260-3245a02b8103",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND (QueryName='baidu-pan.com.cn' OR QueryName LIKE '%.baidu-pan.com.cn' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.initial-access",
+      "attack.t1189",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Counterfeit Installer Download Site"
+  },
+  {
     "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -252097,6 +253453,48 @@
       "attack.t1547"
     ],
     "title": "Potential RipZip Attack on Startup Folder"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Sender and fake installer domains of UAT-11587.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Analysis tools resolving the indicators."
+    ],
+    "filename": "resources/examples/initial_access/observed_uat11587_fake_installer_domains_t1583.yml",
+    "id": "a6bbf0f5-8254-5fba-b413-6f6fb0d613f7",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND ((QueryName='osc-cdn.com' OR QueryName='microsoft-flash.com' OR QueryName='wps-cn.com') OR (QueryName LIKE '%.osc-cdn.com' ESCAPE '\\' OR QueryName LIKE '%.microsoft-flash.com' ESCAPE '\\' OR QueryName LIKE '%.wps-cn.com' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.initial-access",
+      "attack.t1189",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "UAT-11587 Delivery Domains"
   },
   {
     "author": "Adama ASSIONGBON (SOC & CTI Consultant), https://linkedin.com/in/adama-assiongbon-9029893a",
@@ -256827,6 +258225,92 @@
     "title": "Potential Signing Bypass Via Windows Developer Features - Registry - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "A Run key that starts a script kept in the Users Public solidity folder. Unit 42 reports that typosquatted Solidity extensions on Open VSX drop compiler.js to that folder as solidity-compiler.js and register it to run through cscript.exe at every logon.",
+    "eventid": [
+      13
+    ],
+    "falsepositives": [
+      "A development tool that keeps its own autostart script in that exact folder."
+    ],
+    "filename": "resources/examples/persistence/observed_openvsx_solidity_extensions_t1547_001.yml",
+    "id": "b1317d1f-9c94-5767-86b1-d62951943e35",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "registry_set",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "Details",
+      "EventID",
+      "TargetObject"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=13 AND (TargetObject LIKE '%\\\\CurrentVersion\\\\Run\\\\%' ESCAPE '\\' AND Details LIKE '%\\\\Users\\\\Public\\\\solidity\\\\%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1547.001",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Fake Solidity Extension - Run Key For A Script Under Users Public - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "A Run key that starts a script kept in the Users Public solidity folder. Unit 42 reports that typosquatted Solidity extensions on Open VSX drop compiler.js to that folder as solidity-compiler.js and register it to run through cscript.exe at every logon.",
+    "eventid": [
+      4657
+    ],
+    "falsepositives": [
+      "A development tool that keeps its own autostart script in that exact folder."
+    ],
+    "filename": "resources/examples/persistence/observed_openvsx_solidity_extensions_t1547_001.yml",
+    "id": "b1317d1f-9c94-5767-86b1-d62951943e35",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "NewValue",
+      "ObjectName",
+      "OperationType"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND ((EventID=4657 AND OperationType='Existing registry value modified') AND (ObjectName LIKE '%\\\\CurrentVersion\\\\Run\\\\%' ESCAPE '\\' AND NewValue LIKE '%\\\\Users\\\\Public\\\\solidity\\\\%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1547.001",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Fake Solidity Extension - Run Key For A Script Under Users Public - Generic"
+  },
+  {
     "author": "Florian Roth (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-PowerShell/Operational",
@@ -257535,6 +259019,90 @@
       "attack.t1059.001"
     ],
     "title": "Invoke-Obfuscation CLIP+ Launcher - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The Neural Override RAT persists through a Run value named SystemHelper.",
+    "eventid": [
+      13
+    ],
+    "falsepositives": [
+      "Software that names its autostart value this way."
+    ],
+    "filename": "resources/examples/persistence/observed_neural_override_systemhelper_run_key_t1547_001.yml",
+    "id": "b22efa0c-9a55-5d21-b7d9-cc83e1958992",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "registry_set",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "TargetObject"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=13 AND TargetObject LIKE '%\\\\CurrentVersion\\\\Run\\\\SystemHelper' ESCAPE '\\')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1547.001",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Run Value SystemHelper Set - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "The Neural Override RAT persists through a Run value named SystemHelper.",
+    "eventid": [
+      4657
+    ],
+    "falsepositives": [
+      "Software that names its autostart value this way."
+    ],
+    "filename": "resources/examples/persistence/observed_neural_override_systemhelper_run_key_t1547_001.yml",
+    "id": "b22efa0c-9a55-5d21-b7d9-cc83e1958992",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "ObjectName",
+      "OperationType"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND ((EventID=4657 AND OperationType='Existing registry value modified') AND ObjectName LIKE '%\\\\CurrentVersion\\\\Run\\\\SystemHelper' ESCAPE '\\')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1547.001",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Run Value SystemHelper Set - Generic"
   },
   {
     "author": "frack113",
@@ -264713,6 +266281,48 @@
     "title": "HackTool - SharpEvtMute Execution - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The reverse tunnel server and the image hosts of the TerminalFix campaign.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Analysis tools resolving the indicators."
+    ],
+    "filename": "resources/examples/command_and_control/observed_terminalfix_tunnel_domain_t1572.yml",
+    "id": "befb864d-02da-5ed3-8d5e-e637a0db711d",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND ((QueryName='gitnow.dev' OR QueryName='bestsocialmedianewspapper.com' OR QueryName='offlineupdater.com') OR (QueryName LIKE '%.gitnow.dev' ESCAPE '\\' OR QueryName LIKE '%.bestsocialmedianewspapper.com' ESCAPE '\\' OR QueryName LIKE '%.offlineupdater.com' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1572",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "TerminalFix Tunnel And Payload Domains"
+  },
+  {
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -267551,6 +269161,91 @@
     "title": "Suspicious PsExec Execution"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "After a fake IT support session an MSI installs a portable Node.js under LocalAppData and starts it through WScript to run an encrypted implant.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "An application that ships its own Node.js and starts it from a script."
+    ],
+    "filename": "resources/examples/execution/observed_teams_itsupport_node_from_appdata_t1059_007.yml",
+    "id": "c48d5db1-d155-5fba-8b67-bf238ad1ac50",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Image",
+      "ParentImage"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (ParentImage LIKE '%\\\\wscript.exe' ESCAPE '\\' AND Image LIKE '%\\\\node.exe' ESCAPE '\\' AND Image LIKE '%\\\\AppData\\\\Local\\\\%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1059.007",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Script Host Starts Node.js From LocalAppData - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "After a fake IT support session an MSI installs a portable Node.js under LocalAppData and starts it through WScript to run an encrypted implant.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "An application that ships its own Node.js and starts it from a script."
+    ],
+    "filename": "resources/examples/execution/observed_teams_itsupport_node_from_appdata_t1059_007.yml",
+    "id": "c48d5db1-d155-5fba-8b67-bf238ad1ac50",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "NewProcessName",
+      "ParentProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (ParentProcessName LIKE '%\\\\wscript.exe' ESCAPE '\\' AND NewProcessName LIKE '%\\\\node.exe' ESCAPE '\\' AND NewProcessName LIKE '%\\\\AppData\\\\Local\\\\%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1059.007",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Script Host Starts Node.js From LocalAppData - Generic"
+  },
+  {
     "author": "Dragon-ThreatResearchHQ",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -269990,6 +271685,48 @@
       "attack.impact"
     ],
     "title": "AADInternals PowerShell Cmdlets Execution - ProccessCreation - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Landing and payload domains of the fake PDF Viewer ClickFix campaign.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Analysis tools resolving the indicators."
+    ],
+    "filename": "resources/examples/command_and_control/observed_clickfix_pdfviewer_domains_t1071_004.yml",
+    "id": "c8a4411d-7136-5603-9a65-d2ff823e8502",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND ((QueryName='wln.ink' OR QueryName='pt.macbookboost.pro') OR (QueryName LIKE '%.wln.ink' ESCAPE '\\' OR QueryName LIKE '%.pt.macbookboost.pro' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1071.004",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Fake PDF Viewer Campaign Domains"
   },
   {
     "author": "Dragon-ThreatResearchHQ",
@@ -275872,6 +277609,48 @@
     "title": "Suspicious ClickFix/FileFix Execution Pattern - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "DuckDNS names Unit 42 found on the exfiltration server of the Latin American campaigns.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Analysis tools resolving the indicators."
+    ],
+    "filename": "resources/examples/command_and_control/observed_latam_mdoxa_duckdns_c2_t1071_004.yml",
+    "id": "d4ae34d3-a94a-5a5e-b397-4ad67987394e",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND ((QueryName='m-doxa-apodo.duckdns.org' OR QueryName='m-doxa-geo.duckdns.org' OR QueryName='m-doxa-intel.duckdns.org' OR QueryName='m-doxa-vacunas.duckdns.org' OR QueryName='m-doxa-repuve.duckdns.org') OR (QueryName LIKE '%.m-doxa-apodo.duckdns.org' ESCAPE '\\' OR QueryName LIKE '%.m-doxa-geo.duckdns.org' ESCAPE '\\' OR QueryName LIKE '%.m-doxa-intel.duckdns.org' ESCAPE '\\' OR QueryName LIKE '%.m-doxa-vacunas.duckdns.org' ESCAPE '\\' OR QueryName LIKE '%.m-doxa-repuve.duckdns.org' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1071.004",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Latin America Intrusion DuckDNS Names"
+  },
+  {
     "author": "Matt Anderson (Huntress)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -279560,6 +281339,48 @@
       "attack.t1562.010"
     ],
     "title": "NTLM downgrade attack (Reg via SYSMON) - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Domains Unit 42 lists for the commodity-looking loader and browser extension infections.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Analysis tools resolving the indicators."
+    ],
+    "filename": "resources/examples/command_and_control/observed_commodity_loader_infrastructure_t1071_004.yml",
+    "id": "dc485335-c472-56cb-99af-577d45c3c011",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND (((QueryName='atthelake.info' OR QueryName='noiseship.cfd' OR QueryName='uy.basesfiles.com' OR QueryName='basesfile.com' OR QueryName='filexstorage.site' OR QueryName='filescloud.pro' OR QueryName='zippyfiles.net' OR QueryName='mifilesx.site' OR QueryName='dw.xrsdownload.com' OR QueryName='storage.ggclicker.com' OR QueryName='watchadvance.com' OR QueryName='animalview.xyz' OR QueryName='trickflag.info' OR QueryName='suitstraw.info' OR QueryName='connect.fuelleg.info' OR QueryName='vesselsystem.xyz' OR QueryName='minewave.info' OR QueryName='collartitle.info' OR QueryName='boardmagic.info' OR QueryName='placespoon.xyz' OR QueryName='needcherries.online' OR QueryName='voyagemist.space' OR QueryName='statementtouch.xyz' OR QueryName='chawton.info' OR QueryName='velfps.blogspot.com' OR QueryName='velvoxlab.blogspot.com' OR QueryName='venrx.blogspot.com' OR QueryName='venrxhub.blogspot.com' OR QueryName='venrx.xyz' OR QueryName='ravexoffical.blogspot.com' OR QueryName='adex-blog.blogspot.com' OR QueryName='achievershelf.space' OR QueryName='activitymeal.space' OR QueryName='additionplot.cfd' OR QueryName='adviceturn.xyz' OR QueryName='afternoonscrew.space' OR QueryName='agreementjuice.space' OR QueryName='airplaneiron.xyz' OR QueryName='airtwig.xyz' OR QueryName='amountfuel.icu' OR QueryName='animalrecord.xyz' OR QueryName='apparatustruck.xyz' OR QueryName='apparelplate.space' OR QueryName='archairport.xyz' OR QueryName='authoritykittens.info' OR QueryName='babyvein.xyz' OR QueryName='badgewing.xyz' OR QueryName='bagcare.space' OR QueryName='basinpleasure.xyz' OR QueryName='basketballyear.xyz') OR (QueryName='baskethumor.xyz' OR QueryName='bedroomdesire.xyz' OR QueryName='beliefpicture.xyz' OR QueryName='bellplayground.xyz' OR QueryName='bikesdonkey.info' OR QueryName='birthdaymagic.xyz' OR QueryName='boatthought.xyz' OR QueryName='boundarychickens.xyz' OR QueryName='boytank.xyz' OR QueryName='branchmorning.xyz' OR QueryName='breathdoctor.xyz' OR QueryName='bubbleslip.xyz' OR QueryName='cabbagemeasure.xyz' OR QueryName='cablecanvas.xyz' OR QueryName='cardgrape.xyz' OR QueryName='cattlegold.xyz' OR QueryName='celeryerror.xyz' OR QueryName='centscarf.xyz' OR QueryName='chalkprose.xyz' OR QueryName='cherriestruck.space' OR QueryName='chesstail.xyz' OR QueryName='chickensmine.space' OR QueryName='churchpail.xyz' OR QueryName='clothcrib.xyz' OR QueryName='clothcurrent.xyz' OR QueryName='coatberry.xyz' OR QueryName='connect.activitykitty.xyz' OR QueryName='connect.apparatustaste.xyz' OR QueryName='connect.armcard.xyz' OR QueryName='connect.badgeterritory.xyz' OR QueryName='connect.baitmetal.xyz' OR QueryName='connect.beefteeth.xyz' OR QueryName='connect.believesisters.xyz' OR QueryName='connect.boundaryfly.xyz' OR QueryName='connect.bubbleappliance.xyz' OR QueryName='connect.cableland.xyz' OR QueryName='connect.chinexpert.xyz' OR QueryName='connect.conditiongrade.xyz' OR QueryName='connect.coppersummer.xyz' OR QueryName='connect.creatorcreator.xyz' OR QueryName='connect.dresstent.xyz' OR QueryName='connect.dropjeans.xyz' OR QueryName='connect.edgeplayground.xyz' OR QueryName='connect.exchangeclub.xyz' OR QueryName='connect.existencediscussion.info' OR QueryName='connect.expansionsalt.info' OR QueryName='connect.fangstitch.xyz' OR QueryName='connect.fogparcel.info' OR QueryName='connect.foodhook.info' OR QueryName='connect.forkcountry.xyz') OR (QueryName='connect.geesepurpose.xyz' OR QueryName='connect.giantsdogs.info' OR QueryName='connect.giraffetoothpaste.xyz' OR QueryName='connect.guitarrobin.xyz' OR QueryName='connect.halllunch.info' OR QueryName='connect.harborclam.xyz' OR QueryName='connect.holecompany.info' OR QueryName='connect.knifesea.icu' OR QueryName='connect.monthsmoke.info' OR QueryName='connect.nosegovernor.xyz' OR QueryName='connect.pagesubstance.xyz' OR QueryName='connect.poisonblade.xyz' OR QueryName='connect.prosesalt.xyz' OR QueryName='connect.purposethings.info' OR QueryName='connect.quiltgirls.xyz' OR QueryName='connect.reactionbit.info' OR QueryName='connect.rewardrun.xyz' OR QueryName='connect.riceapparel.xyz' OR QueryName='connect.seashoreletters.info' OR QueryName='connect.selectiondogs.xyz' OR QueryName='connect.shapeboot.info' OR QueryName='connect.shoptax.xyz' OR QueryName='connect.stopfinger.info' OR QueryName='connect.structurekiss.xyz' OR QueryName='connect.tanksuggestion.xyz' OR QueryName='connect.thingbrass.xyz' OR QueryName='connect.thoughtslave.xyz' OR QueryName='connect.threadfuel.xyz' OR QueryName='connect.trailcontrol.xyz' OR QueryName='connect.trickbushes.info' OR QueryName='connect.vacationthought.xyz' OR QueryName='connect.viewschool.xyz' OR QueryName='connect.voyagelaugh.xyz' OR QueryName='connect.woolreward.xyz' OR QueryName='connect.yearicicle.xyz' OR QueryName='connect.zebratransport.xyz' OR QueryName='controlprice.xyz' OR QueryName='coughcoal.icu' OR QueryName='countrypipe.space' OR QueryName='cowsfoot.xyz' OR QueryName='crackfood.space' OR QueryName='creamfurniture.space' OR QueryName='creditchickens.xyz' OR QueryName='crediteducation.cfd' OR QueryName='crimestreet.xyz' OR QueryName='crimesupport.cfd' OR QueryName='curvebite.xyz' OR QueryName='deathrock.xyz' OR QueryName='deathshop.xyz' OR QueryName='decisionreaction.xyz') OR (QueryName='dinosaursjam.cfd' OR QueryName='distancebedroom.xyz' OR QueryName='distributiontheory.cfd' OR QueryName='dolldebt.xyz' OR QueryName='doorsoap.cfd' OR QueryName='dustprotest.icu' OR QueryName='expansionsalt.info' OR QueryName='fallbeginner.xyz' OR QueryName='fangbear.xyz' OR QueryName='filescenter.cloud' OR QueryName='filesilo.cloud' OR QueryName='fingerbasketball.xyz' OR QueryName='flavorwood.xyz' OR QueryName='fleshfrog.xyz' OR QueryName='fleshplants.xyz' OR QueryName='fleshproduce.xyz' OR QueryName='foodrock.space' OR QueryName='forkmice.xyz' OR QueryName='friendjewel.cfd' OR QueryName='geeseairport.xyz' OR QueryName='girlsgrain.xyz' OR QueryName='glassmove.xyz' OR QueryName='goldsteel.cfd' OR QueryName='governmentyard.cfd' OR QueryName='grandfatherquiver.xyz' OR QueryName='gripcollar.xyz' OR QueryName='gripsleep.xyz' OR QueryName='gunbear.xyz' OR QueryName='hairreward.xyz' OR QueryName='hatescale.info' OR QueryName='healthiron.space' OR QueryName='holemuscle.xyz' OR QueryName='homecub.cfd' OR QueryName='homefireman.xyz' OR QueryName='honeyfear.xyz' OR QueryName='ilesilo.cloud' OR QueryName='instrumentvolcano.space' OR QueryName='kittenschalk.xyz' OR QueryName='kittensgrade.cfd' OR QueryName='kittensrobin.info' OR QueryName='landerror.xyz' OR QueryName='lesilo.cloud' OR QueryName='liptendency.info' OR QueryName='liquidtoes.xyz' OR QueryName='liquidwrench.cfd' OR QueryName='lockettrail.xyz' OR QueryName='lumberbaseball.xyz' OR QueryName='memorycompany.xyz' OR QueryName='micesisters.xyz' OR QueryName='milkname.xyz') OR (QueryName='minuteblade.xyz' OR QueryName='mountainsurprise.cfd' OR QueryName='mouthfruit.cfd' OR QueryName='northbox.xyz' OR QueryName='partpipe.xyz' OR QueryName='partyfriends.cfd' OR QueryName='passengerbrake.space' OR QueryName='peacejewel.xyz' OR QueryName='peacetongue.xyz' OR QueryName='petminister.xyz' OR QueryName='pictureporter.cfd' OR QueryName='pieplant.space' OR QueryName='pizzasthread.xyz' OR QueryName='pleasurewaves.info' OR QueryName='popcornregret.xyz' OR QueryName='porterdebt.xyz' OR QueryName='powerbushes.xyz' OR QueryName='profitfact.xyz' OR QueryName='prosetoothbrush.xyz' OR QueryName='quincepage.xyz' OR QueryName='raintexture.xyz' OR QueryName='rakepurpose.xyz' OR QueryName='raterake.cfd' OR QueryName='readingscience.xyz' OR QueryName='reasonachiever.xyz' OR QueryName='recessgiraffe.xyz' OR QueryName='recordhistory.xyz' OR QueryName='regretsquirrel.xyz' OR QueryName='restbucket.xyz' OR QueryName='ricestar.xyz' OR QueryName='rifledog.xyz' OR QueryName='ringsparcel.xyz' OR QueryName='roadyear.xyz' OR QueryName='rockcredit.space' OR QueryName='rollglass.xyz' OR QueryName='roofbattle.xyz' OR QueryName='roofreaction.xyz' OR QueryName='rosegrip.xyz' OR QueryName='routeletters.xyz' OR QueryName='runhouses.xyz' OR QueryName='scarecrowcare.xyz' OR QueryName='scentrod.info' OR QueryName='screwbirth.xyz' OR QueryName='seatlace.space' OR QueryName='seaword.xyz' OR QueryName='servantadvice.xyz' OR QueryName='shiptank.cfd' OR QueryName='shirtexample.xyz' OR QueryName='shoesearthquake.xyz' OR QueryName='sinkwash.space') OR (QueryName='skirtloss.xyz' OR QueryName='slipvegetable.xyz' OR QueryName='smokecar.space' OR QueryName='songtheory.xyz' OR QueryName='spadeleg.xyz' OR QueryName='sparkrice.space' OR QueryName='sparkrub.xyz' OR QueryName='spoonducks.cfd' OR QueryName='springdogs.xyz' OR QueryName='spybaseball.space' OR QueryName='startmonkey.cfd' OR QueryName='statementservant.xyz' OR QueryName='steamhouses.cfd' OR QueryName='stopzinc.xyz' OR QueryName='structurelinen.xyz' OR QueryName='suggestioncemetery.xyz' OR QueryName='suitsoap.xyz' OR QueryName='swimrest.xyz' OR QueryName='tablechess.info' OR QueryName='tailsilk.xyz' OR QueryName='territorycaption.xyz' OR QueryName='texturebadge.xyz' OR QueryName='thrillducks.xyz' OR QueryName='throneback.xyz' OR QueryName='tinsofa.xyz' OR QueryName='toespiders.xyz' OR QueryName='toothpastesense.xyz' OR QueryName='toothpastesun.xyz' OR QueryName='townquiver.xyz' OR QueryName='trampdonkey.icu' OR QueryName='treesboard.xyz' OR QueryName='truckpig.cfd' OR QueryName='truckshat.xyz' OR QueryName='turnclass.xyz' OR QueryName='umbrellavessel.xyz' OR QueryName='vacationengine.xyz' OR QueryName='vestthings.cfd' OR QueryName='volcanopin.xyz' OR QueryName='wastereading.xyz' OR QueryName='wasteturkey.xyz' OR QueryName='wastewine.xyz' OR QueryName='wavepan.xyz' OR QueryName='whistlebook.cfd' OR QueryName='whistlesong.xyz' OR QueryName='wormspark.xyz' OR QueryName='woundsecretary.xyz' OR QueryName='wrenobservation.xyz' OR QueryName='yamsmell.xyz' OR QueryName='yardvalue.cfd' OR QueryName='zephyrhall.cfd')) OR ((QueryName LIKE '%.atthelake.info' ESCAPE '\\' OR QueryName LIKE '%.noiseship.cfd' ESCAPE '\\' OR QueryName LIKE '%.uy.basesfiles.com' ESCAPE '\\' OR QueryName LIKE '%.basesfile.com' ESCAPE '\\' OR QueryName LIKE '%.filexstorage.site' ESCAPE '\\' OR QueryName LIKE '%.filescloud.pro' ESCAPE '\\' OR QueryName LIKE '%.zippyfiles.net' ESCAPE '\\' OR QueryName LIKE '%.mifilesx.site' ESCAPE '\\' OR QueryName LIKE '%.dw.xrsdownload.com' ESCAPE '\\' OR QueryName LIKE '%.storage.ggclicker.com' ESCAPE '\\' OR QueryName LIKE '%.watchadvance.com' ESCAPE '\\' OR QueryName LIKE '%.animalview.xyz' ESCAPE '\\' OR QueryName LIKE '%.trickflag.info' ESCAPE '\\' OR QueryName LIKE '%.suitstraw.info' ESCAPE '\\' OR QueryName LIKE '%.connect.fuelleg.info' ESCAPE '\\' OR QueryName LIKE '%.vesselsystem.xyz' ESCAPE '\\' OR QueryName LIKE '%.minewave.info' ESCAPE '\\' OR QueryName LIKE '%.collartitle.info' ESCAPE '\\' OR QueryName LIKE '%.boardmagic.info' ESCAPE '\\' OR QueryName LIKE '%.placespoon.xyz' ESCAPE '\\' OR QueryName LIKE '%.needcherries.online' ESCAPE '\\' OR QueryName LIKE '%.voyagemist.space' ESCAPE '\\' OR QueryName LIKE '%.statementtouch.xyz' ESCAPE '\\' OR QueryName LIKE '%.chawton.info' ESCAPE '\\' OR QueryName LIKE '%.velfps.blogspot.com' ESCAPE '\\' OR QueryName LIKE '%.velvoxlab.blogspot.com' ESCAPE '\\' OR QueryName LIKE '%.venrx.blogspot.com' ESCAPE '\\' OR QueryName LIKE '%.venrxhub.blogspot.com' ESCAPE '\\' OR QueryName LIKE '%.venrx.xyz' ESCAPE '\\' OR QueryName LIKE '%.ravexoffical.blogspot.com' ESCAPE '\\' OR QueryName LIKE '%.adex-blog.blogspot.com' ESCAPE '\\' OR QueryName LIKE '%.achievershelf.space' ESCAPE '\\' OR QueryName LIKE '%.activitymeal.space' ESCAPE '\\' OR QueryName LIKE '%.additionplot.cfd' ESCAPE '\\' OR QueryName LIKE '%.adviceturn.xyz' ESCAPE '\\' OR QueryName LIKE '%.afternoonscrew.space' ESCAPE '\\' OR QueryName LIKE '%.agreementjuice.space' ESCAPE '\\' OR QueryName LIKE '%.airplaneiron.xyz' ESCAPE '\\' OR QueryName LIKE '%.airtwig.xyz' ESCAPE '\\' OR QueryName LIKE '%.amountfuel.icu' ESCAPE '\\' OR QueryName LIKE '%.animalrecord.xyz' ESCAPE '\\' OR QueryName LIKE '%.apparatustruck.xyz' ESCAPE '\\' OR QueryName LIKE '%.apparelplate.space' ESCAPE '\\' OR QueryName LIKE '%.archairport.xyz' ESCAPE '\\' OR QueryName LIKE '%.authoritykittens.info' ESCAPE '\\' OR QueryName LIKE '%.babyvein.xyz' ESCAPE '\\' OR QueryName LIKE '%.badgewing.xyz' ESCAPE '\\' OR QueryName LIKE '%.bagcare.space' ESCAPE '\\' OR QueryName LIKE '%.basinpleasure.xyz' ESCAPE '\\' OR QueryName LIKE '%.basketballyear.xyz' ESCAPE '\\') OR (QueryName LIKE '%.baskethumor.xyz' ESCAPE '\\' OR QueryName LIKE '%.bedroomdesire.xyz' ESCAPE '\\' OR QueryName LIKE '%.beliefpicture.xyz' ESCAPE '\\' OR QueryName LIKE '%.bellplayground.xyz' ESCAPE '\\' OR QueryName LIKE '%.bikesdonkey.info' ESCAPE '\\' OR QueryName LIKE '%.birthdaymagic.xyz' ESCAPE '\\' OR QueryName LIKE '%.boatthought.xyz' ESCAPE '\\' OR QueryName LIKE '%.boundarychickens.xyz' ESCAPE '\\' OR QueryName LIKE '%.boytank.xyz' ESCAPE '\\' OR QueryName LIKE '%.branchmorning.xyz' ESCAPE '\\' OR QueryName LIKE '%.breathdoctor.xyz' ESCAPE '\\' OR QueryName LIKE '%.bubbleslip.xyz' ESCAPE '\\' OR QueryName LIKE '%.cabbagemeasure.xyz' ESCAPE '\\' OR QueryName LIKE '%.cablecanvas.xyz' ESCAPE '\\' OR QueryName LIKE '%.cardgrape.xyz' ESCAPE '\\' OR QueryName LIKE '%.cattlegold.xyz' ESCAPE '\\' OR QueryName LIKE '%.celeryerror.xyz' ESCAPE '\\' OR QueryName LIKE '%.centscarf.xyz' ESCAPE '\\' OR QueryName LIKE '%.chalkprose.xyz' ESCAPE '\\' OR QueryName LIKE '%.cherriestruck.space' ESCAPE '\\' OR QueryName LIKE '%.chesstail.xyz' ESCAPE '\\' OR QueryName LIKE '%.chickensmine.space' ESCAPE '\\' OR QueryName LIKE '%.churchpail.xyz' ESCAPE '\\' OR QueryName LIKE '%.clothcrib.xyz' ESCAPE '\\' OR QueryName LIKE '%.clothcurrent.xyz' ESCAPE '\\' OR QueryName LIKE '%.coatberry.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.activitykitty.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.apparatustaste.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.armcard.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.badgeterritory.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.baitmetal.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.beefteeth.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.believesisters.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.boundaryfly.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.bubbleappliance.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.cableland.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.chinexpert.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.conditiongrade.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.coppersummer.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.creatorcreator.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.dresstent.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.dropjeans.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.edgeplayground.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.exchangeclub.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.existencediscussion.info' ESCAPE '\\' OR QueryName LIKE '%.connect.expansionsalt.info' ESCAPE '\\' OR QueryName LIKE '%.connect.fangstitch.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.fogparcel.info' ESCAPE '\\' OR QueryName LIKE '%.connect.foodhook.info' ESCAPE '\\' OR QueryName LIKE '%.connect.forkcountry.xyz' ESCAPE '\\') OR (QueryName LIKE '%.connect.geesepurpose.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.giantsdogs.info' ESCAPE '\\' OR QueryName LIKE '%.connect.giraffetoothpaste.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.guitarrobin.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.halllunch.info' ESCAPE '\\' OR QueryName LIKE '%.connect.harborclam.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.holecompany.info' ESCAPE '\\' OR QueryName LIKE '%.connect.knifesea.icu' ESCAPE '\\' OR QueryName LIKE '%.connect.monthsmoke.info' ESCAPE '\\' OR QueryName LIKE '%.connect.nosegovernor.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.pagesubstance.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.poisonblade.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.prosesalt.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.purposethings.info' ESCAPE '\\' OR QueryName LIKE '%.connect.quiltgirls.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.reactionbit.info' ESCAPE '\\' OR QueryName LIKE '%.connect.rewardrun.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.riceapparel.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.seashoreletters.info' ESCAPE '\\' OR QueryName LIKE '%.connect.selectiondogs.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.shapeboot.info' ESCAPE '\\' OR QueryName LIKE '%.connect.shoptax.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.stopfinger.info' ESCAPE '\\' OR QueryName LIKE '%.connect.structurekiss.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.tanksuggestion.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.thingbrass.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.thoughtslave.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.threadfuel.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.trailcontrol.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.trickbushes.info' ESCAPE '\\' OR QueryName LIKE '%.connect.vacationthought.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.viewschool.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.voyagelaugh.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.woolreward.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.yearicicle.xyz' ESCAPE '\\' OR QueryName LIKE '%.connect.zebratransport.xyz' ESCAPE '\\' OR QueryName LIKE '%.controlprice.xyz' ESCAPE '\\' OR QueryName LIKE '%.coughcoal.icu' ESCAPE '\\' OR QueryName LIKE '%.countrypipe.space' ESCAPE '\\' OR QueryName LIKE '%.cowsfoot.xyz' ESCAPE '\\' OR QueryName LIKE '%.crackfood.space' ESCAPE '\\' OR QueryName LIKE '%.creamfurniture.space' ESCAPE '\\' OR QueryName LIKE '%.creditchickens.xyz' ESCAPE '\\' OR QueryName LIKE '%.crediteducation.cfd' ESCAPE '\\' OR QueryName LIKE '%.crimestreet.xyz' ESCAPE '\\' OR QueryName LIKE '%.crimesupport.cfd' ESCAPE '\\' OR QueryName LIKE '%.curvebite.xyz' ESCAPE '\\' OR QueryName LIKE '%.deathrock.xyz' ESCAPE '\\' OR QueryName LIKE '%.deathshop.xyz' ESCAPE '\\' OR QueryName LIKE '%.decisionreaction.xyz' ESCAPE '\\') OR (QueryName LIKE '%.dinosaursjam.cfd' ESCAPE '\\' OR QueryName LIKE '%.distancebedroom.xyz' ESCAPE '\\' OR QueryName LIKE '%.distributiontheory.cfd' ESCAPE '\\' OR QueryName LIKE '%.dolldebt.xyz' ESCAPE '\\' OR QueryName LIKE '%.doorsoap.cfd' ESCAPE '\\' OR QueryName LIKE '%.dustprotest.icu' ESCAPE '\\' OR QueryName LIKE '%.expansionsalt.info' ESCAPE '\\' OR QueryName LIKE '%.fallbeginner.xyz' ESCAPE '\\' OR QueryName LIKE '%.fangbear.xyz' ESCAPE '\\' OR QueryName LIKE '%.filescenter.cloud' ESCAPE '\\' OR QueryName LIKE '%.filesilo.cloud' ESCAPE '\\' OR QueryName LIKE '%.fingerbasketball.xyz' ESCAPE '\\' OR QueryName LIKE '%.flavorwood.xyz' ESCAPE '\\' OR QueryName LIKE '%.fleshfrog.xyz' ESCAPE '\\' OR QueryName LIKE '%.fleshplants.xyz' ESCAPE '\\' OR QueryName LIKE '%.fleshproduce.xyz' ESCAPE '\\' OR QueryName LIKE '%.foodrock.space' ESCAPE '\\' OR QueryName LIKE '%.forkmice.xyz' ESCAPE '\\' OR QueryName LIKE '%.friendjewel.cfd' ESCAPE '\\' OR QueryName LIKE '%.geeseairport.xyz' ESCAPE '\\' OR QueryName LIKE '%.girlsgrain.xyz' ESCAPE '\\' OR QueryName LIKE '%.glassmove.xyz' ESCAPE '\\' OR QueryName LIKE '%.goldsteel.cfd' ESCAPE '\\' OR QueryName LIKE '%.governmentyard.cfd' ESCAPE '\\' OR QueryName LIKE '%.grandfatherquiver.xyz' ESCAPE '\\' OR QueryName LIKE '%.gripcollar.xyz' ESCAPE '\\' OR QueryName LIKE '%.gripsleep.xyz' ESCAPE '\\' OR QueryName LIKE '%.gunbear.xyz' ESCAPE '\\' OR QueryName LIKE '%.hairreward.xyz' ESCAPE '\\' OR QueryName LIKE '%.hatescale.info' ESCAPE '\\' OR QueryName LIKE '%.healthiron.space' ESCAPE '\\' OR QueryName LIKE '%.holemuscle.xyz' ESCAPE '\\' OR QueryName LIKE '%.homecub.cfd' ESCAPE '\\' OR QueryName LIKE '%.homefireman.xyz' ESCAPE '\\' OR QueryName LIKE '%.honeyfear.xyz' ESCAPE '\\' OR QueryName LIKE '%.ilesilo.cloud' ESCAPE '\\' OR QueryName LIKE '%.instrumentvolcano.space' ESCAPE '\\' OR QueryName LIKE '%.kittenschalk.xyz' ESCAPE '\\' OR QueryName LIKE '%.kittensgrade.cfd' ESCAPE '\\' OR QueryName LIKE '%.kittensrobin.info' ESCAPE '\\' OR QueryName LIKE '%.landerror.xyz' ESCAPE '\\' OR QueryName LIKE '%.lesilo.cloud' ESCAPE '\\' OR QueryName LIKE '%.liptendency.info' ESCAPE '\\' OR QueryName LIKE '%.liquidtoes.xyz' ESCAPE '\\' OR QueryName LIKE '%.liquidwrench.cfd' ESCAPE '\\' OR QueryName LIKE '%.lockettrail.xyz' ESCAPE '\\' OR QueryName LIKE '%.lumberbaseball.xyz' ESCAPE '\\' OR QueryName LIKE '%.memorycompany.xyz' ESCAPE '\\' OR QueryName LIKE '%.micesisters.xyz' ESCAPE '\\' OR QueryName LIKE '%.milkname.xyz' ESCAPE '\\') OR (QueryName LIKE '%.minuteblade.xyz' ESCAPE '\\' OR QueryName LIKE '%.mountainsurprise.cfd' ESCAPE '\\' OR QueryName LIKE '%.mouthfruit.cfd' ESCAPE '\\' OR QueryName LIKE '%.northbox.xyz' ESCAPE '\\' OR QueryName LIKE '%.partpipe.xyz' ESCAPE '\\' OR QueryName LIKE '%.partyfriends.cfd' ESCAPE '\\' OR QueryName LIKE '%.passengerbrake.space' ESCAPE '\\' OR QueryName LIKE '%.peacejewel.xyz' ESCAPE '\\' OR QueryName LIKE '%.peacetongue.xyz' ESCAPE '\\' OR QueryName LIKE '%.petminister.xyz' ESCAPE '\\' OR QueryName LIKE '%.pictureporter.cfd' ESCAPE '\\' OR QueryName LIKE '%.pieplant.space' ESCAPE '\\' OR QueryName LIKE '%.pizzasthread.xyz' ESCAPE '\\' OR QueryName LIKE '%.pleasurewaves.info' ESCAPE '\\' OR QueryName LIKE '%.popcornregret.xyz' ESCAPE '\\' OR QueryName LIKE '%.porterdebt.xyz' ESCAPE '\\' OR QueryName LIKE '%.powerbushes.xyz' ESCAPE '\\' OR QueryName LIKE '%.profitfact.xyz' ESCAPE '\\' OR QueryName LIKE '%.prosetoothbrush.xyz' ESCAPE '\\' OR QueryName LIKE '%.quincepage.xyz' ESCAPE '\\' OR QueryName LIKE '%.raintexture.xyz' ESCAPE '\\' OR QueryName LIKE '%.rakepurpose.xyz' ESCAPE '\\' OR QueryName LIKE '%.raterake.cfd' ESCAPE '\\' OR QueryName LIKE '%.readingscience.xyz' ESCAPE '\\' OR QueryName LIKE '%.reasonachiever.xyz' ESCAPE '\\' OR QueryName LIKE '%.recessgiraffe.xyz' ESCAPE '\\' OR QueryName LIKE '%.recordhistory.xyz' ESCAPE '\\' OR QueryName LIKE '%.regretsquirrel.xyz' ESCAPE '\\' OR QueryName LIKE '%.restbucket.xyz' ESCAPE '\\' OR QueryName LIKE '%.ricestar.xyz' ESCAPE '\\' OR QueryName LIKE '%.rifledog.xyz' ESCAPE '\\' OR QueryName LIKE '%.ringsparcel.xyz' ESCAPE '\\' OR QueryName LIKE '%.roadyear.xyz' ESCAPE '\\' OR QueryName LIKE '%.rockcredit.space' ESCAPE '\\' OR QueryName LIKE '%.rollglass.xyz' ESCAPE '\\' OR QueryName LIKE '%.roofbattle.xyz' ESCAPE '\\' OR QueryName LIKE '%.roofreaction.xyz' ESCAPE '\\' OR QueryName LIKE '%.rosegrip.xyz' ESCAPE '\\' OR QueryName LIKE '%.routeletters.xyz' ESCAPE '\\' OR QueryName LIKE '%.runhouses.xyz' ESCAPE '\\' OR QueryName LIKE '%.scarecrowcare.xyz' ESCAPE '\\' OR QueryName LIKE '%.scentrod.info' ESCAPE '\\' OR QueryName LIKE '%.screwbirth.xyz' ESCAPE '\\' OR QueryName LIKE '%.seatlace.space' ESCAPE '\\' OR QueryName LIKE '%.seaword.xyz' ESCAPE '\\' OR QueryName LIKE '%.servantadvice.xyz' ESCAPE '\\' OR QueryName LIKE '%.shiptank.cfd' ESCAPE '\\' OR QueryName LIKE '%.shirtexample.xyz' ESCAPE '\\' OR QueryName LIKE '%.shoesearthquake.xyz' ESCAPE '\\' OR QueryName LIKE '%.sinkwash.space' ESCAPE '\\') OR (QueryName LIKE '%.skirtloss.xyz' ESCAPE '\\' OR QueryName LIKE '%.slipvegetable.xyz' ESCAPE '\\' OR QueryName LIKE '%.smokecar.space' ESCAPE '\\' OR QueryName LIKE '%.songtheory.xyz' ESCAPE '\\' OR QueryName LIKE '%.spadeleg.xyz' ESCAPE '\\' OR QueryName LIKE '%.sparkrice.space' ESCAPE '\\' OR QueryName LIKE '%.sparkrub.xyz' ESCAPE '\\' OR QueryName LIKE '%.spoonducks.cfd' ESCAPE '\\' OR QueryName LIKE '%.springdogs.xyz' ESCAPE '\\' OR QueryName LIKE '%.spybaseball.space' ESCAPE '\\' OR QueryName LIKE '%.startmonkey.cfd' ESCAPE '\\' OR QueryName LIKE '%.statementservant.xyz' ESCAPE '\\' OR QueryName LIKE '%.steamhouses.cfd' ESCAPE '\\' OR QueryName LIKE '%.stopzinc.xyz' ESCAPE '\\' OR QueryName LIKE '%.structurelinen.xyz' ESCAPE '\\' OR QueryName LIKE '%.suggestioncemetery.xyz' ESCAPE '\\' OR QueryName LIKE '%.suitsoap.xyz' ESCAPE '\\' OR QueryName LIKE '%.swimrest.xyz' ESCAPE '\\' OR QueryName LIKE '%.tablechess.info' ESCAPE '\\' OR QueryName LIKE '%.tailsilk.xyz' ESCAPE '\\' OR QueryName LIKE '%.territorycaption.xyz' ESCAPE '\\' OR QueryName LIKE '%.texturebadge.xyz' ESCAPE '\\' OR QueryName LIKE '%.thrillducks.xyz' ESCAPE '\\' OR QueryName LIKE '%.throneback.xyz' ESCAPE '\\' OR QueryName LIKE '%.tinsofa.xyz' ESCAPE '\\' OR QueryName LIKE '%.toespiders.xyz' ESCAPE '\\' OR QueryName LIKE '%.toothpastesense.xyz' ESCAPE '\\' OR QueryName LIKE '%.toothpastesun.xyz' ESCAPE '\\' OR QueryName LIKE '%.townquiver.xyz' ESCAPE '\\' OR QueryName LIKE '%.trampdonkey.icu' ESCAPE '\\' OR QueryName LIKE '%.treesboard.xyz' ESCAPE '\\' OR QueryName LIKE '%.truckpig.cfd' ESCAPE '\\' OR QueryName LIKE '%.truckshat.xyz' ESCAPE '\\' OR QueryName LIKE '%.turnclass.xyz' ESCAPE '\\' OR QueryName LIKE '%.umbrellavessel.xyz' ESCAPE '\\' OR QueryName LIKE '%.vacationengine.xyz' ESCAPE '\\' OR QueryName LIKE '%.vestthings.cfd' ESCAPE '\\' OR QueryName LIKE '%.volcanopin.xyz' ESCAPE '\\' OR QueryName LIKE '%.wastereading.xyz' ESCAPE '\\' OR QueryName LIKE '%.wasteturkey.xyz' ESCAPE '\\' OR QueryName LIKE '%.wastewine.xyz' ESCAPE '\\' OR QueryName LIKE '%.wavepan.xyz' ESCAPE '\\' OR QueryName LIKE '%.whistlebook.cfd' ESCAPE '\\' OR QueryName LIKE '%.whistlesong.xyz' ESCAPE '\\' OR QueryName LIKE '%.wormspark.xyz' ESCAPE '\\' OR QueryName LIKE '%.woundsecretary.xyz' ESCAPE '\\' OR QueryName LIKE '%.wrenobservation.xyz' ESCAPE '\\' OR QueryName LIKE '%.yamsmell.xyz' ESCAPE '\\' OR QueryName LIKE '%.yardvalue.cfd' ESCAPE '\\' OR QueryName LIKE '%.zephyrhall.cfd' ESCAPE '\\'))))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1071.004",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Commodity Loader Infrastructure Names"
   },
   {
     "author": "Zach Mathis",
@@ -292539,6 +294360,91 @@
       "attack.t1546.008"
     ],
     "title": "Stickey key called CMD via command execution (hash detection) - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The NIK C2 implant registers a fake lock screen under a Run value named SystemLock.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "A kiosk product that names its autostart value this way."
+    ],
+    "filename": "resources/examples/persistence/observed_nikc2_systemlock_run_key_t1547_001.yml",
+    "id": "f3175c75-8036-51ed-ab91-9fff8140287d",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\reg.exe' ESCAPE '\\' AND (CommandLine LIKE '%CurrentVersion\\\\Run%' ESCAPE '\\' AND CommandLine LIKE '%SystemLock%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1547.001",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Run Key SystemLock Added - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "The NIK C2 implant registers a fake lock screen under a Run value named SystemLock.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "A kiosk product that names its autostart value this way."
+    ],
+    "filename": "resources/examples/persistence/observed_nikc2_systemlock_run_key_t1547_001.yml",
+    "id": "f3175c75-8036-51ed-ab91-9fff8140287d",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\reg.exe' ESCAPE '\\' AND (CommandLine LIKE '%CurrentVersion\\\\Run%' ESCAPE '\\' AND CommandLine LIKE '%SystemLock%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1547.001",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Run Key SystemLock Added - Generic"
   },
   {
     "author": "Markus Neis, Nasreddine Bencherchali (Nextron Systems), Mustafa Kaan Demir, Georg Lauenstein",

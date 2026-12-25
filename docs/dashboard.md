@@ -4,7 +4,7 @@ Generated from the verified release on every update; do not edit.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
-  <img alt="15 of 15 sources current; 4,963 unique Windows detections (7,697 entries in rules_windows_all.json); 311 Linux rules; 55 experimental correlations; rules last changed 2026-12-24. Severity of unique detections: informational 139, low 369, medium 2,130, high 2,010, critical 320." src="assets/overview-light.svg" width="100%">
+  <img alt="15 of 15 sources current; 4,996 unique Windows detections (7,742 entries in rules_windows_all.json); 324 Linux rules; 55 experimental correlations; rules last changed 2026-12-25. Severity of unique detections: informational 139, low 370, medium 2,134, high 2,038, critical 320." src="assets/overview-light.svg" width="100%">
 </picture>
 
 ## Sources
@@ -15,7 +15,7 @@ Generated from the verified release on every update; do not edit.
 | [adpack](https://github.com/404SecNotFound/Active-Directory-Pentest-Detection-Pack) | current | MIT | [00bfe53ad2da](https://github.com/404SecNotFound/Active-Directory-Pentest-Detection-Pack/tree/00bfe53ad2da9074cf2207d8473fc2e893d64e56) | 2026-12-23 07:22 | 208 |
 | [dragon](https://github.com/frknaykc/Dragon-ThreatResearchHQ) | current | MIT | [47b5f65e6e65](https://github.com/frknaykc/Dragon-ThreatResearchHQ/tree/47b5f65e6e65dc9ce1a4829242cf61ff6e12eb98) | 2026-12-23 07:22 | 37 |
 | [hatchepsoute](https://github.com/Hatchepsoute/sigma-rules) | current | Apache-2.0 | [a0e04d88249f](https://github.com/Hatchepsoute/sigma-rules/tree/a0e04d88249f410f7049cc7d0743031aedc8e384) | 2026-12-23 07:22 | 166 |
-| [hayabusa](https://github.com/Yamato-Security/hayabusa-rules) | current | DRL-1.1 | [b40ee7b28c3e](https://github.com/Yamato-Security/hayabusa-rules/tree/b40ee7b28c3ecb335d520d8ba6beb756fa7f17ef) | 2026-12-24 07:31 | 203 |
+| [hayabusa](https://github.com/Yamato-Security/hayabusa-rules) | current | DRL-1.1 | [259081afba55](https://github.com/Yamato-Security/hayabusa-rules/tree/259081afba55d11a2d121dc86116243a46781051) | 2026-12-25 07:46 | 203 |
 | [huntress](https://github.com/huntresslabs/threat-intel) | current | MIT | [26d6787bc08e](https://github.com/huntresslabs/threat-intel/tree/26d6787bc08e430548d4a60cf22d23440989c714) | 2026-12-23 07:22 | 46 |
 | [joesecurity](https://github.com/joesecurity/sigma-rules) | current | GPL-3.0 | [cb91be06c8c9](https://github.com/joesecurity/sigma-rules/tree/cb91be06c8c95ce63aa9aa5006a7835678136a96) | 2026-12-23 07:22 | 110 |
 | [loldrivers](https://github.com/magicsword-io/LOLDrivers) | current | Apache-2.0 | [59c904e1c3f7](https://github.com/magicsword-io/LOLDrivers/tree/59c904e1c3f7b6cc4bc600e96950f980a91bd8c5) | 2026-12-23 07:22 | 6 |
@@ -25,7 +25,7 @@ Generated from the verified release on every update; do not edit.
 | [reversinglabs](https://github.com/reversinglabs/reversinglabs-siem-rules) | current | MIT | [23fc452b527f](https://github.com/reversinglabs/reversinglabs-siem-rules/tree/23fc452b527f2f8e08c26c6dffc0f734e750a2be) | 2026-12-23 07:22 | 7 |
 | [tsale](https://github.com/tsale/Sigma_rules) | current | GPL-3.0 | [f5190e6b6c5b](https://github.com/tsale/Sigma_rules/tree/f5190e6b6c5ba9e6729845f13ac916590e90b0d8) | 2026-12-23 07:22 | 47 |
 | [tyrian](https://github.com/zshguy/tyrian-detection-pack) | current | MIT | [b2cea417bcbd](https://github.com/zshguy/tyrian-detection-pack/tree/b2cea417bcbd1316ac571b29a5dc459ce387a7c2) | 2026-12-23 07:22 | 73 |
-| [wrg11](https://github.com/WRG-11/wrg-sigma-rules) | current | MIT | [313b4ceec3e5](https://github.com/WRG-11/wrg-sigma-rules/tree/313b4ceec3e515de9a925753fcf1a9680d2eb708) | 2026-12-24 07:31 | 114 |
+| [wrg11](https://github.com/WRG-11/wrg-sigma-rules) | current | MIT | [af0c34458c3c](https://github.com/WRG-11/wrg-sigma-rules/tree/af0c34458c3c9397b37978cc46f8619bdfe84364) | 2026-12-25 07:46 | 160 |
 
 ## Inside `rules_windows_all.json`
 
@@ -33,7 +33,7 @@ Unique detections per severity, counting each rule once:
 
 | Info | Low | Medium | High | Critical |
 |---:|---:|---:|---:|---:|
-| 139 | 369 | 2,130 | 2,010 | 320 |
+| 139 | 370 | 2,134 | 2,038 | 320 |
 
 A rule with several tactics counts once per tactic.
 
@@ -49,9 +49,9 @@ A rule with several tactics counts once per tactic.
 |---|---:|
 | Reconnaissance | 14 |
 | Resource Development | 29 |
-| Initial Access | 161 |
-| Execution | 1,175 |
-| Persistence | 875 |
+| Initial Access | 167 |
+| Execution | 1,180 |
+| Persistence | 885 |
 | Privilege Escalation | 724 |
 | Defense Evasion | 290 |
 | Defense Impairment | 343 |
@@ -59,8 +59,8 @@ A rule with several tactics counts once per tactic.
 | Credential Access | 476 |
 | Discovery | 225 |
 | Lateral Movement | 242 |
-| Collection | 93 |
-| Command and Control | 946 |
+| Collection | 94 |
+| Command and Control | 957 |
 | Exfiltration | 69 |
 | Impact | 116 |
 | (no tactic tag) | 371 |
@@ -77,20 +77,20 @@ A rule with several tactics counts once per tactic.
 
 | Log source (top 15) | Rules |
 |---|---:|
-| process_creation | 2,313 |
+| process_creation | 2,323 |
 | service: security | 475 |
-| file_event | 378 |
+| file_event | 383 |
 | network_connection | 310 |
-| registry_set | 248 |
+| registry_set | 250 |
 | ps_script | 224 |
-| image_load | 142 |
+| image_load | 145 |
 | service: sysmon | 115 |
 | service: system | 115 |
 | registry_event | 114 |
 | ps_module | 70 |
+| dns_query | 52 |
 | process_access | 42 |
 | service: application | 42 |
-| dns_query | 39 |
 | ps_classic_script | 35 |
 
 </details>
@@ -99,7 +99,7 @@ A rule with several tactics counts once per tactic.
 
 | Ruleset | Entries | Unique IDs | Info | Low | Medium | High | Critical |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [rules_windows_all.json](../rules_windows_all.json) | 7,697 | 4,963 | 146 | 551 | 3,316 | 3,169 | 515 |
+| [rules_windows_all.json](../rules_windows_all.json) | 7,742 | 4,996 | 146 | 552 | 3,322 | 3,207 | 515 |
 | [rules_linux.json](../rules_linux.json) | 217 | 217 | 6 | 56 | 71 | 79 | 5 |
 | [rules_windows_generic.json](../rules_windows_generic.json) | 2,279 | 2,279 | 11 | 164 | 906 | 1,098 | 100 |
 | [rules_windows_merged.json](../rules_windows_merged.json) | 4,527 | 2,843 | 17 | 296 | 1,792 | 2,217 | 205 |
@@ -142,10 +142,10 @@ A rule with several tactics counts once per tactic.
 | [rules_tyrian_windows_generic.json](../rules_tyrian_windows_generic.json) | 57 | 57 | 0 | 0 | 9 | 29 | 19 |
 | [rules_tyrian_windows_merged.json](../rules_tyrian_windows_merged.json) | 61 | 58 | 0 | 0 | 9 | 33 | 19 |
 | [rules_tyrian_windows_sysmon.json](../rules_tyrian_windows_sysmon.json) | 58 | 58 | 0 | 0 | 9 | 30 | 19 |
-| [rules_wrg11_linux.json](../rules_wrg11_linux.json) | 16 | 16 | 0 | 0 | 5 | 8 | 3 |
-| [rules_wrg11_windows_generic.json](../rules_wrg11_windows_generic.json) | 74 | 74 | 1 | 4 | 44 | 24 | 1 |
-| [rules_wrg11_windows_merged.json](../rules_wrg11_windows_merged.json) | 158 | 98 | 1 | 4 | 93 | 57 | 3 |
-| [rules_wrg11_windows_sysmon.json](../rules_wrg11_windows_sysmon.json) | 97 | 97 | 0 | 4 | 55 | 36 | 2 |
+| [rules_wrg11_linux.json](../rules_wrg11_linux.json) | 29 | 29 | 0 | 0 | 7 | 19 | 3 |
+| [rules_wrg11_windows_generic.json](../rules_wrg11_windows_generic.json) | 86 | 86 | 1 | 4 | 46 | 34 | 1 |
+| [rules_wrg11_windows_merged.json](../rules_wrg11_windows_merged.json) | 203 | 131 | 1 | 5 | 99 | 95 | 3 |
+| [rules_wrg11_windows_sysmon.json](../rules_wrg11_windows_sysmon.json) | 130 | 130 | 0 | 5 | 59 | 64 | 2 |
 
 ## Experimental correlation rulesets
 

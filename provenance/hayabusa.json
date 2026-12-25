@@ -2559,7 +2559,7 @@
     }
   ],
   "repository": "Yamato-Security/hayabusa-rules",
-  "revision": "b40ee7b28c3ecb335d520d8ba6beb756fa7f17ef",
+  "revision": "259081afba55d11a2d121dc86116243a46781051",
   "source": "hayabusa",
   "status": "validated",
   "tools": {
