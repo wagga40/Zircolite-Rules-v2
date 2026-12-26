@@ -1,8 +1,8 @@
 {
   "deduplication": "Same ID and SQL; prefer SigmaHQ, then source name order. Distinct SQL variants remain.",
   "duplicates_removed": 0,
-  "entries": 7742,
-  "input_entries": 7742,
+  "entries": 7804,
+  "input_entries": 7804,
   "inputs": {
     "adpack": {
       "artifacts": {
@@ -132,11 +132,11 @@
     },
     "wrg11": {
       "artifacts": {
-        "rules_wrg11_windows_merged.json": "e0ad9d9e40bcb1dce1b56be99dc28e4a0badea05f09cbd912d7627c6b65be901"
+        "rules_wrg11_windows_merged.json": "f7293dd08cf39794cbc20e5e5ddf90542269bdab87abb98064db306092f5f889"
       },
       "license": "MIT",
       "repository": "WRG-11/wrg-sigma-rules",
-      "revision": "af0c34458c3c9397b37978cc46f8619bdfe84364",
+      "revision": "2c518d2247b58fea84b5752052098b42fb2af40a",
       "status": "current"
     }
   },
