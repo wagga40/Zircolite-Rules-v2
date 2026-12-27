@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="504" viewBox="0 0 860 504" role="img" aria-labelledby="title desc">
 <title id="title">ATT&amp;CK tactics</title>
-<desc id="desc">Unique detections in rules_windows_all.json per tactic; a rule can have several. Reconnaissance: 14; Resource Development: 29; Initial Access: 167; Execution: 1,185; Persistence: 887; Privilege Escalation: 724; Defense Evasion: 290; Defense Impairment: 346; Stealth: 938; Credential Access: 479; Discovery: 226; Lateral Movement: 242; Collection: 96; Command and Control: 959; Exfiltration: 71; Impact: 136; (no tactic tag): 371.</desc>
+<desc id="desc">Unique detections in rules_windows_all.json per tactic; a rule can have several. Reconnaissance: 14; Resource Development: 29; Initial Access: 167; Execution: 1,186; Persistence: 887; Privilege Escalation: 724; Defense Evasion: 290; Defense Impairment: 347; Stealth: 938; Credential Access: 481; Discovery: 226; Lateral Movement: 242; Collection: 96; Command and Control: 959; Exfiltration: 72; Impact: 136; (no tactic tag): 372.</desc>
 <style>
 text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0efec; }
 .secondary { fill: #c3c2b7; }
@@ -28,48 +28,48 @@ text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans
 <path class="grow" style="animation-delay:165ms" fill="#3987e5" d="M224.0 106.0H233.8Q237.8 106.0 237.8 110.0V116.0Q237.8 120.0 233.8 120.0H224.0Z"/>
 <text class="fade secondary" style="animation-delay:745ms" x="245.8" y="117" font-size="12">29</text>
 <text x="214" y="141" font-size="12" text-anchor="end" class="secondary">Initial Access</text>
-<path class="grow" style="animation-delay:210ms" fill="#3987e5" d="M224.0 130.0H299.5Q303.5 130.0 303.5 134.0V140.0Q303.5 144.0 299.5 144.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:790ms" x="311.5" y="141" font-size="12">167</text>
+<path class="grow" style="animation-delay:210ms" fill="#3987e5" d="M224.0 130.0H299.4Q303.4 130.0 303.4 134.0V140.0Q303.4 144.0 299.4 144.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:790ms" x="311.4" y="141" font-size="12">167</text>
 <text x="214" y="165" font-size="12" text-anchor="end" class="secondary">Execution</text>
 <path class="grow" style="animation-delay:255ms" fill="#3987e5" d="M224.0 154.0H784.0Q788.0 154.0 788.0 158.0V164.0Q788.0 168.0 784.0 168.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:835ms" x="796.0" y="165" font-size="12">1,185</text>
+<text class="fade secondary" style="animation-delay:835ms" x="796.0" y="165" font-size="12">1,186</text>
 <text x="214" y="189" font-size="12" text-anchor="end" class="secondary">Persistence</text>
-<path class="grow" style="animation-delay:300ms" fill="#3987e5" d="M224.0 178.0H642.2Q646.2 178.0 646.2 182.0V188.0Q646.2 192.0 642.2 192.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:880ms" x="654.2" y="189" font-size="12">887</text>
+<path class="grow" style="animation-delay:300ms" fill="#3987e5" d="M224.0 178.0H641.8Q645.8 178.0 645.8 182.0V188.0Q645.8 192.0 641.8 192.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:880ms" x="653.8" y="189" font-size="12">887</text>
 <text x="214" y="213" font-size="12" text-anchor="end" class="secondary">Privilege Escalation</text>
-<path class="grow" style="animation-delay:345ms" fill="#3987e5" d="M224.0 202.0H564.6Q568.6 202.0 568.6 206.0V212.0Q568.6 216.0 564.6 216.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:925ms" x="576.6" y="213" font-size="12">724</text>
+<path class="grow" style="animation-delay:345ms" fill="#3987e5" d="M224.0 202.0H564.3Q568.3 202.0 568.3 206.0V212.0Q568.3 216.0 564.3 216.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:925ms" x="576.3" y="213" font-size="12">724</text>
 <text x="214" y="237" font-size="12" text-anchor="end" class="secondary">Defense Evasion</text>
-<path class="grow" style="animation-delay:390ms" fill="#3987e5" d="M224.0 226.0H358.0Q362.0 226.0 362.0 230.0V236.0Q362.0 240.0 358.0 240.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:970ms" x="370.0" y="237" font-size="12">290</text>
+<path class="grow" style="animation-delay:390ms" fill="#3987e5" d="M224.0 226.0H357.9Q361.9 226.0 361.9 230.0V236.0Q361.9 240.0 357.9 240.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:970ms" x="369.9" y="237" font-size="12">290</text>
 <text x="214" y="261" font-size="12" text-anchor="end" class="secondary">Defense Impairment</text>
-<path class="grow" style="animation-delay:435ms" fill="#3987e5" d="M224.0 250.0H384.7Q388.7 250.0 388.7 254.0V260.0Q388.7 264.0 384.7 264.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1015ms" x="396.7" y="261" font-size="12">346</text>
+<path class="grow" style="animation-delay:435ms" fill="#3987e5" d="M224.0 250.0H385.0Q389.0 250.0 389.0 254.0V260.0Q389.0 264.0 385.0 264.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1015ms" x="397.0" y="261" font-size="12">347</text>
 <text x="214" y="285" font-size="12" text-anchor="end" class="secondary">Stealth</text>
-<path class="grow" style="animation-delay:480ms" fill="#3987e5" d="M224.0 274.0H666.4Q670.4 274.0 670.4 278.0V284.0Q670.4 288.0 666.4 288.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1060ms" x="678.4" y="285" font-size="12">938</text>
+<path class="grow" style="animation-delay:480ms" fill="#3987e5" d="M224.0 274.0H666.1Q670.1 274.0 670.1 278.0V284.0Q670.1 288.0 666.1 288.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1060ms" x="678.1" y="285" font-size="12">938</text>
 <text x="214" y="309" font-size="12" text-anchor="end" class="secondary">Credential Access</text>
-<path class="grow" style="animation-delay:525ms" fill="#3987e5" d="M224.0 298.0H448.0Q452.0 298.0 452.0 302.0V308.0Q452.0 312.0 448.0 312.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1105ms" x="460.0" y="309" font-size="12">479</text>
+<path class="grow" style="animation-delay:525ms" fill="#3987e5" d="M224.0 298.0H448.7Q452.7 298.0 452.7 302.0V308.0Q452.7 312.0 448.7 312.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1105ms" x="460.7" y="309" font-size="12">481</text>
 <text x="214" y="333" font-size="12" text-anchor="end" class="secondary">Discovery</text>
-<path class="grow" style="animation-delay:570ms" fill="#3987e5" d="M224.0 322.0H327.6Q331.6 322.0 331.6 326.0V332.0Q331.6 336.0 327.6 336.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1150ms" x="339.6" y="333" font-size="12">226</text>
+<path class="grow" style="animation-delay:570ms" fill="#3987e5" d="M224.0 322.0H327.5Q331.5 322.0 331.5 326.0V332.0Q331.5 336.0 327.5 336.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1150ms" x="339.5" y="333" font-size="12">226</text>
 <text x="214" y="357" font-size="12" text-anchor="end" class="secondary">Lateral Movement</text>
-<path class="grow" style="animation-delay:615ms" fill="#3987e5" d="M224.0 346.0H335.2Q339.2 346.0 339.2 350.0V356.0Q339.2 360.0 335.2 360.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1195ms" x="347.2" y="357" font-size="12">242</text>
+<path class="grow" style="animation-delay:615ms" fill="#3987e5" d="M224.0 346.0H335.1Q339.1 346.0 339.1 350.0V356.0Q339.1 360.0 335.1 360.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1195ms" x="347.1" y="357" font-size="12">242</text>
 <text x="214" y="381" font-size="12" text-anchor="end" class="secondary">Collection</text>
 <path class="grow" style="animation-delay:660ms" fill="#3987e5" d="M224.0 370.0H265.7Q269.7 370.0 269.7 374.0V380.0Q269.7 384.0 265.7 384.0H224.0Z"/>
 <text class="fade secondary" style="animation-delay:1240ms" x="277.7" y="381" font-size="12">96</text>
 <text x="214" y="405" font-size="12" text-anchor="end" class="secondary">Command and Control</text>
-<path class="grow" style="animation-delay:705ms" fill="#3987e5" d="M224.0 394.0H676.4Q680.4 394.0 680.4 398.0V404.0Q680.4 408.0 676.4 408.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1285ms" x="688.4" y="405" font-size="12">959</text>
+<path class="grow" style="animation-delay:705ms" fill="#3987e5" d="M224.0 394.0H676.1Q680.1 394.0 680.1 398.0V404.0Q680.1 408.0 676.1 408.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1285ms" x="688.1" y="405" font-size="12">959</text>
 <text x="214" y="429" font-size="12" text-anchor="end" class="secondary">Exfiltration</text>
-<path class="grow" style="animation-delay:750ms" fill="#3987e5" d="M224.0 418.0H253.8Q257.8 418.0 257.8 422.0V428.0Q257.8 432.0 253.8 432.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1330ms" x="265.8" y="429" font-size="12">71</text>
+<path class="grow" style="animation-delay:750ms" fill="#3987e5" d="M224.0 418.0H254.2Q258.2 418.0 258.2 422.0V428.0Q258.2 432.0 254.2 432.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1330ms" x="266.2" y="429" font-size="12">72</text>
 <text x="214" y="453" font-size="12" text-anchor="end" class="secondary">Impact</text>
 <path class="grow" style="animation-delay:795ms" fill="#3987e5" d="M224.0 442.0H284.7Q288.7 442.0 288.7 446.0V452.0Q288.7 456.0 284.7 456.0H224.0Z"/>
 <text class="fade secondary" style="animation-delay:1375ms" x="296.7" y="453" font-size="12">136</text>
 <text x="214" y="477" font-size="12" text-anchor="end" class="secondary">(no tactic tag)</text>
-<path class="grow" style="animation-delay:840ms" fill="#898781" d="M224.0 466.0H396.6Q400.6 466.0 400.6 470.0V476.0Q400.6 480.0 396.6 480.0H224.0Z"/>
-<text class="fade secondary" style="animation-delay:1420ms" x="408.6" y="477" font-size="12">371</text>
+<path class="grow" style="animation-delay:840ms" fill="#898781" d="M224.0 466.0H396.9Q400.9 466.0 400.9 470.0V476.0Q400.9 480.0 396.9 480.0H224.0Z"/>
+<text class="fade secondary" style="animation-delay:1420ms" x="408.9" y="477" font-size="12">372</text>
 </svg>

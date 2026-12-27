@@ -82,95 +82,6 @@
     "title": "Template -- Supply Chain Compromise (untrusted installer execution)"
   },
   {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Breach intel signature for actor crpxo, MITRE technique T1204.002. Derived from observed incident reporting; see references.",
-    "eventid": [
-      1
-    ],
-    "falsepositives": [
-      "A user opening a legitimate ZIP/LNK attachment or download link sent by IT (e.g. a scripted deployment package) that the browser or mail client then executes"
-    ],
-    "filename": "resources/examples/execution/observed_crpxo_t1204_002.yml",
-    "id": "204dd9b9-9e82-5185-b6a3-6ad1deebd834",
-    "level": "low",
-    "license": "MIT",
-    "logsource": {
-      "category": "process_creation",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "Image",
-      "ParentImage"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((((Image LIKE '%\\\\Downloads\\\\%' ESCAPE '\\' OR Image LIKE '%\\\\Temporary Internet Files\\\\%' ESCAPE '\\' OR Image LIKE '%\\\\INetCache\\\\%' ESCAPE '\\') AND (Image LIKE '%.exe' ESCAPE '\\' OR Image LIKE '%.scr' ESCAPE '\\')) OR ((Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\wscript.exe' ESCAPE '\\' OR Image LIKE '%\\\\cscript.exe' ESCAPE '\\' OR Image LIKE '%\\\\msiexec.exe' ESCAPE '\\') AND (CommandLine LIKE '%\\\\Downloads\\\\%' ESCAPE '\\' OR CommandLine LIKE '%\\\\Temporary Internet Files\\\\%' ESCAPE '\\' OR CommandLine LIKE '%\\\\INetCache\\\\%' ESCAPE '\\') AND (CommandLine LIKE '%.bat%' ESCAPE '\\' OR CommandLine LIKE '%.cmd%' ESCAPE '\\' OR CommandLine LIKE '%.vbs%' ESCAPE '\\' OR CommandLine LIKE '%.js%' ESCAPE '\\' OR CommandLine LIKE '%.msi%' ESCAPE '\\'))) AND (ParentImage LIKE '%\\\\chrome.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\msedge.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\firefox.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\outlook.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\explorer.exe' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "test",
-    "tags": [
-      "attack.t1204.002",
-      "wrg.observed.actor.crpxo",
-      "wrg.severity.medium",
-      "wrg.observed",
-      "wrg.tactic.execution"
-    ],
-    "title": "CRPxO -- T1204.002 - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Security"
-    ],
-    "description": "Breach intel signature for actor crpxo, MITRE technique T1204.002. Derived from observed incident reporting; see references.",
-    "eventid": [
-      4688
-    ],
-    "falsepositives": [
-      "A user opening a legitimate ZIP/LNK attachment or download link sent by IT (e.g. a scripted deployment package) that the browser or mail client then executes"
-    ],
-    "filename": "resources/examples/execution/observed_crpxo_t1204_002.yml",
-    "id": "204dd9b9-9e82-5185-b6a3-6ad1deebd834",
-    "level": "low",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "NewProcessName",
-      "ParentProcessName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((((NewProcessName LIKE '%\\\\Downloads\\\\%' ESCAPE '\\' OR NewProcessName LIKE '%\\\\Temporary Internet Files\\\\%' ESCAPE '\\' OR NewProcessName LIKE '%\\\\INetCache\\\\%' ESCAPE '\\') AND (NewProcessName LIKE '%.exe' ESCAPE '\\' OR NewProcessName LIKE '%.scr' ESCAPE '\\')) OR ((NewProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wscript.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\cscript.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\msiexec.exe' ESCAPE '\\') AND (CommandLine LIKE '%\\\\Downloads\\\\%' ESCAPE '\\' OR CommandLine LIKE '%\\\\Temporary Internet Files\\\\%' ESCAPE '\\' OR CommandLine LIKE '%\\\\INetCache\\\\%' ESCAPE '\\') AND (CommandLine LIKE '%.bat%' ESCAPE '\\' OR CommandLine LIKE '%.cmd%' ESCAPE '\\' OR CommandLine LIKE '%.vbs%' ESCAPE '\\' OR CommandLine LIKE '%.js%' ESCAPE '\\' OR CommandLine LIKE '%.msi%' ESCAPE '\\'))) AND (ParentProcessName LIKE '%\\\\chrome.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\msedge.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\firefox.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\outlook.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\explorer.exe' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "test",
-    "tags": [
-      "attack.t1204.002",
-      "wrg.observed.actor.crpxo",
-      "wrg.severity.medium",
-      "wrg.observed",
-      "wrg.tactic.execution"
-    ],
-    "title": "CRPxO -- T1204.002 - Generic"
-  },
-  {
     "author": "WinstonRedGuard -- sigma plugin canonical templates",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -195,13 +106,14 @@
     },
     "required_fields": [
       "Channel",
+      "CommandLine",
       "EventID",
       "Image",
       "ParentImage"
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\python.exe' ESCAPE '\\' OR Image LIKE '%\\\\pythonw.exe' ESCAPE '\\' OR Image LIKE '%\\\\py.exe' ESCAPE '\\') AND (ParentImage LIKE '%\\\\cmd.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\powershell.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\wmic.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\rundll32.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\mshta.exe' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((Image LIKE '%\\\\python.exe' ESCAPE '\\' OR Image LIKE '%\\\\pythonw.exe' ESCAPE '\\' OR Image LIKE '%\\\\py.exe' ESCAPE '\\') AND (ParentImage LIKE '%\\\\cmd.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\powershell.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\wmic.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\rundll32.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\mshta.exe' ESCAPE '\\')) OR ((Image LIKE '%\\\\python.exe' ESCAPE '\\' OR Image LIKE '%\\\\pythonw.exe' ESCAPE '\\' OR Image LIKE '%\\\\py.exe' ESCAPE '\\') AND (CommandLine LIKE '% -c %' ESCAPE '\\' AND CommandLine LIKE '%base64%' ESCAPE '\\' AND CommandLine LIKE '%exec(%' ESCAPE '\\'))))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -238,13 +150,14 @@
     },
     "required_fields": [
       "Channel",
+      "CommandLine",
       "EventID",
       "NewProcessName",
       "ParentProcessName"
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((NewProcessName LIKE '%\\\\python.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pythonw.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\py.exe' ESCAPE '\\') AND (ParentProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\wmic.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\rundll32.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\mshta.exe' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((NewProcessName LIKE '%\\\\python.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pythonw.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\py.exe' ESCAPE '\\') AND (ParentProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\wmic.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\rundll32.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\mshta.exe' ESCAPE '\\')) OR ((NewProcessName LIKE '%\\\\python.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pythonw.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\py.exe' ESCAPE '\\') AND (CommandLine LIKE '% -c %' ESCAPE '\\' AND CommandLine LIKE '%base64%' ESCAPE '\\' AND CommandLine LIKE '%exec(%' ESCAPE '\\'))))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -482,7 +395,7 @@
     "channel": [
       "Security"
     ],
-    "description": "Shared detection for 2 actors with an observed T1021.001 incident: akira, anubis_ransomware. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 2 single-actor rules with identical logic (their ids are listed under related).",
+    "description": "Generic detection for T1021.001, observed for one actor: akira. The logic is a generic pattern, not the documented tradecraft of this actor, so a hit does not say who is responsible. Merged on 2026-09-30 from 2 single-actor rules with identical logic (their ids are listed under related).",
     "eventid": [
       4624
     ],
@@ -515,7 +428,6 @@
       "attack.t1021.001",
       "wrg.observed",
       "wrg.observed.actor.akira",
-      "wrg.observed.actor.anubis_ransomware",
       "wrg.severity.medium",
       "wrg.tactic.lateral_movement"
     ],
@@ -619,7 +531,7 @@
     "channel": [
       "Security"
     ],
-    "description": "Shared detection for 3 actors with an observed T1078 incident: auditteam, lapsus, ransomhouse. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 2 single-actor rules with identical logic (LAPSUS$ added 2026-12-22) (their ids are listed under related). A logon with a stolen computer account is missed.",
+    "description": "Shared detection for 2 actors with an observed T1078 incident: lapsus, ransomhouse. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 2 single-actor rules with identical logic (LAPSUS$ added 2026-12-22) (their ids are listed under related). A logon with a stolen computer account is missed.",
     "eventid": [
       4624,
       4625
@@ -656,7 +568,6 @@
       "attack.t1078",
       "wrg.observed",
       "wrg.observed.actor.lapsus",
-      "wrg.observed.actor.auditteam",
       "wrg.observed.actor.ransomhouse",
       "wrg.severity.medium",
       "wrg.tactic.initial_access"
@@ -668,7 +579,7 @@
     "channel": [
       "Security"
     ],
-    "description": "Breach intel signature for actor lapsus, MITRE technique T1199. Derived from observed incident reporting; see references. It matches ordinary Kerberos logons as well; add your partner accounts or addresses before alerting on it. A logon with a stolen computer account is missed.",
+    "description": "Generic detection for MITRE technique T1199, tagged for one actor: lapsus. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible. It matches ordinary Kerberos logons as well; add your partner accounts or addresses before alerting on it. A logon with a stolen computer account is missed.",
     "eventid": [
       4624
     ],
@@ -705,14 +616,14 @@
       "wrg.observed.actor.lapsus",
       "wrg.severity.high"
     ],
-    "title": "LAPSUS$ \u2014 T1199"
+    "title": "Kerberos network or RDP logon -- T1199"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
-    "description": "Breach intel signature for actor unknown_supply_chain_2026_05, MITRE technique T1059.006. Derived from observed incident reporting; see references.",
+    "description": "Generic detection for MITRE technique T1059.006, tagged for one actor: unknown_supply_chain_2026_05. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible.",
     "eventid": [
       1
     ],
@@ -731,13 +642,14 @@
     },
     "required_fields": [
       "Channel",
+      "CommandLine",
       "EventID",
       "Image",
       "ParentImage"
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\python.exe' ESCAPE '\\' OR Image LIKE '%\\\\pythonw.exe' ESCAPE '\\' OR Image LIKE '%\\\\py.exe' ESCAPE '\\') AND (ParentImage LIKE '%\\\\cmd.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\powershell.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\wmic.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\rundll32.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\mshta.exe' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((Image LIKE '%\\\\python.exe' ESCAPE '\\' OR Image LIKE '%\\\\pythonw.exe' ESCAPE '\\' OR Image LIKE '%\\\\py.exe' ESCAPE '\\') AND (ParentImage LIKE '%\\\\cmd.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\powershell.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\wmic.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\rundll32.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\mshta.exe' ESCAPE '\\')) OR ((Image LIKE '%\\\\python.exe' ESCAPE '\\' OR Image LIKE '%\\\\pythonw.exe' ESCAPE '\\' OR Image LIKE '%\\\\py.exe' ESCAPE '\\') AND (CommandLine LIKE '% -c %' ESCAPE '\\' AND CommandLine LIKE '%base64%' ESCAPE '\\' AND CommandLine LIKE '%exec(%' ESCAPE '\\'))))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -750,14 +662,14 @@
       "wrg.observed",
       "wrg.tactic.execution"
     ],
-    "title": "Unknown (JDownloader supply-chain 2026-05) -- T1059.006 - Sysmon"
+    "title": "Python started from a shell or with an inline base64 payload -- T1059.006 - Sysmon"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
     "channel": [
       "Security"
     ],
-    "description": "Breach intel signature for actor unknown_supply_chain_2026_05, MITRE technique T1059.006. Derived from observed incident reporting; see references.",
+    "description": "Generic detection for MITRE technique T1059.006, tagged for one actor: unknown_supply_chain_2026_05. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible.",
     "eventid": [
       4688
     ],
@@ -775,13 +687,14 @@
     },
     "required_fields": [
       "Channel",
+      "CommandLine",
       "EventID",
       "NewProcessName",
       "ParentProcessName"
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((NewProcessName LIKE '%\\\\python.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pythonw.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\py.exe' ESCAPE '\\') AND (ParentProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\wmic.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\rundll32.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\mshta.exe' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((NewProcessName LIKE '%\\\\python.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pythonw.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\py.exe' ESCAPE '\\') AND (ParentProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\wmic.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\rundll32.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\mshta.exe' ESCAPE '\\')) OR ((NewProcessName LIKE '%\\\\python.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pythonw.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\py.exe' ESCAPE '\\') AND (CommandLine LIKE '% -c %' ESCAPE '\\' AND CommandLine LIKE '%base64%' ESCAPE '\\' AND CommandLine LIKE '%exec(%' ESCAPE '\\'))))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -794,7 +707,7 @@
       "wrg.observed",
       "wrg.tactic.execution"
     ],
-    "title": "Unknown (JDownloader supply-chain 2026-05) -- T1059.006 - Generic"
+    "title": "Python started from a shell or with an inline base64 payload -- T1059.006 - Generic"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules",
@@ -978,7 +891,7 @@
     "channel": [
       "Security"
     ],
-    "description": "Breach intel signature for actor blackwater, MITRE technique T1133. Derived from observed incident reporting; see references.",
+    "description": "Generic detection for MITRE technique T1133, tagged for one actor: blackwater. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible.",
     "eventid": [
       4624
     ],
@@ -1014,7 +927,7 @@
       "wrg.observed",
       "wrg.tactic.initial_access"
     ],
-    "title": "Blackwater -- T1133"
+    "title": "RDP logon from a public address -- T1133"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin canonical templates",
@@ -1513,7 +1426,8 @@
     "falsepositives": [
       "sdelete used for decommissioning and compliance-driven media sanitisation, which is what the Sysinternals tool exists for",
       "del /f /s /q in build clean-up scripts, CI workspace resets and uninstall routines",
-      "Disk-preparation and reimaging workflows, where a format command is the expected step rather than the incident"
+      "Disk-preparation and reimaging workflows, where a format command is the expected step rather than the incident",
+      "cipher /w run by an administrator before a disk is handed over"
     ],
     "filename": "resources/examples/impact/template_t1485_data_destruction_secure_wipe_tooling_mass_deletion.yml",
     "id": "17edffc9-99d1-59e6-b924-0d99e432a294",
@@ -1532,7 +1446,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\sdelete.exe' ESCAPE '\\' OR Image LIKE '%\\\\sdelete64.exe' ESCAPE '\\') OR (CommandLine LIKE '%del /f /s /q%' ESCAPE '\\' OR CommandLine LIKE '%rm -rf /%' ESCAPE '\\' OR CommandLine LIKE '%format c:%' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\sdelete.exe' ESCAPE '\\' OR Image LIKE '%\\\\sdelete64.exe' ESCAPE '\\') OR (Image LIKE '%\\\\cipher.exe' ESCAPE '\\' AND CommandLine LIKE '%/w:%' ESCAPE '\\') OR (CommandLine LIKE '%del /f /s /q%' ESCAPE '\\' OR CommandLine LIKE '%rm -rf /%' ESCAPE '\\' OR CommandLine LIKE '%format c:%' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -1557,7 +1471,8 @@
     "falsepositives": [
       "sdelete used for decommissioning and compliance-driven media sanitisation, which is what the Sysinternals tool exists for",
       "del /f /s /q in build clean-up scripts, CI workspace resets and uninstall routines",
-      "Disk-preparation and reimaging workflows, where a format command is the expected step rather than the incident"
+      "Disk-preparation and reimaging workflows, where a format command is the expected step rather than the incident",
+      "cipher /w run by an administrator before a disk is handed over"
     ],
     "filename": "resources/examples/impact/template_t1485_data_destruction_secure_wipe_tooling_mass_deletion.yml",
     "id": "17edffc9-99d1-59e6-b924-0d99e432a294",
@@ -1575,7 +1490,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((NewProcessName LIKE '%\\\\sdelete.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\sdelete64.exe' ESCAPE '\\') OR (CommandLine LIKE '%del /f /s /q%' ESCAPE '\\' OR CommandLine LIKE '%rm -rf /%' ESCAPE '\\' OR CommandLine LIKE '%format c:%' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((NewProcessName LIKE '%\\\\sdelete.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\sdelete64.exe' ESCAPE '\\') OR (NewProcessName LIKE '%\\\\cipher.exe' ESCAPE '\\' AND CommandLine LIKE '%/w:%' ESCAPE '\\') OR (CommandLine LIKE '%del /f /s /q%' ESCAPE '\\' OR CommandLine LIKE '%rm -rf /%' ESCAPE '\\' OR CommandLine LIKE '%format c:%' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -1945,11 +1860,56 @@
     "title": "Microsoft Defender Protection Disabled"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Detects rclone.exe connecting to Wasabi cloud storage. Symantec reports that the Osiris intrusion exfiltrated data with Rclone to a Wasabi bucket. A renamed rclone.exe is missed.",
+    "eventid": [
+      3
+    ],
+    "falsepositives": [
+      "Backup jobs that use Rclone with Wasabi. Wasabi is a legitimate service."
+    ],
+    "filename": "resources/examples/exfiltration/observed_osiris_t1567_002.yml",
+    "id": "3b0456b6-b334-5227-8ff4-476b246f52ca",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "network_connection",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "DestinationHostname",
+      "EventID",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=3 AND (Image LIKE '%\\\\rclone.exe' ESCAPE '\\' AND DestinationHostname LIKE '%.wasabisys.com' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.exfiltration",
+      "attack.t1567.002",
+      "wrg.observed",
+      "wrg.observed.actor.osiris",
+      "wrg.severity.medium",
+      "wrg.tactic.exfiltration"
+    ],
+    "title": "Osiris -- T1567.002 Rclone Connecting To Wasabi"
+  },
+  {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
-    "description": "Shared detection for 5 actors with an observed T1490 incident: akira, direwolf, pear, qilin, stormous_ransomware_operator. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 2 single-actor rules with identical logic (their ids are listed under related).",
+    "description": "Shared detection for 4 actors with an observed T1490 incident: akira, direwolf, pear, qilin. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 2 single-actor rules with identical logic (their ids are listed under related).",
     "eventid": [
       1
     ],
@@ -1987,7 +1947,6 @@
       "wrg.observed.actor.direwolf",
       "wrg.observed.actor.pear",
       "wrg.observed.actor.qilin",
-      "wrg.observed.actor.stormous_ransomware_operator",
       "wrg.severity.medium",
       "wrg.tactic.impact"
     ],
@@ -1998,7 +1957,7 @@
     "channel": [
       "Security"
     ],
-    "description": "Shared detection for 5 actors with an observed T1490 incident: akira, direwolf, pear, qilin, stormous_ransomware_operator. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 2 single-actor rules with identical logic (their ids are listed under related).",
+    "description": "Shared detection for 4 actors with an observed T1490 incident: akira, direwolf, pear, qilin. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 2 single-actor rules with identical logic (their ids are listed under related).",
     "eventid": [
       4688
     ],
@@ -2035,7 +1994,6 @@
       "wrg.observed.actor.direwolf",
       "wrg.observed.actor.pear",
       "wrg.observed.actor.qilin",
-      "wrg.observed.actor.stormous_ransomware_operator",
       "wrg.severity.medium",
       "wrg.tactic.impact"
     ],
@@ -2169,7 +2127,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) AND (NOT COALESCE((ParentImage LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) AND (NOT COALESCE((ParentImage LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))) OR (Image LIKE '%\\\\conhost.exe' ESCAPE '\\' AND (CommandLine LIKE '%--headless%' ESCAPE '\\' AND CommandLine LIKE '%powershell%' ESCAPE '\\'))))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -2212,7 +2170,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) AND (NOT COALESCE((ParentProcessName LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))))"
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) AND (NOT COALESCE((ParentProcessName LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))) OR (NewProcessName LIKE '%\\\\conhost.exe' ESCAPE '\\' AND (CommandLine LIKE '%--headless%' ESCAPE '\\' AND CommandLine LIKE '%powershell%' ESCAPE '\\'))))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -3241,7 +3199,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((OriginalFileName='svchost.exe' OR OriginalFileName='lsass.exe' OR OriginalFileName='explorer.exe' OR OriginalFileName='csrss.exe' OR OriginalFileName='winlogon.exe' OR OriginalFileName='services.exe' OR OriginalFileName='spoolsv.exe') AND (NOT COALESCE((Image LIKE 'C:\\\\Windows\\\\System32\\\\%' ESCAPE '\\' OR Image LIKE 'C:\\\\Windows\\\\SysWOW64\\\\%' ESCAPE '\\' OR Image LIKE 'C:\\\\Windows\\\\explorer.exe%' ESCAPE '\\'), 0))))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((OriginalFileName='svchost.exe' OR OriginalFileName='lsass.exe' OR OriginalFileName='explorer.exe' OR OriginalFileName='csrss.exe' OR OriginalFileName='winlogon.exe' OR OriginalFileName='services.exe' OR OriginalFileName='spoolsv.exe') OR (Image LIKE '%\\\\svchost.exe' ESCAPE '\\' OR Image LIKE '%\\\\lsass.exe' ESCAPE '\\' OR Image LIKE '%\\\\csrss.exe' ESCAPE '\\' OR Image LIKE '%\\\\winlogon.exe' ESCAPE '\\' OR Image LIKE '%\\\\services.exe' ESCAPE '\\' OR Image LIKE '%\\\\spoolsv.exe' ESCAPE '\\')) AND (NOT COALESCE((Image LIKE 'C:\\\\Windows\\\\System32\\\\%' ESCAPE '\\' OR Image LIKE 'C:\\\\Windows\\\\SysWOW64\\\\%' ESCAPE '\\' OR Image LIKE 'C:\\\\Windows\\\\WinSxS\\\\%' ESCAPE '\\' OR Image LIKE 'C:\\\\Windows\\\\explorer.exe%' ESCAPE '\\'), 0))))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -3284,7 +3242,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((OriginalFileName='svchost.exe' OR OriginalFileName='lsass.exe' OR OriginalFileName='explorer.exe' OR OriginalFileName='csrss.exe' OR OriginalFileName='winlogon.exe' OR OriginalFileName='services.exe' OR OriginalFileName='spoolsv.exe') AND (NOT COALESCE((NewProcessName LIKE 'C:\\\\Windows\\\\System32\\\\%' ESCAPE '\\' OR NewProcessName LIKE 'C:\\\\Windows\\\\SysWOW64\\\\%' ESCAPE '\\' OR NewProcessName LIKE 'C:\\\\Windows\\\\explorer.exe%' ESCAPE '\\'), 0))))"
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((OriginalFileName='svchost.exe' OR OriginalFileName='lsass.exe' OR OriginalFileName='explorer.exe' OR OriginalFileName='csrss.exe' OR OriginalFileName='winlogon.exe' OR OriginalFileName='services.exe' OR OriginalFileName='spoolsv.exe') OR (NewProcessName LIKE '%\\\\svchost.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\lsass.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\csrss.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\winlogon.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\services.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\spoolsv.exe' ESCAPE '\\')) AND (NOT COALESCE((NewProcessName LIKE 'C:\\\\Windows\\\\System32\\\\%' ESCAPE '\\' OR NewProcessName LIKE 'C:\\\\Windows\\\\SysWOW64\\\\%' ESCAPE '\\' OR NewProcessName LIKE 'C:\\\\Windows\\\\WinSxS\\\\%' ESCAPE '\\' OR NewProcessName LIKE 'C:\\\\Windows\\\\explorer.exe%' ESCAPE '\\'), 0))))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -3877,7 +3835,8 @@
     "falsepositives": [
       "Backup software pruning old shadow copies at the end of a job, which is its documented behaviour",
       "Disk-space maintenance scripts clearing shadow storage on constrained volumes",
-      "Imaging and sysprep workflows during machine build"
+      "Imaging and sysprep workflows during machine build",
+      "Gold-image or VDI build scripts that turn System Restore off on purpose"
     ],
     "filename": "resources/examples/impact/template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete.yml",
     "id": "977c50e2-39a8-5ea9-bc63-693dd6bc7f9d",
@@ -3896,7 +3855,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\vssadmin.exe' ESCAPE '\\' OR Image LIKE '%\\\\wmic.exe' ESCAPE '\\' OR Image LIKE '%\\\\wbadmin.exe' ESCAPE '\\') AND (CommandLine LIKE '%delete shadows%' ESCAPE '\\' OR CommandLine LIKE '%shadowcopy delete%' ESCAPE '\\' OR CommandLine LIKE '%delete catalog%' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((Image LIKE '%\\\\vssadmin.exe' ESCAPE '\\' OR Image LIKE '%\\\\wmic.exe' ESCAPE '\\' OR Image LIKE '%\\\\wbadmin.exe' ESCAPE '\\') AND (CommandLine LIKE '%delete shadows%' ESCAPE '\\' OR CommandLine LIKE '%shadowcopy delete%' ESCAPE '\\' OR CommandLine LIKE '%delete catalog%' ESCAPE '\\')) OR ((Image LIKE '%\\\\reg.exe' ESCAPE '\\' AND (CommandLine LIKE '% add %' ESCAPE '\\' AND CommandLine LIKE '%\\\\SystemRestore%' ESCAPE '\\')) AND (CommandLine LIKE '%DisableSR%' ESCAPE '\\' OR CommandLine LIKE '%DisableConfig%' ESCAPE '\\') AND CommandLine REGEXP '(?i)/d\\s+\"?(0x0*)?1([^A-Za-z0-9_]|$)')))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -3921,7 +3880,8 @@
     "falsepositives": [
       "Backup software pruning old shadow copies at the end of a job, which is its documented behaviour",
       "Disk-space maintenance scripts clearing shadow storage on constrained volumes",
-      "Imaging and sysprep workflows during machine build"
+      "Imaging and sysprep workflows during machine build",
+      "Gold-image or VDI build scripts that turn System Restore off on purpose"
     ],
     "filename": "resources/examples/impact/template_t1490_inhibit_system_recovery_vssadmin_shadow_copy_delete.yml",
     "id": "977c50e2-39a8-5ea9-bc63-693dd6bc7f9d",
@@ -3939,7 +3899,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((NewProcessName LIKE '%\\\\vssadmin.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wmic.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wbadmin.exe' ESCAPE '\\') AND (CommandLine LIKE '%delete shadows%' ESCAPE '\\' OR CommandLine LIKE '%shadowcopy delete%' ESCAPE '\\' OR CommandLine LIKE '%delete catalog%' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((NewProcessName LIKE '%\\\\vssadmin.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wmic.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wbadmin.exe' ESCAPE '\\') AND (CommandLine LIKE '%delete shadows%' ESCAPE '\\' OR CommandLine LIKE '%shadowcopy delete%' ESCAPE '\\' OR CommandLine LIKE '%delete catalog%' ESCAPE '\\')) OR ((NewProcessName LIKE '%\\\\reg.exe' ESCAPE '\\' AND (CommandLine LIKE '% add %' ESCAPE '\\' AND CommandLine LIKE '%\\\\SystemRestore%' ESCAPE '\\')) AND (CommandLine LIKE '%DisableSR%' ESCAPE '\\' OR CommandLine LIKE '%DisableConfig%' ESCAPE '\\') AND CommandLine REGEXP '(?i)/d\\s+\"?(0x0*)?1([^A-Za-z0-9_]|$)')))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -5339,7 +5299,7 @@
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
-    "description": "Breach intel signature for actor iran_nexus_tortoiseshell, MITRE technique T1684.001. Derived from observed incident reporting; see references.",
+    "description": "Generic detection for MITRE technique T1684.001, tagged for one actor: iran_nexus_tortoiseshell. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible. The cited reports describe fake personas and name no generator tool.",
     "eventid": [
       1
     ],
@@ -5375,14 +5335,14 @@
       "wrg.observed.actor.iran_nexus_tortoiseshell",
       "wrg.severity.medium"
     ],
-    "title": "Iran-nexus Tortoiseshell (Imperial Kitten / TA456) recruitment-deception cluster \u2014 T1684.001 - Sysmon"
+    "title": "Persona or fake-profile generator run from a script host -- T1684.001 - Sysmon"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules",
     "channel": [
       "Security"
     ],
-    "description": "Breach intel signature for actor iran_nexus_tortoiseshell, MITRE technique T1684.001. Derived from observed incident reporting; see references.",
+    "description": "Generic detection for MITRE technique T1684.001, tagged for one actor: iran_nexus_tortoiseshell. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible. The cited reports describe fake personas and name no generator tool.",
     "eventid": [
       4688
     ],
@@ -5417,7 +5377,7 @@
       "wrg.observed.actor.iran_nexus_tortoiseshell",
       "wrg.severity.medium"
     ],
-    "title": "Iran-nexus Tortoiseshell (Imperial Kitten / TA456) recruitment-deception cluster \u2014 T1684.001 - Generic"
+    "title": "Persona or fake-profile generator run from a script host -- T1684.001 - Generic"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin canonical templates",
@@ -5803,6 +5763,94 @@
     "title": "Template -- Sensitive security artifacts deleted from the command line - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The Excel macro that installs LEMPO adds a Run value named Schedule that starts Schedule.vbs from a Perflog folder under AppData, as Proofpoint described in 2021. Proofpoint attributes LEMPO to TA456 and links that group to Tortoiseshell. A variant with another folder or script name is missed. The rule has not been tried on a recorded infection.",
+    "eventid": [
+      13
+    ],
+    "falsepositives": [
+      "None known"
+    ],
+    "filename": "resources/examples/persistence/observed_ta456_lempo_run_key_t1547_001.yml",
+    "id": "0076280b-41d9-48e1-9151-9c2bf0410820",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "registry_set",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "Details",
+      "EventID",
+      "TargetObject"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=13 AND (TargetObject LIKE '%\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\\\Schedule' ESCAPE '\\' AND Details LIKE '%\\\\AppData\\\\Perflog\\\\Schedule.vbs%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1547.001",
+      "wrg.observed",
+      "wrg.observed.actor.iran_nexus_tortoiseshell",
+      "wrg.severity.high",
+      "wrg.tactic.persistence"
+    ],
+    "title": "TA456 LEMPO -- Run key starts Schedule.vbs from the Perflog folder (T1547.001) - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Security"
+    ],
+    "description": "The Excel macro that installs LEMPO adds a Run value named Schedule that starts Schedule.vbs from a Perflog folder under AppData, as Proofpoint described in 2021. Proofpoint attributes LEMPO to TA456 and links that group to Tortoiseshell. A variant with another folder or script name is missed. The rule has not been tried on a recorded infection.",
+    "eventid": [
+      4657
+    ],
+    "falsepositives": [
+      "None known"
+    ],
+    "filename": "resources/examples/persistence/observed_ta456_lempo_run_key_t1547_001.yml",
+    "id": "0076280b-41d9-48e1-9151-9c2bf0410820",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "NewValue",
+      "ObjectName",
+      "OperationType"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND ((EventID=4657 AND OperationType='Existing registry value modified') AND (ObjectName LIKE '%\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\\\Schedule' ESCAPE '\\' AND NewValue LIKE '%\\\\AppData\\\\Perflog\\\\Schedule.vbs%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1547.001",
+      "wrg.observed",
+      "wrg.observed.actor.iran_nexus_tortoiseshell",
+      "wrg.severity.high",
+      "wrg.tactic.persistence"
+    ],
+    "title": "TA456 LEMPO -- Run key starts Schedule.vbs from the Perflog folder (T1547.001) - Generic"
+  },
+  {
     "author": "WinstonRedGuard -- sigma plugin observed rules",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -6107,6 +6155,49 @@
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
+    "description": "Canonical sigma detection template for MITRE ATT&CK T1003.001. One open of lsass.exe with access 0x1010, 0x1438 or 0x143a is enough, so it covers a tool that opens the process once and stays under the threshold of the T1003 burst template. It misses tools that ask for other access, for example 0x1fffff or 0x1410. Synthetic exemplar -- no actor binding; review and bind to your environment before deployment.",
+    "eventid": [
+      10
+    ],
+    "falsepositives": [
+      "EDR, antivirus and memory-scanning agents that open lsass.exe with one of these masks"
+    ],
+    "filename": "resources/examples/credential_access/template_t1003_001_lsass_memory_single_open_narrow_access.yml",
+    "id": "082694ed-73a8-5a38-ad65-2a84f91aaa1e",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_access",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "GrantedAccess",
+      "TargetImage"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=10 AND (TargetImage LIKE '%\\\\lsass.exe' ESCAPE '\\' AND (GrantedAccess='0x1010' OR GrantedAccess='0x1438' OR GrantedAccess='0x143a')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.credential-access",
+      "attack.t1003.001",
+      "wrg.template",
+      "wrg.tactic.credential_access"
+    ],
+    "title": "Template -- LSASS Memory (single open with a narrow access mask)"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin canonical templates",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
     "description": "Canonical Sigma detection template for MITRE ATT&CK T1489 (Service Stop). Detects common command-line service-control tools stopping Windows Defender, endpoint sensor, firewall, or update services. Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment before deployment.",
     "eventid": [
       1
@@ -6216,7 +6307,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\netsh.exe' ESCAPE '\\' AND (CommandLine LIKE '%interface portproxy%' ESCAPE '\\' AND CommandLine LIKE '% add %' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\netsh.exe' ESCAPE '\\' AND (CommandLine LIKE '%portproxy%' ESCAPE '\\' AND CommandLine LIKE '% add %' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -6257,7 +6348,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\netsh.exe' ESCAPE '\\' AND (CommandLine LIKE '%interface portproxy%' ESCAPE '\\' AND CommandLine LIKE '% add %' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\netsh.exe' ESCAPE '\\' AND (CommandLine LIKE '%portproxy%' ESCAPE '\\' AND CommandLine LIKE '% add %' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -6543,16 +6634,103 @@
     "title": "UNC1069 WAVESHAPER.V2 -- T1195.002 axios npm supply chain C2 egress to sfrclak.com IOC"
   },
   {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
-    "description": "Breach intel signature for actor shai_hulud_npm_worm, MITRE technique T1059. Derived from observed incident reporting; see references.",
+    "description": "The CRPx0 lure is a shortcut that creates the folder sys32data under the user's AppData Roaming folder and starts loader.vbs from it with wscript, as Aryaka described. Later stages keep their scripts in the same folder. Before 2026-12-26 this rule matched any downloaded program started by a browser; that logic is still in the T1204.002 template. A build that uses another folder name is missed. The rule has not been tried on a recorded infection.",
     "eventid": [
       1
     ],
     "falsepositives": [
-      "Documented security testing or a sanctioned automation workflow can produce the same interpreter or user-execution telemetry."
+      "None known. The folder name imitates a system folder but Windows does not create it."
+    ],
+    "filename": "resources/examples/execution/observed_crpxo_t1204_002.yml",
+    "id": "204dd9b9-9e82-5185-b6a3-6ad1deebd834",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\wscript.exe' ESCAPE '\\' OR Image LIKE '%\\\\python.exe' ESCAPE '\\' OR Image LIKE '%\\\\pythonw.exe' ESCAPE '\\') AND CommandLine LIKE '%\\\\sys32data\\\\%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1204.002",
+      "wrg.observed.actor.crpxo",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.execution"
+    ],
+    "title": "CRPx0 -- script run from the sys32data folder (T1204.002) - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Security"
+    ],
+    "description": "The CRPx0 lure is a shortcut that creates the folder sys32data under the user's AppData Roaming folder and starts loader.vbs from it with wscript, as Aryaka described. Later stages keep their scripts in the same folder. Before 2026-12-26 this rule matched any downloaded program started by a browser; that logic is still in the T1204.002 template. A build that uses another folder name is missed. The rule has not been tried on a recorded infection.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "None known. The folder name imitates a system folder but Windows does not create it."
+    ],
+    "filename": "resources/examples/execution/observed_crpxo_t1204_002.yml",
+    "id": "204dd9b9-9e82-5185-b6a3-6ad1deebd834",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((NewProcessName LIKE '%\\\\wscript.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\python.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pythonw.exe' ESCAPE '\\') AND CommandLine LIKE '%\\\\sys32data\\\\%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1204.002",
+      "wrg.observed.actor.crpxo",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.execution"
+    ],
+    "title": "CRPx0 -- script run from the sys32data folder (T1204.002) - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The command the Shai-Hulud 2.0 npm worm hands to cmd.exe on Windows when it destroys a system: delete everything under the user profile, then overwrite the free space with cipher. Datadog published the code. Before 2026-12-26 this rule matched any PowerShell download command, which the reports do not describe; that logic is still in the T1059 template. The rule expects the variable to appear unexpanded, as in the published code. It has not been tried on a recorded infection. The worm's other steps are not covered here.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "None known. A profile clean-up script that uses the same two commands would match."
     ],
     "filename": "resources/examples/execution/observed_shai_hulud_npm_worm_t1059.yml",
     "id": "2163f040-cbb7-5941-bbde-f01c58800b2c",
@@ -6571,31 +6749,31 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\wscript.exe' ESCAPE '\\' OR Image LIKE '%\\\\cscript.exe' ESCAPE '\\') AND (CommandLine LIKE '%Invoke-%' ESCAPE '\\' OR CommandLine LIKE '%DownloadString%' ESCAPE '\\' OR CommandLine LIKE '%FromBase64String%' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\cmd.exe' ESCAPE '\\' AND (CommandLine LIKE '%del /F /Q /S%' ESCAPE '\\' AND CommandLine LIKE '%cipher /W:\\%USERPROFILE\\%%' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "wrg11",
     "source_table": "logs",
-    "status": "test",
+    "status": "experimental",
     "tags": [
       "attack.t1059",
       "wrg.observed",
       "wrg.observed.actor.shai_hulud_npm_worm",
       "wrg.severity.high"
     ],
-    "title": "Shai-Hulud (npm worm) \u2014 T1059 - Sysmon"
+    "title": "Shai-Hulud 2.0 npm worm -- user profile deleted and wiped through cmd.exe (T1059) - Sysmon"
   },
   {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
     "channel": [
       "Security"
     ],
-    "description": "Breach intel signature for actor shai_hulud_npm_worm, MITRE technique T1059. Derived from observed incident reporting; see references.",
+    "description": "The command the Shai-Hulud 2.0 npm worm hands to cmd.exe on Windows when it destroys a system: delete everything under the user profile, then overwrite the free space with cipher. Datadog published the code. Before 2026-12-26 this rule matched any PowerShell download command, which the reports do not describe; that logic is still in the T1059 template. The rule expects the variable to appear unexpanded, as in the published code. It has not been tried on a recorded infection. The worm's other steps are not covered here.",
     "eventid": [
       4688
     ],
     "falsepositives": [
-      "Documented security testing or a sanctioned automation workflow can produce the same interpreter or user-execution telemetry."
+      "None known. A profile clean-up script that uses the same two commands would match."
     ],
     "filename": "resources/examples/execution/observed_shai_hulud_npm_worm_t1059.yml",
     "id": "2163f040-cbb7-5941-bbde-f01c58800b2c",
@@ -6613,19 +6791,19 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((NewProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wscript.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\cscript.exe' ESCAPE '\\') AND (CommandLine LIKE '%Invoke-%' ESCAPE '\\' OR CommandLine LIKE '%DownloadString%' ESCAPE '\\' OR CommandLine LIKE '%FromBase64String%' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' AND (CommandLine LIKE '%del /F /Q /S%' ESCAPE '\\' AND CommandLine LIKE '%cipher /W:\\%USERPROFILE\\%%' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "wrg11",
     "source_table": "logs",
-    "status": "test",
+    "status": "experimental",
     "tags": [
       "attack.t1059",
       "wrg.observed",
       "wrg.observed.actor.shai_hulud_npm_worm",
       "wrg.severity.high"
     ],
-    "title": "Shai-Hulud (npm worm) \u2014 T1059 - Generic"
+    "title": "Shai-Hulud 2.0 npm worm -- user profile deleted and wiped through cmd.exe (T1059) - Generic"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules",
@@ -7451,6 +7629,95 @@
       "wrg.tactic.defense_impairment"
     ],
     "title": "Template -- Clear Windows Event Logs - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Detects sc.exe creating a service named ECLIPSE plus four upper-case letters, the name the Eclipse Windows locker gives the service it uses to spread. Ransom-ISAC read the command in the sample's code. Spreading is switched off in that build, and a defect would stop it anyway, so this rule only helps against a build with both changed. No captured event backs it.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "A service deliberately named ECLIPSE followed by exactly four capital letters, for example by in-house tooling around the Eclipse IDE"
+    ],
+    "filename": "resources/examples/execution/observed_eclipse_remote_service_creation_t1569_002.yml",
+    "id": "4f0f1c5e-0a83-5b0e-9a55-3f6f7b1d2c41",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\sc.exe' ESCAPE '\\' AND CommandLine REGEXP 'create\\s+ECLIPSE[A-Z]{4}(\\s|$)'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1569.002",
+      "wrg.observed",
+      "wrg.observed.actor.eclipse",
+      "wrg.severity.high",
+      "wrg.tactic.execution"
+    ],
+    "title": "Eclipse -- T1569.002 Remote Service Named ECLIPSE Plus Four Letters - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "Detects sc.exe creating a service named ECLIPSE plus four upper-case letters, the name the Eclipse Windows locker gives the service it uses to spread. Ransom-ISAC read the command in the sample's code. Spreading is switched off in that build, and a defect would stop it anyway, so this rule only helps against a build with both changed. No captured event backs it.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "A service deliberately named ECLIPSE followed by exactly four capital letters, for example by in-house tooling around the Eclipse IDE"
+    ],
+    "filename": "resources/examples/execution/observed_eclipse_remote_service_creation_t1569_002.yml",
+    "id": "4f0f1c5e-0a83-5b0e-9a55-3f6f7b1d2c41",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\sc.exe' ESCAPE '\\' AND CommandLine REGEXP 'create\\s+ECLIPSE[A-Z]{4}(\\s|$)'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1569.002",
+      "wrg.observed",
+      "wrg.observed.actor.eclipse",
+      "wrg.severity.high",
+      "wrg.tactic.execution"
+    ],
+    "title": "Eclipse -- T1569.002 Remote Service Named ECLIPSE Plus Four Letters - Generic"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
@@ -8553,7 +8820,7 @@
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
-    "description": "Breach intel signature for actor coinbase_cartel, MITRE technique T1657. Derived from observed incident reporting; see references.",
+    "description": "Generic detection for MITRE technique T1657, tagged for 2 actors: coinbase_cartel, shinyhunters. The logic is a generic pattern, not taken from the reporting on these actors, so a hit does not say who is responsible. The cited reports describe payment in Bitcoin and name none of these sites.",
     "eventid": [
       3
     ],
@@ -8590,14 +8857,14 @@
       "wrg.observed",
       "wrg.tactic.impact"
     ],
-    "title": "Coinbase Cartel -- T1657"
+    "title": "Connection to a cryptocurrency mixer, exchange or wallet site -- T1657"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
-    "description": "Shared detection for 10 actors with an observed T1190 incident: cl0p, dragonforce, inc_ransom, killsec, medusa, nightspire, nova, play, rhysida, thegentlemen. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 6 single-actor rules with identical logic (their ids are listed under related).",
+    "description": "Shared detection for 8 actors with an observed T1190 incident: cl0p, dragonforce, inc_ransom, killsec, medusa, nightspire, play, thegentlemen. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 6 single-actor rules with identical logic (their ids are listed under related).",
     "eventid": [
       1
     ],
@@ -8639,9 +8906,7 @@
       "wrg.observed.actor.killsec",
       "wrg.observed.actor.medusa",
       "wrg.observed.actor.nightspire",
-      "wrg.observed.actor.nova",
       "wrg.observed.actor.play",
-      "wrg.observed.actor.rhysida",
       "wrg.observed.actor.thegentlemen",
       "wrg.severity.high",
       "wrg.tactic.initial_access"
@@ -8653,7 +8918,7 @@
     "channel": [
       "Security"
     ],
-    "description": "Shared detection for 10 actors with an observed T1190 incident: cl0p, dragonforce, inc_ransom, killsec, medusa, nightspire, nova, play, rhysida, thegentlemen. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 6 single-actor rules with identical logic (their ids are listed under related).",
+    "description": "Shared detection for 8 actors with an observed T1190 incident: cl0p, dragonforce, inc_ransom, killsec, medusa, nightspire, play, thegentlemen. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 6 single-actor rules with identical logic (their ids are listed under related).",
     "eventid": [
       4688
     ],
@@ -8694,9 +8959,7 @@
       "wrg.observed.actor.killsec",
       "wrg.observed.actor.medusa",
       "wrg.observed.actor.nightspire",
-      "wrg.observed.actor.nova",
       "wrg.observed.actor.play",
-      "wrg.observed.actor.rhysida",
       "wrg.observed.actor.thegentlemen",
       "wrg.severity.high",
       "wrg.tactic.initial_access"
@@ -9046,7 +9309,7 @@
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
-    "description": "Breach intel signature for actor alphv, MITRE technique T1059.001. Derived from observed incident reporting; see references.",
+    "description": "Generic detection for MITRE technique T1059.001, tagged for one actor: play. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible.",
     "eventid": [
       1
     ],
@@ -9071,7 +9334,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) AND (NOT COALESCE((ParentImage LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) AND (NOT COALESCE((ParentImage LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))) OR (Image LIKE '%\\\\conhost.exe' ESCAPE '\\' AND (CommandLine LIKE '%--headless%' ESCAPE '\\' AND CommandLine LIKE '%powershell%' ESCAPE '\\'))))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -9079,20 +9342,19 @@
     "status": "test",
     "tags": [
       "attack.t1059.001",
-      "wrg.observed.actor.alphv",
       "wrg.observed.actor.play",
       "wrg.severity.high",
       "wrg.observed",
       "wrg.tactic.execution"
     ],
-    "title": "ALPHV/BlackCat -- T1059.001 - Sysmon"
+    "title": "PowerShell with an encoded command or headless console -- T1059.001 - Sysmon"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
     "channel": [
       "Security"
     ],
-    "description": "Breach intel signature for actor alphv, MITRE technique T1059.001. Derived from observed incident reporting; see references.",
+    "description": "Generic detection for MITRE technique T1059.001, tagged for one actor: play. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible.",
     "eventid": [
       4688
     ],
@@ -9116,7 +9378,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) AND (NOT COALESCE((ParentProcessName LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))))"
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) AND (NOT COALESCE((ParentProcessName LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))) OR (NewProcessName LIKE '%\\\\conhost.exe' ESCAPE '\\' AND (CommandLine LIKE '%--headless%' ESCAPE '\\' AND CommandLine LIKE '%powershell%' ESCAPE '\\'))))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -9124,13 +9386,12 @@
     "status": "test",
     "tags": [
       "attack.t1059.001",
-      "wrg.observed.actor.alphv",
       "wrg.observed.actor.play",
       "wrg.severity.high",
       "wrg.observed",
       "wrg.tactic.execution"
     ],
-    "title": "ALPHV/BlackCat -- T1059.001 - Generic"
+    "title": "PowerShell with an encoded command or headless console -- T1059.001 - Generic"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules",
@@ -9266,7 +9527,7 @@
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
-    "description": "Breach intel signature for actor inc_ransom, MITRE technique T1566.001. Derived from observed incident reporting; see references.",
+    "description": "Generic detection for MITRE technique T1566.001, tagged for one actor: anubis_ransomware. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible.",
     "eventid": [
       1
     ],
@@ -9299,19 +9560,18 @@
     "tags": [
       "attack.t1566.001",
       "wrg.observed.actor.anubis_ransomware",
-      "wrg.observed.actor.inc_ransom",
       "wrg.severity.high",
       "wrg.observed",
       "wrg.tactic.initial_access"
     ],
-    "title": "INC Ransom -- T1566.001 - Sysmon"
+    "title": "Script or shell started by an Office or mail program -- T1566.001 - Sysmon"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
     "channel": [
       "Security"
     ],
-    "description": "Breach intel signature for actor inc_ransom, MITRE technique T1566.001. Derived from observed incident reporting; see references.",
+    "description": "Generic detection for MITRE technique T1566.001, tagged for one actor: anubis_ransomware. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible.",
     "eventid": [
       4688
     ],
@@ -9343,12 +9603,11 @@
     "tags": [
       "attack.t1566.001",
       "wrg.observed.actor.anubis_ransomware",
-      "wrg.observed.actor.inc_ransom",
       "wrg.severity.high",
       "wrg.observed",
       "wrg.tactic.initial_access"
     ],
-    "title": "INC Ransom -- T1566.001 - Generic"
+    "title": "Script or shell started by an Office or mail program -- T1566.001 - Generic"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules",
@@ -9573,6 +9832,178 @@
       "wrg.severity.high"
     ],
     "title": "m3rx - PowerShell Overwrites a File With Random Bytes Until It Can Be Deleted - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The SHA-256 that CISA advisory AA23-352A lists as a custom Play build of psexesvc, the service program PsExec copies to a remote computer over an administrative share. Before 2026-12-26 this rule counted opens of administrative shares, which any administrator produces; the T1021.002 template still matches those opens. It catches that one build only: a new build has another hash, and the rule stays silent. Your process logging must record SHA-256. The rule has not been tried on a recorded attack.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "None known"
+    ],
+    "filename": "resources/examples/lateral_movement/observed_play_t1021_002.yml",
+    "id": "ae84d470-e68f-5cf2-85f2-475f8d18a8ba",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Hashes"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND Hashes LIKE '%SHA256=1409E010675BF4A40DB0A845B60DB3AAE5B302834E80ADEEC884AEBC55ECCBF7%' ESCAPE '\\')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1021.002",
+      "wrg.observed",
+      "wrg.observed.actor.play",
+      "wrg.severity.high"
+    ],
+    "title": "Play ransomware -- the group's own build of psexesvc (T1021.002) - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Security"
+    ],
+    "description": "The SHA-256 that CISA advisory AA23-352A lists as a custom Play build of psexesvc, the service program PsExec copies to a remote computer over an administrative share. Before 2026-12-26 this rule counted opens of administrative shares, which any administrator produces; the T1021.002 template still matches those opens. It catches that one build only: a new build has another hash, and the rule stays silent. Your process logging must record SHA-256. The rule has not been tried on a recorded attack.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "None known"
+    ],
+    "filename": "resources/examples/lateral_movement/observed_play_t1021_002.yml",
+    "id": "ae84d470-e68f-5cf2-85f2-475f8d18a8ba",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Hashes"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND Hashes LIKE '%SHA256=1409E010675BF4A40DB0A845B60DB3AAE5B302834E80ADEEC884AEBC55ECCBF7%' ESCAPE '\\')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1021.002",
+      "wrg.observed",
+      "wrg.observed.actor.play",
+      "wrg.severity.high"
+    ],
+    "title": "Play ransomware -- the group's own build of psexesvc (T1021.002) - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Detects the Mimikatz build used in the Osiris intrusion, by file name or SHA-256. Symantec notes that Inc ransomware attackers used the same file name before. A rebuilt copy of the tool under another name is missed.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "An unrelated program named kaz.exe."
+    ],
+    "filename": "resources/examples/credential_access/observed_osiris_t1003_001.yml",
+    "id": "af296c29-87e1-5333-9c27-6035dbbb2ebf",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Hashes",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\kaz.exe' ESCAPE '\\' OR Hashes LIKE '%FC39CCA5D71B1A9ED3C71CCA6F1B86CFE03466624AD78CDB57580DBA90847851%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.credential-access",
+      "attack.t1003.001",
+      "wrg.observed",
+      "wrg.observed.actor.osiris",
+      "wrg.severity.high",
+      "wrg.tactic.credential_access"
+    ],
+    "title": "Osiris -- T1003.001 Mimikatz Build Named kaz.exe - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "Detects the Mimikatz build used in the Osiris intrusion, by file name or SHA-256. Symantec notes that Inc ransomware attackers used the same file name before. A rebuilt copy of the tool under another name is missed.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "An unrelated program named kaz.exe."
+    ],
+    "filename": "resources/examples/credential_access/observed_osiris_t1003_001.yml",
+    "id": "af296c29-87e1-5333-9c27-6035dbbb2ebf",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Hashes",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\kaz.exe' ESCAPE '\\' OR Hashes LIKE '%FC39CCA5D71B1A9ED3C71CCA6F1B86CFE03466624AD78CDB57580DBA90847851%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.credential-access",
+      "attack.t1003.001",
+      "wrg.observed",
+      "wrg.observed.actor.osiris",
+      "wrg.severity.high",
+      "wrg.tactic.credential_access"
+    ],
+    "title": "Osiris -- T1003.001 Mimikatz Build Named kaz.exe - Generic"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules",
@@ -10046,7 +10477,7 @@
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
-    "description": "Shared detection for 2 actors with an observed T1027 incident: alphv, apt45. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-12-22 from 2 rules with identical logic (their ids are listed under related). A long base64 value is checked only for the listed script and decoding programs, so a renamed copy of one is missed.",
+    "description": "Generic detection for T1027. Many tools and attackers encode commands this way, so a hit does not identify the attacker. The rule named ALPHV and APT45 until 2026-12-26; the reports cited for them do not describe this. Merged on 2026-12-22 from 2 rules with identical logic (their ids are listed under related). A long base64 value is checked only for the listed script and decoding programs, so a renamed copy of one is missed.",
     "eventid": [
       1
     ],
@@ -10080,8 +10511,6 @@
     "status": "test",
     "tags": [
       "attack.t1027",
-      "wrg.observed.actor.alphv",
-      "wrg.observed.actor.apt45",
       "wrg.severity.high",
       "wrg.observed",
       "wrg.tactic.stealth"
@@ -10093,7 +10522,7 @@
     "channel": [
       "Security"
     ],
-    "description": "Shared detection for 2 actors with an observed T1027 incident: alphv, apt45. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-12-22 from 2 rules with identical logic (their ids are listed under related). A long base64 value is checked only for the listed script and decoding programs, so a renamed copy of one is missed.",
+    "description": "Generic detection for T1027. Many tools and attackers encode commands this way, so a hit does not identify the attacker. The rule named ALPHV and APT45 until 2026-12-26; the reports cited for them do not describe this. Merged on 2026-12-22 from 2 rules with identical logic (their ids are listed under related). A long base64 value is checked only for the listed script and decoding programs, so a renamed copy of one is missed.",
     "eventid": [
       4688
     ],
@@ -10126,8 +10555,6 @@
     "status": "test",
     "tags": [
       "attack.t1027",
-      "wrg.observed.actor.alphv",
-      "wrg.observed.actor.apt45",
       "wrg.severity.high",
       "wrg.observed",
       "wrg.tactic.stealth"
@@ -10488,7 +10915,7 @@
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
-    "description": "Breach intel signature for actor apt45, MITRE technique T1588. Derived from observed incident reporting; see references.",
+    "description": "Generic detection for MITRE technique T1588, a DNS query for a threat-intelligence or malware-analysis site from a program that is not a browser. No report is cited for it, so the rule names no actor.",
     "eventid": [
       22
     ],
@@ -10521,10 +10948,9 @@
     "tags": [
       "attack.t1588",
       "wrg.observed",
-      "wrg.observed.actor.apt45",
       "wrg.severity.high"
     ],
-    "title": "APT45 \u2014 T1588"
+    "title": "Threat-intelligence or sandbox site looked up outside a browser -- T1588"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules",
@@ -10812,91 +11238,6 @@
       "wrg.tactic.persistence"
     ],
     "title": "Crypto24 -- Service Created With a Masqueraded svchost Host or a Documented Crypto24 Service Group - Generic"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Breach intel signature for actor unknown_supply_chain_2026_05, MITRE technique T1036.005. Derived from observed incident reporting; see references.",
-    "eventid": [
-      1
-    ],
-    "falsepositives": [
-      "Approved branding, software deployment, or security-validation workflows can produce the same profile or execution-path telemetry."
-    ],
-    "filename": "resources/examples/stealth/observed_unknown_supply_chain_2026_05_t1036_005.yml",
-    "id": "ee545b17-b3cb-5a2b-855a-4e42ffbc15a7",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "process_creation",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "Image",
-      "OriginalFileName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((OriginalFileName='svchost.exe' OR OriginalFileName='lsass.exe' OR OriginalFileName='explorer.exe' OR OriginalFileName='csrss.exe' OR OriginalFileName='winlogon.exe' OR OriginalFileName='services.exe' OR OriginalFileName='spoolsv.exe') AND (NOT COALESCE((Image LIKE 'C:\\\\Windows\\\\System32\\\\%' ESCAPE '\\' OR Image LIKE 'C:\\\\Windows\\\\SysWOW64\\\\%' ESCAPE '\\' OR Image LIKE 'C:\\\\Windows\\\\explorer.exe%' ESCAPE '\\'), 0))))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "test",
-    "tags": [
-      "attack.t1036.005",
-      "wrg.observed",
-      "wrg.observed.actor.unknown_supply_chain_2026_05",
-      "wrg.severity.high"
-    ],
-    "title": "Unknown (JDownloader supply-chain 2026-05) \u2014 T1036.005 - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
-    "channel": [
-      "Security"
-    ],
-    "description": "Breach intel signature for actor unknown_supply_chain_2026_05, MITRE technique T1036.005. Derived from observed incident reporting; see references.",
-    "eventid": [
-      4688
-    ],
-    "falsepositives": [
-      "Approved branding, software deployment, or security-validation workflows can produce the same profile or execution-path telemetry."
-    ],
-    "filename": "resources/examples/stealth/observed_unknown_supply_chain_2026_05_t1036_005.yml",
-    "id": "ee545b17-b3cb-5a2b-855a-4e42ffbc15a7",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "NewProcessName",
-      "OriginalFileName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((OriginalFileName='svchost.exe' OR OriginalFileName='lsass.exe' OR OriginalFileName='explorer.exe' OR OriginalFileName='csrss.exe' OR OriginalFileName='winlogon.exe' OR OriginalFileName='services.exe' OR OriginalFileName='spoolsv.exe') AND (NOT COALESCE((NewProcessName LIKE 'C:\\\\Windows\\\\System32\\\\%' ESCAPE '\\' OR NewProcessName LIKE 'C:\\\\Windows\\\\SysWOW64\\\\%' ESCAPE '\\' OR NewProcessName LIKE 'C:\\\\Windows\\\\explorer.exe%' ESCAPE '\\'), 0))))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "test",
-    "tags": [
-      "attack.t1036.005",
-      "wrg.observed",
-      "wrg.observed.actor.unknown_supply_chain_2026_05",
-      "wrg.severity.high"
-    ],
-    "title": "Unknown (JDownloader supply-chain 2026-05) \u2014 T1036.005 - Generic"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules",
@@ -11253,12 +11594,12 @@
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
-    "description": "Breach intel signature for actor qilin, MITRE technique T1555. Derived from observed incident reporting; see references. Code injected into a browser or into Chrome's setup program is missed.",
+    "description": "Detects two files from a Qilin intrusion described by Sophos, only when they are written under a SYSVOL share. IPScanner.ps1 is the logon script that harvested passwords saved in Chrome. LD is the SQLite file it wrote back to a folder named after each computer. The script also wrote temp.log, which is left out because the name is common. An attacker who renames both files is missed. Watch the domain controllers, where the share is stored.",
     "eventid": [
       11
     ],
     "falsepositives": [
-      "Password-manager sync clients or IT-sanctioned browser-profile migration tooling reading the same Chrome/Edge/Firefox credential store paths"
+      "An administrator's own logon script or data file with one of these names in SYSVOL"
     ],
     "filename": "resources/examples/credential_access/observed_qilin_t1555.yml",
     "id": "f85540e1-5e73-545a-91b3-5745cfc2e00a",
@@ -11272,17 +11613,16 @@
     "required_fields": [
       "Channel",
       "EventID",
-      "Image",
       "TargetFilename"
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=11 AND ((TargetFilename LIKE '%\\\\Google\\\\Chrome\\\\User Data\\\\%' ESCAPE '\\' OR TargetFilename LIKE '%\\\\Microsoft\\\\Edge\\\\User Data\\\\%' ESCAPE '\\' OR TargetFilename LIKE '%\\\\Mozilla\\\\Firefox\\\\Profiles\\\\%' ESCAPE '\\') AND (NOT COALESCE(((Image LIKE '%\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe' ESCAPE '\\' OR Image LIKE '%\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe' ESCAPE '\\' OR Image LIKE '%\\\\Mozilla Firefox\\\\firefox.exe' ESCAPE '\\') OR Image REGEXP '(?i)^C:\\\\Program Files(?: \\(x86\\))?\\\\Google\\\\Chrome\\\\Application\\\\[0-9.]+\\\\Installer\\\\(?:chrmstp|setup)\\.exe$'), 0))))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=11 AND (TargetFilename LIKE '%\\\\SYSVOL\\\\%' ESCAPE '\\' AND (TargetFilename LIKE '%\\\\IPScanner.ps1' ESCAPE '\\' OR TargetFilename LIKE '%\\\\LD' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "wrg11",
     "source_table": "logs",
-    "status": "test",
+    "status": "experimental",
     "tags": [
       "attack.t1555",
       "wrg.observed.actor.qilin",
@@ -11290,7 +11630,7 @@
       "wrg.observed",
       "wrg.tactic.credential_access"
     ],
-    "title": "Qilin -- T1555"
+    "title": "Qilin -- T1555 Browser Password Harvest Written To SYSVOL"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin canonical templates",
@@ -11520,6 +11860,51 @@
       "wrg.tactic.command_and_control"
     ],
     "title": "Keyv/cacheable npm supply chain worm -- Ethereum-smart-contract C2 (2026-08-04)"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Detects the driver reported in the Osiris intrusion, by SHA-256 or by the file name multia.sys. Symantec identifies it as Poortry (Abyssworker) posing as a Malwarebytes anti-exploit driver. A rebuilt driver under another name is missed.",
+    "eventid": [
+      6
+    ],
+    "falsepositives": [
+      "An unrelated driver named multia.sys."
+    ],
+    "filename": "resources/examples/defense_impairment/observed_osiris_t1685.yml",
+    "id": "7d1abfb6-be99-5c82-89f8-799e73e7f206",
+    "level": "critical",
+    "license": "MIT",
+    "logsource": {
+      "category": "driver_load",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Hashes",
+      "ImageLoaded"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=6 AND (ImageLoaded LIKE '%\\\\multia.sys' ESCAPE '\\' OR Hashes LIKE '%44748C22BAEC61A0A3BD68B5739736FA15C479A3B28C1A0F9324823FC4E3FE34%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.defense-impairment",
+      "attack.t1685",
+      "wrg.observed",
+      "wrg.observed.actor.osiris",
+      "wrg.severity.critical",
+      "wrg.tactic.defense_impairment"
+    ],
+    "title": "Osiris -- T1685 Poortry Driver Load"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules",

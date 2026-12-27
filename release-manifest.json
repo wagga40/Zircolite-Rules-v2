@@ -2,8 +2,8 @@
   "aggregates": {
     "windows_all": {
       "artifacts": {
-        "provenance/windows_all.json": "0a24e1416c09371a396384ba605e029006f859b4583b60bd7ee44ec5e10c3738",
-        "rules_windows_all.json": "f54eb3b666ce17b9da9b7b109a27e8a250ce2e62e21c03177900205d0b385c7c"
+        "provenance/windows_all.json": "780e0ab1eff972aab31ecf782f1773deb42e1252e4016cc5e64edbd6325ec6e3",
+        "rules_windows_all.json": "6d3844b69e1b8f3394e46c1b4531cd1aff8f72eedd37b2b1f221e20a993e0750"
       },
       "inputs": {
         "adpack": {
@@ -134,16 +134,16 @@
         },
         "wrg11": {
           "artifacts": {
-            "rules_wrg11_windows_merged.json": "f7293dd08cf39794cbc20e5e5ddf90542269bdab87abb98064db306092f5f889"
+            "rules_wrg11_windows_merged.json": "ceaedc32821e3aab43700859b1b2120718cb7f6061c72861f8a05fca3bbfc9f3"
           },
           "license": "MIT",
           "repository": "WRG-11/wrg-sigma-rules",
-          "revision": "2c518d2247b58fea84b5752052098b42fb2af40a",
+          "revision": "dbbefd6e6f86f715ae07abcbdea5dbef4b7aae39",
           "status": "current"
         }
       },
       "rule_counts": {
-        "rules_windows_all.json": 7804
+        "rules_windows_all.json": 7813
       },
       "status": "current"
     }
@@ -555,29 +555,29 @@
     "wrg11": {
       "artifacts": {
         "experimental/rules_wrg11_linux_correlation.json": "e9d8b272cee8bbf55a5c0357d21d4de1b9bdfe758b97b64cbb72bcf0f57e7f17",
-        "experimental/rules_wrg11_windows_generic_correlation.json": "8b9d74022e3e30278ceeb1e195293b67180b8202b2f06e57739ab5b3fae7f765",
-        "experimental/rules_wrg11_windows_merged_correlation.json": "8fa2a919402aacfe0a2e3d11351ffd16f9d7a36a5b0ee2293ca7c847e8494992",
-        "experimental/rules_wrg11_windows_sysmon_correlation.json": "02e5e5e0cc66c025e3375c86072b466b6c94936efbe360c386ddb2131cf6678e",
+        "experimental/rules_wrg11_windows_generic_correlation.json": "bf99cf36ebf8824cfa9c1c9765707b6f11f0ba0a93eade126e755cc651c49572",
+        "experimental/rules_wrg11_windows_merged_correlation.json": "f9026afc2cb39dbe0fbc84eafd7393ed7e01e01f446f5d539991cce68734c06f",
+        "experimental/rules_wrg11_windows_sysmon_correlation.json": "a8565827ecc9f13fc688f7b3b19268efd46e331022546e7af44170ea9c69931c",
         "licenses/wrg11.txt": "2af072a300d0c32eac227a1649b34221128b2396c2e44f7571716ff45154c5a1",
-        "provenance/wrg11.json": "948fc8259ae3d153ef8d7b091d382386dc6f3154104300a530d18c56c984e415",
-        "rules_wrg11_linux.json": "49a58d800b9fda0f6e9bef0a47fa3c53a5eb7463f36f42c66f399a15c4d8cc77",
-        "rules_wrg11_windows_generic.json": "6a5c5b50f6fbac33170c66257822dfef15115b559e4be0e8712b812ed1887b99",
-        "rules_wrg11_windows_merged.json": "f7293dd08cf39794cbc20e5e5ddf90542269bdab87abb98064db306092f5f889",
-        "rules_wrg11_windows_sysmon.json": "c30b12a02e9231d11cdbea4060d598a85e891fa07703ae1fa4883b6d7a7ca96f"
+        "provenance/wrg11.json": "6bd83ff275f2d412b83143281a6b08b585076f935c5e4f54864ba90fee0bf6ad",
+        "rules_wrg11_linux.json": "557ee4da9d0ee75375bc4cdfa21f60ea121882232838f8136304c02904beb389",
+        "rules_wrg11_windows_generic.json": "46ccac643f4762a68fea9ab7c345b76145b1916f053c366139e08005ea8bf0a7",
+        "rules_wrg11_windows_merged.json": "ceaedc32821e3aab43700859b1b2120718cb7f6061c72861f8a05fca3bbfc9f3",
+        "rules_wrg11_windows_sysmon.json": "4c4c10f6cfd5630cea5e12b1fcb109142fcd6da5fd8c1f2d36cf4f162b7f73e2"
       },
-      "last_success": "2026-12-26T07:24:20+00:00",
+      "last_success": "2026-12-27T07:23:37+00:00",
       "license": "MIT",
       "repository": "WRG-11/wrg-sigma-rules",
-      "revision": "2c518d2247b58fea84b5752052098b42fb2af40a",
+      "revision": "dbbefd6e6f86f715ae07abcbdea5dbef4b7aae39",
       "rule_counts": {
         "experimental/rules_wrg11_linux_correlation.json": 2,
-        "experimental/rules_wrg11_windows_generic_correlation.json": 12,
-        "experimental/rules_wrg11_windows_merged_correlation.json": 25,
-        "experimental/rules_wrg11_windows_sysmon_correlation.json": 21,
-        "rules_wrg11_linux.json": 30,
-        "rules_wrg11_windows_generic.json": 111,
-        "rules_wrg11_windows_merged.json": 265,
-        "rules_wrg11_windows_sysmon.json": 169
+        "experimental/rules_wrg11_windows_generic_correlation.json": 11,
+        "experimental/rules_wrg11_windows_merged_correlation.json": 24,
+        "experimental/rules_wrg11_windows_sysmon_correlation.json": 20,
+        "rules_wrg11_linux.json": 34,
+        "rules_wrg11_windows_generic.json": 114,
+        "rules_wrg11_windows_merged.json": 274,
+        "rules_wrg11_windows_sysmon.json": 175
       },
       "status": "current",
       "tools": {
