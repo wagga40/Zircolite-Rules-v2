@@ -2,8 +2,8 @@
   "aggregates": {
     "windows_all": {
       "artifacts": {
-        "provenance/windows_all.json": "780e0ab1eff972aab31ecf782f1773deb42e1252e4016cc5e64edbd6325ec6e3",
-        "rules_windows_all.json": "6d3844b69e1b8f3394e46c1b4531cd1aff8f72eedd37b2b1f221e20a993e0750"
+        "provenance/windows_all.json": "a49834d6fb724e575551978908832be03bca4f4f36d63239e5ce995a2626c4cd",
+        "rules_windows_all.json": "43dba0c89f1fa7001f50d979415fdb85bf3d7d4fd01660172d2118d8d877675c"
       },
       "inputs": {
         "adpack": {
@@ -48,7 +48,7 @@
           },
           "license": "MIT",
           "repository": "huntresslabs/threat-intel",
-          "revision": "26d6787bc08e430548d4a60cf22d23440989c714",
+          "revision": "8b47fa14ac7dc18133c6c430d46fe8cf50d91573",
           "status": "current"
         },
         "joesecurity": {
@@ -134,11 +134,11 @@
         },
         "wrg11": {
           "artifacts": {
-            "rules_wrg11_windows_merged.json": "ceaedc32821e3aab43700859b1b2120718cb7f6061c72861f8a05fca3bbfc9f3"
+            "rules_wrg11_windows_merged.json": "cdd5186e8c6c487b151c18a164de2b188f5b646e1a87e85cfc04112ebd32091b"
           },
           "license": "MIT",
           "repository": "WRG-11/wrg-sigma-rules",
-          "revision": "dbbefd6e6f86f715ae07abcbdea5dbef4b7aae39",
+          "revision": "b87c46f0e0f9122525775ca2c2dcddf98538ad31",
           "status": "current"
         }
       },
@@ -273,15 +273,15 @@
     "huntress": {
       "artifacts": {
         "licenses/huntress.txt": "3d16cc91cd5ccca5cb58593acfdfd35b307dcea130de6147d1b2ad2b238ea991",
-        "provenance/huntress.json": "e6d4911dfe5a292a95afd67c21542c47e1da9be735101fbd9ae24ce654fdfdab",
+        "provenance/huntress.json": "142ef71bbcb8f3b82db2ad7bd8a7f2101e173dc88f6066257f201d9311403764",
         "rules_huntress_windows_generic.json": "9673216769668f92d8364e9a88acd8f7a385debdd608a6297719be08b16d18b8",
         "rules_huntress_windows_merged.json": "8f0a1de0609456df3f91a9b52e81800270aa9982438e17cd1f8d42514a480557",
         "rules_huntress_windows_sysmon.json": "630c6e60c5658f40f573efea5234fc7c3ccb9c88f599b383551576fa46e9a4ac"
       },
-      "last_success": "2026-12-23T07:22:31+00:00",
+      "last_success": "2026-12-29T08:27:19+00:00",
       "license": "MIT",
       "repository": "huntresslabs/threat-intel",
-      "revision": "26d6787bc08e430548d4a60cf22d23440989c714",
+      "revision": "8b47fa14ac7dc18133c6c430d46fe8cf50d91573",
       "rule_counts": {
         "rules_huntress_windows_generic.json": 42,
         "rules_huntress_windows_merged.json": 83,
@@ -559,16 +559,16 @@
         "experimental/rules_wrg11_windows_merged_correlation.json": "f9026afc2cb39dbe0fbc84eafd7393ed7e01e01f446f5d539991cce68734c06f",
         "experimental/rules_wrg11_windows_sysmon_correlation.json": "a8565827ecc9f13fc688f7b3b19268efd46e331022546e7af44170ea9c69931c",
         "licenses/wrg11.txt": "2af072a300d0c32eac227a1649b34221128b2396c2e44f7571716ff45154c5a1",
-        "provenance/wrg11.json": "6bd83ff275f2d412b83143281a6b08b585076f935c5e4f54864ba90fee0bf6ad",
+        "provenance/wrg11.json": "972f0d55e38ffb249dd07d276b795104bfd5dfa9e386f0a6c60f0d81f5aee53c",
         "rules_wrg11_linux.json": "557ee4da9d0ee75375bc4cdfa21f60ea121882232838f8136304c02904beb389",
-        "rules_wrg11_windows_generic.json": "46ccac643f4762a68fea9ab7c345b76145b1916f053c366139e08005ea8bf0a7",
-        "rules_wrg11_windows_merged.json": "ceaedc32821e3aab43700859b1b2120718cb7f6061c72861f8a05fca3bbfc9f3",
-        "rules_wrg11_windows_sysmon.json": "4c4c10f6cfd5630cea5e12b1fcb109142fcd6da5fd8c1f2d36cf4f162b7f73e2"
+        "rules_wrg11_windows_generic.json": "35c5395b13671c40436f0163707b488c1617460113c50e31f120c1446a8e3463",
+        "rules_wrg11_windows_merged.json": "cdd5186e8c6c487b151c18a164de2b188f5b646e1a87e85cfc04112ebd32091b",
+        "rules_wrg11_windows_sysmon.json": "6becf947459626e25bdd0cc2470087ace9d8bb1a93cdf01ccb39ac593418a3a9"
       },
-      "last_success": "2026-12-27T07:23:37+00:00",
+      "last_success": "2026-12-29T08:27:37+00:00",
       "license": "MIT",
       "repository": "WRG-11/wrg-sigma-rules",
-      "revision": "dbbefd6e6f86f715ae07abcbdea5dbef4b7aae39",
+      "revision": "b87c46f0e0f9122525775ca2c2dcddf98538ad31",
       "rule_counts": {
         "experimental/rules_wrg11_linux_correlation.json": 2,
         "experimental/rules_wrg11_windows_generic_correlation.json": 11,

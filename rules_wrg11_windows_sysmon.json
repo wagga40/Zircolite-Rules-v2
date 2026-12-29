@@ -1177,7 +1177,8 @@
     "falsepositives": [
       "Inventory and asset-management agents running systeminfo or Get-ComputerInfo on a schedule from a service context (SCCM and Intune discovery, monitoring collectors)",
       "Helpdesk and onboarding scripts collecting the same output when a ticket is opened",
-      "Administrators checking a host by hand, which the command line alone cannot distinguish from recon -- the parent process and session type carry that signal"
+      "Administrators checking a host by hand, which the command line alone cannot distinguish from recon -- the parent process and session type carry that signal",
+      "Desktop programs that ask wmic for the system drive when they start; Evernote runs `wmic OS GET SystemDrive /VALUE` through cmd.exe, which matches once for each process"
     ],
     "filename": "resources/examples/discovery/template_t1082_system_information_discovery_recon_commands.yml",
     "id": "29633113-b612-50b4-9de8-770aaad349bd",
@@ -1196,7 +1197,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND (CommandLine LIKE '%systeminfo%' ESCAPE '\\' OR CommandLine LIKE '%wmic os get%' ESCAPE '\\' OR CommandLine LIKE '%Get-ComputerInfo%' ESCAPE '\\' OR CommandLine LIKE '%hostname &&%' ESCAPE '\\' OR CommandLine LIKE '%ver && wmic%' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND (CommandLine LIKE '%systeminfo%' ESCAPE '\\' OR CommandLine LIKE '%wmic os get%' ESCAPE '\\' OR CommandLine LIKE '%Get-ComputerInfo%' ESCAPE '\\' OR CommandLine LIKE '%hostname &&%' ESCAPE '\\' OR CommandLine LIKE '%ver && wmic%' ESCAPE '\\')) OR (Image LIKE '%\\\\wmic.exe' ESCAPE '\\' AND (CommandLine LIKE '% computersystem %' ESCAPE '\\' OR CommandLine LIKE '% os get %' ESCAPE '\\' OR CommandLine LIKE '% logicaldisk %' ESCAPE '\\' OR CommandLine LIKE '% csproduct %' ESCAPE '\\' OR CommandLine LIKE '%SecurityCenter2%' ESCAPE '\\'))))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -1303,13 +1304,14 @@
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
     ],
-    "description": "Shared detection for 4 actors with an observed T1490 incident: akira, direwolf, pear, qilin. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 2 single-actor rules with identical logic (their ids are listed under related).",
+    "description": "Shared detection for 4 actors with an observed T1490 incident: akira, direwolf, pear, qilin. The logic is a generic pattern, not the documented tradecraft of these actors, so a hit does not say which actor, if any, is responsible. Merged on 2026-09-30 from 2 single-actor rules with identical logic (their ids are listed under related). The registry command that turns System Restore off was added on 2026-12-27 from the T1490 template of this corpus, not from the reports cited here.",
     "eventid": [
       1
     ],
     "falsepositives": [
       "Authorized backup/DR software or IT administrators clearing old shadow copies as part of scheduled disk-space maintenance",
-      "IT administrators legitimately clearing old shadow-copy storage as part of scheduled disk-space maintenance"
+      "IT administrators legitimately clearing old shadow-copy storage as part of scheduled disk-space maintenance",
+      "Gold-image or VDI build scripts that turn System Restore off on purpose"
     ],
     "filename": "resources/examples/impact/observed_shared_t1490_shadow_copy_or_catalog_deletion.yml",
     "id": "3c7f562d-76c0-5c10-8ddc-d191c28080c7",
@@ -1328,7 +1330,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\vssadmin.exe' ESCAPE '\\' OR Image LIKE '%\\\\wmic.exe' ESCAPE '\\' OR Image LIKE '%\\\\wbadmin.exe' ESCAPE '\\') AND (CommandLine LIKE '%delete shadows%' ESCAPE '\\' OR CommandLine LIKE '%shadowcopy delete%' ESCAPE '\\' OR CommandLine LIKE '%delete catalog%' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((Image LIKE '%\\\\vssadmin.exe' ESCAPE '\\' OR Image LIKE '%\\\\wmic.exe' ESCAPE '\\' OR Image LIKE '%\\\\wbadmin.exe' ESCAPE '\\') AND (CommandLine LIKE '%delete shadows%' ESCAPE '\\' OR CommandLine LIKE '%shadowcopy delete%' ESCAPE '\\' OR CommandLine LIKE '%delete catalog%' ESCAPE '\\')) OR ((Image LIKE '%\\\\reg.exe' ESCAPE '\\' AND (CommandLine LIKE '% add %' ESCAPE '\\' AND CommandLine LIKE '%\\\\SystemRestore%' ESCAPE '\\')) AND (CommandLine LIKE '%DisableSR%' ESCAPE '\\' OR CommandLine LIKE '%DisableConfig%' ESCAPE '\\') AND CommandLine REGEXP '(?i)/d\\s+\"?(0x0*)?1([^A-Za-z0-9_]|$)')))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -1344,7 +1346,7 @@
       "wrg.severity.medium",
       "wrg.tactic.impact"
     ],
-    "title": "Shadow Copy or Backup Catalog Deletion"
+    "title": "Shadow Copy or Backup Catalog Deletion, or System Restore Turned Off"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules (derived from a published vulnerability advisory)",

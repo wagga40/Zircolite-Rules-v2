@@ -418,6 +418,13 @@
     },
     {
       "document": "0",
+      "path": "resources/examples/credential_access/template_t1528_mcp_oauth_authorize_unlisted_redirect.yml",
+      "profile": "sysmon",
+      "reason": "logsource product None is outside this profile",
+      "sha256": "c8e889d7a322f80ee204d51b480b40a717f664ef3871d191f3c61153b65672b7"
+    },
+    {
+      "document": "0",
       "path": "resources/examples/credential_access/template_t1552_001_unsecured_credentials_in_files_kyocera_kmaddrbook.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
@@ -624,7 +631,7 @@
       "path": "resources/examples/execution/observed_iran_nexus_tortoiseshell_t1204_001.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "ae502ddab254bdbfe68fa7b0d7efb0114244ec77e30bf2405b0878451ffd7190"
+      "sha256": "4e034d5c508714fb2c9ca3800a8bd68469eb658f5b11ac347616097da46d691d"
     },
     {
       "document": "0",
@@ -785,7 +792,7 @@
       "path": "resources/examples/execution/template_t1204_001_user_execution_malicious_link_click_follow_through.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "5b77506467a2bb48da7597de75e156f2d7ff23ecb6299cf83d94daed9de419ac"
+      "sha256": "c96543fae161e3c82df18722fb75c0ab2f3c5f635d1090e599547239dbe6ff7f"
     },
     {
       "document": "0",
@@ -813,7 +820,7 @@
       "path": "resources/examples/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "6356c11cd38e2750ab4308c03eb9d4dc4ba4314f4207286ba3d9c5e136657aaa"
+      "sha256": "54f8b05f47a87ea3819b0d315df40e4a10dd9937f18aea4ba602ebb7401f6f14"
     },
     {
       "document": "0",
@@ -960,14 +967,14 @@
       "path": "resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "44ea7775980fad876e226f5e353d8bf07b713c419331aabaab3bae75a221664f"
+      "sha256": "dd643c5819484c14851c4e559c79586f43edee5df2f529b54c5779fbd61cafa5"
     },
     {
       "document": "0",
       "path": "resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "8b747035ea1c33528b63f3ab2d86915c62d8568df75fd8c5c17c02ac357ce8cc"
+      "sha256": "3cfdc0f58fbcd617f166ab7bb610591e9e76ed476ded98e2e03c950cc13040d5"
     },
     {
       "document": "0",
@@ -1079,7 +1086,7 @@
       "path": "resources/examples/initial_access/observed_interlock_t1189.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "b2878677ea3e3eeabd8aef7713ad964883bd81b15a602c048f0703336b5cc4a1"
+      "sha256": "050a8d6c201615009a0dad27186e79698e6999378360cf6087a8e78debabe4ec"
     },
     {
       "document": "0",
@@ -1100,7 +1107,7 @@
       "path": "resources/examples/initial_access/observed_kong_konnect_mcp_indirect_prompt_injection_t1190.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "79c2a74b7c14c63327e8f608a8dcbee4225057f40b071c1e50c101d1d660a0fa"
+      "sha256": "03e3d4d28bc2207a16e88323515e819aa852820870bbf3fb6aae024b3b409249"
     },
     {
       "document": "0",
@@ -1282,7 +1289,7 @@
       "path": "resources/examples/initial_access/template_t1189_drive_by_compromise_legacy_plugin_ua_payload_fetch.yml",
       "profile": "sysmon",
       "reason": "logsource product None is outside this profile",
-      "sha256": "c5d3d5b3f3f8f2010b420b6713ea32db4496c9aa3d58d142305ed152539334de"
+      "sha256": "dde185b097a66a394a3fa7200ada52321cfb203bfd460f1cdd94c9dff9da52de"
     },
     {
       "document": "0",
@@ -2287,6 +2294,13 @@
     },
     {
       "document": "0",
+      "path": "resources/examples/credential_access/template_t1528_mcp_oauth_authorize_unlisted_redirect.yml",
+      "profile": "generic",
+      "reason": "logsource product None is outside this profile",
+      "sha256": "c8e889d7a322f80ee204d51b480b40a717f664ef3871d191f3c61153b65672b7"
+    },
+    {
+      "document": "0",
       "path": "resources/examples/credential_access/template_t1552_001_unsecured_credentials_in_files_kyocera_kmaddrbook.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
@@ -2514,7 +2528,7 @@
       "path": "resources/examples/execution/observed_iran_nexus_tortoiseshell_t1204_001.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "ae502ddab254bdbfe68fa7b0d7efb0114244ec77e30bf2405b0878451ffd7190"
+      "sha256": "4e034d5c508714fb2c9ca3800a8bd68469eb658f5b11ac347616097da46d691d"
     },
     {
       "document": "0",
@@ -2682,7 +2696,7 @@
       "path": "resources/examples/execution/template_t1204_001_user_execution_malicious_link_click_follow_through.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "5b77506467a2bb48da7597de75e156f2d7ff23ecb6299cf83d94daed9de419ac"
+      "sha256": "c96543fae161e3c82df18722fb75c0ab2f3c5f635d1090e599547239dbe6ff7f"
     },
     {
       "document": "0",
@@ -2717,7 +2731,7 @@
       "path": "resources/examples/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "6356c11cd38e2750ab4308c03eb9d4dc4ba4314f4207286ba3d9c5e136657aaa"
+      "sha256": "54f8b05f47a87ea3819b0d315df40e4a10dd9937f18aea4ba602ebb7401f6f14"
     },
     {
       "document": "0",
@@ -3004,14 +3018,14 @@
       "path": "resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "44ea7775980fad876e226f5e353d8bf07b713c419331aabaab3bae75a221664f"
+      "sha256": "dd643c5819484c14851c4e559c79586f43edee5df2f529b54c5779fbd61cafa5"
     },
     {
       "document": "0",
       "path": "resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "8b747035ea1c33528b63f3ab2d86915c62d8568df75fd8c5c17c02ac357ce8cc"
+      "sha256": "3cfdc0f58fbcd617f166ab7bb610591e9e76ed476ded98e2e03c950cc13040d5"
     },
     {
       "document": "0",
@@ -3179,7 +3193,7 @@
       "path": "resources/examples/initial_access/observed_interlock_t1189.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "b2878677ea3e3eeabd8aef7713ad964883bd81b15a602c048f0703336b5cc4a1"
+      "sha256": "050a8d6c201615009a0dad27186e79698e6999378360cf6087a8e78debabe4ec"
     },
     {
       "document": "0",
@@ -3200,7 +3214,7 @@
       "path": "resources/examples/initial_access/observed_kong_konnect_mcp_indirect_prompt_injection_t1190.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "79c2a74b7c14c63327e8f608a8dcbee4225057f40b071c1e50c101d1d660a0fa"
+      "sha256": "03e3d4d28bc2207a16e88323515e819aa852820870bbf3fb6aae024b3b409249"
     },
     {
       "document": "0",
@@ -3403,7 +3417,7 @@
       "path": "resources/examples/initial_access/template_t1189_drive_by_compromise_legacy_plugin_ua_payload_fetch.yml",
       "profile": "generic",
       "reason": "logsource product None is outside this profile",
-      "sha256": "c5d3d5b3f3f8f2010b420b6713ea32db4496c9aa3d58d142305ed152539334de"
+      "sha256": "dde185b097a66a394a3fa7200ada52321cfb203bfd460f1cdd94c9dff9da52de"
     },
     {
       "document": "0",
@@ -4625,6 +4639,13 @@
     },
     {
       "document": "0",
+      "path": "resources/examples/credential_access/template_t1528_mcp_oauth_authorize_unlisted_redirect.yml",
+      "profile": "linux",
+      "reason": "logsource product None is outside this profile",
+      "sha256": "c8e889d7a322f80ee204d51b480b40a717f664ef3871d191f3c61153b65672b7"
+    },
+    {
+      "document": "0",
       "path": "resources/examples/credential_access/template_t1552_001_unsecured_credentials_in_files_kyocera_kmaddrbook.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
@@ -4824,7 +4845,7 @@
       "path": "resources/examples/discovery/template_t1082_system_information_discovery_recon_commands.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "8e64e4af8bc286dbeccf9e9ee64833457e7f55d0249a1cc418ccc42a8314c999"
+      "sha256": "47d5eb91ad90a54e0036f82b729e42c4d65b38bfcf3b3d9371e7bde4b6757a6b"
     },
     {
       "document": "0",
@@ -4950,7 +4971,7 @@
       "path": "resources/examples/execution/observed_iran_nexus_tortoiseshell_t1204_001.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "ae502ddab254bdbfe68fa7b0d7efb0114244ec77e30bf2405b0878451ffd7190"
+      "sha256": "4e034d5c508714fb2c9ca3800a8bd68469eb658f5b11ac347616097da46d691d"
     },
     {
       "document": "0",
@@ -5160,7 +5181,7 @@
       "path": "resources/examples/execution/template_t1204_001_user_execution_malicious_link_click_follow_through.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "5b77506467a2bb48da7597de75e156f2d7ff23ecb6299cf83d94daed9de419ac"
+      "sha256": "c96543fae161e3c82df18722fb75c0ab2f3c5f635d1090e599547239dbe6ff7f"
     },
     {
       "document": "0",
@@ -5209,7 +5230,7 @@
       "path": "resources/examples/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "6356c11cd38e2750ab4308c03eb9d4dc4ba4314f4207286ba3d9c5e136657aaa"
+      "sha256": "54f8b05f47a87ea3819b0d315df40e4a10dd9937f18aea4ba602ebb7401f6f14"
     },
     {
       "document": "0",
@@ -5517,7 +5538,7 @@
       "path": "resources/examples/impact/observed_shared_t1490_shadow_copy_or_catalog_deletion.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "be57414ff13567c643c4469fc616b78f9b11bb5f28a05b665a7166d015629fa3"
+      "sha256": "de547eeb394d31197d0fc5deee8caef44da6509a3740352d37772b3fb7ba76a6"
     },
     {
       "document": "0",
@@ -5552,14 +5573,14 @@
       "path": "resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "44ea7775980fad876e226f5e353d8bf07b713c419331aabaab3bae75a221664f"
+      "sha256": "dd643c5819484c14851c4e559c79586f43edee5df2f529b54c5779fbd61cafa5"
     },
     {
       "document": "0",
       "path": "resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "8b747035ea1c33528b63f3ab2d86915c62d8568df75fd8c5c17c02ac357ce8cc"
+      "sha256": "3cfdc0f58fbcd617f166ab7bb610591e9e76ed476ded98e2e03c950cc13040d5"
     },
     {
       "document": "0",
@@ -5783,7 +5804,7 @@
       "path": "resources/examples/initial_access/observed_interlock_t1189.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "b2878677ea3e3eeabd8aef7713ad964883bd81b15a602c048f0703336b5cc4a1"
+      "sha256": "050a8d6c201615009a0dad27186e79698e6999378360cf6087a8e78debabe4ec"
     },
     {
       "document": "0",
@@ -5804,7 +5825,7 @@
       "path": "resources/examples/initial_access/observed_kong_konnect_mcp_indirect_prompt_injection_t1190.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "79c2a74b7c14c63327e8f608a8dcbee4225057f40b071c1e50c101d1d660a0fa"
+      "sha256": "03e3d4d28bc2207a16e88323515e819aa852820870bbf3fb6aae024b3b409249"
     },
     {
       "document": "0",
@@ -6070,7 +6091,7 @@
       "path": "resources/examples/initial_access/template_t1189_drive_by_compromise_legacy_plugin_ua_payload_fetch.yml",
       "profile": "linux",
       "reason": "logsource product None is outside this profile",
-      "sha256": "c5d3d5b3f3f8f2010b420b6713ea32db4496c9aa3d58d142305ed152539334de"
+      "sha256": "dde185b097a66a394a3fa7200ada52321cfb203bfd460f1cdd94c9dff9da52de"
     },
     {
       "document": "0",
@@ -6803,7 +6824,7 @@
   ],
   "failures": [],
   "ignored": [],
-  "input_documents": 456,
+  "input_documents": 457,
   "official_baseline": {
     "artifacts": {
       "rules_linux.json": "15987ff5b80aaddf84724dd38fdbf8cd9cbff089ba47d8613802d1d31f0a0c0f",
@@ -7625,6 +7646,13 @@
     {
       "adaptations": {},
       "document": "0",
+      "id": "e7af9d2f-d8ab-5260-a707-2d3256c9672a",
+      "path": "resources/examples/credential_access/template_t1528_mcp_oauth_authorize_unlisted_redirect.yml",
+      "sha256": "c8e889d7a322f80ee204d51b480b40a717f664ef3871d191f3c61153b65672b7"
+    },
+    {
+      "adaptations": {},
+      "document": "0",
       "id": "f152dc18-5aa2-5688-8c0f-e1236dd5e7ff",
       "path": "resources/examples/credential_access/template_t1552_001_unsecured_credentials_in_files_kyocera_kmaddrbook.yml",
       "sha256": "c1a2a756dee90bbaad0fbb956f6431e47f4c7ba7a231bcf56233cbd629a215dc"
@@ -7837,7 +7865,7 @@
       "document": "0",
       "id": "29633113-b612-50b4-9de8-770aaad349bd",
       "path": "resources/examples/discovery/template_t1082_system_information_discovery_recon_commands.yml",
-      "sha256": "8e64e4af8bc286dbeccf9e9ee64833457e7f55d0249a1cc418ccc42a8314c999"
+      "sha256": "47d5eb91ad90a54e0036f82b729e42c4d65b38bfcf3b3d9371e7bde4b6757a6b"
     },
     {
       "adaptations": {},
@@ -7998,7 +8026,7 @@
       "document": "0",
       "id": "445f61ce-f2f1-5605-b652-0180148b4a58",
       "path": "resources/examples/execution/observed_iran_nexus_tortoiseshell_t1204_001.yml",
-      "sha256": "ae502ddab254bdbfe68fa7b0d7efb0114244ec77e30bf2405b0878451ffd7190"
+      "sha256": "4e034d5c508714fb2c9ca3800a8bd68469eb658f5b11ac347616097da46d691d"
     },
     {
       "adaptations": {},
@@ -8250,7 +8278,7 @@
       "document": "0",
       "id": "116db48d-ac21-5299-9738-6847a0b1ded1",
       "path": "resources/examples/execution/template_t1204_001_user_execution_malicious_link_click_follow_through.yml",
-      "sha256": "5b77506467a2bb48da7597de75e156f2d7ff23ecb6299cf83d94daed9de419ac"
+      "sha256": "c96543fae161e3c82df18722fb75c0ab2f3c5f635d1090e599547239dbe6ff7f"
     },
     {
       "adaptations": {},
@@ -8306,7 +8334,7 @@
       "document": "0",
       "id": "953ea9e0-18a7-4858-b21f-a4112d0bddb0",
       "path": "resources/examples/exfiltration/observed_openclaw_mcp_header_redirect_leak_t1567.yml",
-      "sha256": "6356c11cd38e2750ab4308c03eb9d4dc4ba4314f4207286ba3d9c5e136657aaa"
+      "sha256": "54f8b05f47a87ea3819b0d315df40e4a10dd9937f18aea4ba602ebb7401f6f14"
     },
     {
       "adaptations": {},
@@ -8628,7 +8656,7 @@
       "document": "0",
       "id": "3c7f562d-76c0-5c10-8ddc-d191c28080c7",
       "path": "resources/examples/impact/observed_shared_t1490_shadow_copy_or_catalog_deletion.yml",
-      "sha256": "be57414ff13567c643c4469fc616b78f9b11bb5f28a05b665a7166d015629fa3"
+      "sha256": "de547eeb394d31197d0fc5deee8caef44da6509a3740352d37772b3fb7ba76a6"
     },
     {
       "adaptations": {},
@@ -8663,14 +8691,14 @@
       "document": "0",
       "id": "f4286f0f-0639-4c83-bd16-62e4a7006c21",
       "path": "resources/examples/impact/observed_vllm_audio_decompression_bomb_t1499.yml",
-      "sha256": "44ea7775980fad876e226f5e353d8bf07b713c419331aabaab3bae75a221664f"
+      "sha256": "dd643c5819484c14851c4e559c79586f43edee5df2f529b54c5779fbd61cafa5"
     },
     {
       "adaptations": {},
       "document": "0",
       "id": "b0de60f7-5dec-495b-913c-1675234a258d",
       "path": "resources/examples/impact/observed_vllm_audio_upload_pre_limit_memory_exhaustion_t1499.yml",
-      "sha256": "8b747035ea1c33528b63f3ab2d86915c62d8568df75fd8c5c17c02ac357ce8cc"
+      "sha256": "3cfdc0f58fbcd617f166ab7bb610591e9e76ed476ded98e2e03c950cc13040d5"
     },
     {
       "adaptations": {},
@@ -8908,7 +8936,7 @@
       "document": "0",
       "id": "44b6e8fa-bc49-59bd-aa51-8ec53c31cfaa",
       "path": "resources/examples/initial_access/observed_interlock_t1189.yml",
-      "sha256": "b2878677ea3e3eeabd8aef7713ad964883bd81b15a602c048f0703336b5cc4a1"
+      "sha256": "050a8d6c201615009a0dad27186e79698e6999378360cf6087a8e78debabe4ec"
     },
     {
       "adaptations": {},
@@ -8929,7 +8957,7 @@
       "document": "0",
       "id": "b209d809-128b-4fa0-a3dd-c677af195f64",
       "path": "resources/examples/initial_access/observed_kong_konnect_mcp_indirect_prompt_injection_t1190.yml",
-      "sha256": "79c2a74b7c14c63327e8f608a8dcbee4225057f40b071c1e50c101d1d660a0fa"
+      "sha256": "03e3d4d28bc2207a16e88323515e819aa852820870bbf3fb6aae024b3b409249"
     },
     {
       "adaptations": {},
@@ -9258,7 +9286,7 @@
       "document": "0",
       "id": "d293170d-5043-5fbe-a080-4351ae3131e0",
       "path": "resources/examples/initial_access/template_t1189_drive_by_compromise_legacy_plugin_ua_payload_fetch.yml",
-      "sha256": "c5d3d5b3f3f8f2010b420b6713ea32db4496c9aa3d58d142305ed152539334de"
+      "sha256": "dde185b097a66a394a3fa7200ada52321cfb203bfd460f1cdd94c9dff9da52de"
     },
     {
       "adaptations": {},
@@ -10039,7 +10067,7 @@
     }
   ],
   "repository": "WRG-11/wrg-sigma-rules",
-  "revision": "dbbefd6e6f86f715ae07abcbdea5dbef4b7aae39",
+  "revision": "b87c46f0e0f9122525775ca2c2dcddf98538ad31",
   "source": "wrg11",
   "status": "validated",
   "tools": {
