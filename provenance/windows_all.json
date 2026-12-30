@@ -46,7 +46,7 @@
       },
       "license": "MIT",
       "repository": "huntresslabs/threat-intel",
-      "revision": "8b47fa14ac7dc18133c6c430d46fe8cf50d91573",
+      "revision": "f4e2443f01b73e3f6cc8056d0d0844f8f716d9b1",
       "status": "current"
     },
     "joesecurity": {
@@ -132,11 +132,11 @@
     },
     "wrg11": {
       "artifacts": {
-        "rules_wrg11_windows_merged.json": "cdd5186e8c6c487b151c18a164de2b188f5b646e1a87e85cfc04112ebd32091b"
+        "rules_wrg11_windows_merged.json": "e5a1d9d3b1c91356961d8d8c19d8dd44c650842995e09d339237f51ac93329e8"
       },
       "license": "MIT",
       "repository": "WRG-11/wrg-sigma-rules",
-      "revision": "b87c46f0e0f9122525775ca2c2dcddf98538ad31",
+      "revision": "706e7980dfc30309cea4286ff0014aadb00dc1b9",
       "status": "current"
     }
   },

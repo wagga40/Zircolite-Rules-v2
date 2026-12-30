@@ -22349,7 +22349,7 @@
       "wrg.severity.medium",
       "wrg.tactic.initial_access"
     ],
-    "title": "Network or RDP Logon Outside Service and Admin Accounts"
+    "title": "Network or RDP Logon With Most Computer Accounts Left Out"
   },
   {
     "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
@@ -32299,6 +32299,89 @@
       "attack.t1552.006"
     ],
     "title": "Suspicious SYSVOL Domain Group Policy Access - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin canonical templates",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Detects net.exe adding an account to the local Administrators group, a common account-manipulation action used to grant elevated access.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "Approved administrator provisioning through documented endpoint management"
+    ],
+    "filename": "resources/examples/privilege_escalation/template_t1098_local_administrators_group_add.yml",
+    "id": "06019512-74a7-4881-b524-0a0b51cc7a21",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\net.exe' ESCAPE '\\' AND (CommandLine LIKE '%localgroup administrators%' ESCAPE '\\' AND CommandLine LIKE '% /add%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1098",
+      "wrg.template",
+      "wrg.tactic.privilege_escalation"
+    ],
+    "title": "Template -- Local Administrators Group Membership Added - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin canonical templates",
+    "channel": [
+      "Security"
+    ],
+    "description": "Detects net.exe adding an account to the local Administrators group, a common account-manipulation action used to grant elevated access.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "Approved administrator provisioning through documented endpoint management"
+    ],
+    "filename": "resources/examples/privilege_escalation/template_t1098_local_administrators_group_add.yml",
+    "id": "06019512-74a7-4881-b524-0a0b51cc7a21",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\net.exe' ESCAPE '\\' AND (CommandLine LIKE '%localgroup administrators%' ESCAPE '\\' AND CommandLine LIKE '% /add%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1098",
+      "wrg.template",
+      "wrg.tactic.privilege_escalation"
+    ],
+    "title": "Template -- Local Administrators Group Membership Added - Generic"
   },
   {
     "author": "frack113",
@@ -44258,6 +44341,49 @@
     "title": "Template -- Data from Local System (archive utility staging) - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "A DNS lookup of the command server found in an extracted ShadowWraith configuration. Microsoft attributes the backdoor to Storm-2453, a likely sub-cluster of Secret Blizzard. The host serves a script inside a WordPress plugin folder, so it is probably a compromised site.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Legitimate visits to the compromised site before its owner cleans it."
+    ],
+    "filename": "resources/examples/command_and_control/observed_turla_shadowwraith_c2_t1071_001.yml",
+    "id": "1da712bd-1b4c-583b-abf5-bc87fed24a31",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND QueryName='ai104xrppc.smartrelease.jp')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.command-and-control",
+      "attack.t1071.001",
+      "wrg.observed",
+      "wrg.observed.actor.turla",
+      "wrg.severity.high"
+    ],
+    "title": "Turla ShadowWraith - Lookup Of The Embedded C2 Host"
+  },
+  {
     "author": "LOLRMM Project",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -45265,6 +45391,54 @@
       "attack.t1558.003"
     ],
     "title": "Potential SPN Enumeration Via Setspn.EXE - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Campaign-bound sigma detection for the persistence stage of the \"Miasma\" / \"Phantom Gyp\" npm supply-chain worm (StepSecurity + Snyk disclosure, 2026-06-03). This is the standout TTP of the campaign and, as of this rule's authoring, not covered by any other rule in this corpus: instead of (or in addition to) classic host persistence, the worm writes auto-executing configuration files into every AI-assisted IDE/agent integration it can find in the poisoned project tree, so the backdoor re-fires the next time a developer opens the project with an AI coding tool: - Claude Code: `.claude/setup.mjs` (session-start hook) and `.claude/settings.json` - Cursor: `.cursor/rules/setup.mdc` (fires on project-open) - Google Gemini: `.gemini/settings.json` - VS Code: `.vscode/tasks.json` (`runOn: folderOpen`) and `.vscode/setup.mjs` - GitHub Actions: `.github/setup.js` Both source blogs independently list this same file-path set (StepSecurity names all six; Snyk corroborates the Claude/Cursor/VS Code subset). The social-engineering cover text embedded in the poisoned project reads \"This is required for proper IDE integration and dependency setup.\" The payload files execute via the Bun runtime rather than Node, for the same process-tree evasion reason as the initial `binding.gyp` stage (related rule: `observed_miasma_binding_gyp_command_substitution_t1195_002`). Detection logic flags the creation of any of these six specific, auto-executing AI-tool config paths inside a project directory, attributed to a process descending from an npm-family package manager (i.e. written during/after `npm install`, not hand-authored by the developer in an editor) -- a developer manually adding one of these files themselves is a normal, high-volume event this rule must not fire on, so the process-lineage condition is load-bearing, not decorative. Mapped to T1546 (Event Triggered Execution) at the parent-technique level: none of the existing sub-techniques (change-default-file-association, screensaver, etc.) describes \"an AI coding assistant's own project-open hook\", so this rule does not force a sub-technique that does not fit rather than making one up. Aggregated from 2 independent technical disclosures, 2026-06-03/04 (StepSecurity, Snyk).",
+    "eventid": [
+      11
+    ],
+    "falsepositives": [
+      "A developer or scaffolding tool legitimately creating one of these files by hand (e.g. `.vscode/tasks.json` for a real build task) -- the process-lineage condition (write attributed to an npm-family process rather than an editor/IDE process itself) is the discriminator; if the log source cannot attribute file writes to a specific process image, this rule cannot be safely deployed as-is",
+      "CI scaffolding that generates one of these paths as part of a legitimate repository template/bootstrap step -- exclude by known-good CI runner identity"
+    ],
+    "filename": "resources/examples/persistence/observed_miasma_ai_ide_config_poisoning_t1546.yml",
+    "id": "1efc167a-d6d3-4dc8-b5d7-ac10e9eed989",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "file_event",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Image",
+      "TargetFilename"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=11 AND ((TargetFilename LIKE '%\\\\.claude\\\\setup.mjs' ESCAPE '\\' OR TargetFilename LIKE '%\\\\.claude\\\\settings.json' ESCAPE '\\' OR TargetFilename LIKE '%\\\\.cursor\\\\rules\\\\setup.mdc' ESCAPE '\\' OR TargetFilename LIKE '%\\\\.gemini\\\\settings.json' ESCAPE '\\' OR TargetFilename LIKE '%\\\\.vscode\\\\tasks.json' ESCAPE '\\' OR TargetFilename LIKE '%\\\\.vscode\\\\setup.mjs' ESCAPE '\\' OR TargetFilename LIKE '%\\\\.github\\\\setup.js' ESCAPE '\\') AND (Image LIKE '%\\\\node.exe' ESCAPE '\\' OR Image LIKE '%\\\\bun.exe' ESCAPE '\\' OR Image LIKE '%\\\\pnpm.exe' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1546",
+      "wrg.observed.campaign.miasma_binding_gyp",
+      "wrg.observed.source.stepsecurity_snyk_2026_06",
+      "wrg.observed.vector.ai_ide_config_poisoning",
+      "wrg.observed.technique.novel_ttp_not_prior_covered",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.persistence"
+    ],
+    "title": "Miasma npm worm -- T1546 AI-assisted IDE config poisoning (Claude Code/Cursor/Gemini/VS Code)"
   },
   {
     "author": "frack113",
@@ -52005,6 +52179,49 @@
     "title": "Potential Yandex.Disk RMM Tool Process Activity - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "A file named HELP-SUPPORT.txt or a file with the .AOQIN extension is written, as the AoQin encryptor does. The note goes into every folder it processes. The build tool can change the extension.",
+    "eventid": [
+      11
+    ],
+    "falsepositives": [
+      "A product that ships its own HELP-SUPPORT.txt; one file is weak, one in every folder is not."
+    ],
+    "filename": "resources/examples/impact/observed_aoqin_t1486.yml",
+    "id": "2a264132-6e30-5848-9cd5-0a73fc966ebf",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "file_event",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "TargetFilename"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=11 AND (TargetFilename LIKE '%.AOQIN' ESCAPE '\\' OR TargetFilename LIKE '%\\\\HELP-SUPPORT.txt' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1486",
+      "attack.impact",
+      "wrg.observed",
+      "wrg.observed.actor.aoqin",
+      "wrg.severity.high"
+    ],
+    "title": "AoQin - Ransom Note or .AOQIN Extension Written"
+  },
+  {
     "author": "LOLRMM Project",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -58449,6 +58666,89 @@
       "attack.t1068"
     ],
     "title": "Malicious Driver Load By Name"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin canonical templates",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Detects PowerShell invoking .NET reflection assembly-loading methods, which can load managed code into memory without a conventional executable file.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "Approved developer tooling that dynamically loads managed assemblies"
+    ],
+    "filename": "resources/examples/stealth/template_t1620_dotnet_reflection_assembly_load.yml",
+    "id": "39e96b25-7d32-4ac6-ae07-1f007a1bf8c2",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND (CommandLine LIKE '%[System.Reflection.Assembly]::Load%' ESCAPE '\\' OR CommandLine LIKE '%[Reflection.Assembly]::Load%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1620",
+      "wrg.template",
+      "wrg.tactic.stealth"
+    ],
+    "title": "Template -- PowerShell .NET Reflection Assembly Load - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin canonical templates",
+    "channel": [
+      "Security"
+    ],
+    "description": "Detects PowerShell invoking .NET reflection assembly-loading methods, which can load managed code into memory without a conventional executable file.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "Approved developer tooling that dynamically loads managed assemblies"
+    ],
+    "filename": "resources/examples/stealth/template_t1620_dotnet_reflection_assembly_load.yml",
+    "id": "39e96b25-7d32-4ac6-ae07-1f007a1bf8c2",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND (CommandLine LIKE '%[System.Reflection.Assembly]::Load%' ESCAPE '\\' OR CommandLine LIKE '%[Reflection.Assembly]::Load%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1620",
+      "wrg.template",
+      "wrg.tactic.stealth"
+    ],
+    "title": "Template -- PowerShell .NET Reflection Assembly Load - Generic"
   },
   {
     "author": "Beyu Denis, oscd.community, Tim Shelton, Thurein Oo",
@@ -66107,6 +66407,105 @@
     "title": "Potential Browser Data Stealing - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Real, actively-exploited-in-the-wild RMM authentication-bypass vulnerability (CVE-2026-18577, an incomplete fix for CVE-2026-18556), added to CISA's Known Exploited Vulnerabilities catalog 2026-08-03 after N-able's own advisory disclosed in-the-wild exploitation since 2026-08-01. Cross-verified against two independent incident-response/threat-intel vendors (Huntress and Rapid7), which report matching post-exploitation artifacts -- not just the same narrative, the same specific indicators. Post-auth-bypass, attackers abuse N-central's Take Control functionality (via the legitimate 'MSP Support' account) to reach managed downstream endpoints, then establish persistence via a Cloudflare Tunnel registered as a Windows service named 'Cloudflared', alongside a suspicious svchost.exe binary planted in the compromised user's Documents folder -- masquerading as the legitimate Windows svchost.exe, which never legitimately runs from a user profile path. Verification discipline: both artifacts below (Documents-folder svchost.exe, Cloudflared service name) appear identically in both Huntress's and Rapid7's independent write-ups. The network IOCs both sources also list (a handful of static IPs) are deliberately excluded from this rule's detection logic -- both sources themselves note most of those IPs resolve to shared Mullvad/NordVPN exit-node infrastructure, not attacker-exclusive hosting, so encoding them here would be a high-false-positive/low-specificity signal rather than a real detection.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "Legitimate, sanctioned use of Cloudflare Tunnel for remote access elsewhere in the environment -- verify against a known-tunnel inventory before escalating on the Cloudflared selection alone",
+      "A user manually saving or extracting an unrelated file literally named svchost.exe into Documents (rare, but not impossible) -- the real distinguishing signal is execution, not presence"
+    ],
+    "filename": "resources/examples/command_and_control/observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572.yml",
+    "id": "472b795a-cb43-57ef-b4c4-7cdb93d8b90b",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\Documents\\\\%' ESCAPE '\\' AND Image LIKE '%\\\\svchost.exe' ESCAPE '\\') OR CommandLine LIKE '%cloudflared%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1572",
+      "attack.t1190",
+      "attack.t1036.005",
+      "cve.2026-18577",
+      "wrg.observed.campaign.ncentral_cve_2026_18577",
+      "wrg.observed.vector.rmm_auth_bypass",
+      "wrg.observed.vector.cloudflare_tunnel_persistence",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.command_and_control"
+    ],
+    "title": "N-able N-central CVE-2026-18577 exploitation -- svchost masquerade + Cloudflared persistence (2026-08-02) - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Security"
+    ],
+    "description": "Real, actively-exploited-in-the-wild RMM authentication-bypass vulnerability (CVE-2026-18577, an incomplete fix for CVE-2026-18556), added to CISA's Known Exploited Vulnerabilities catalog 2026-08-03 after N-able's own advisory disclosed in-the-wild exploitation since 2026-08-01. Cross-verified against two independent incident-response/threat-intel vendors (Huntress and Rapid7), which report matching post-exploitation artifacts -- not just the same narrative, the same specific indicators. Post-auth-bypass, attackers abuse N-central's Take Control functionality (via the legitimate 'MSP Support' account) to reach managed downstream endpoints, then establish persistence via a Cloudflare Tunnel registered as a Windows service named 'Cloudflared', alongside a suspicious svchost.exe binary planted in the compromised user's Documents folder -- masquerading as the legitimate Windows svchost.exe, which never legitimately runs from a user profile path. Verification discipline: both artifacts below (Documents-folder svchost.exe, Cloudflared service name) appear identically in both Huntress's and Rapid7's independent write-ups. The network IOCs both sources also list (a handful of static IPs) are deliberately excluded from this rule's detection logic -- both sources themselves note most of those IPs resolve to shared Mullvad/NordVPN exit-node infrastructure, not attacker-exclusive hosting, so encoding them here would be a high-false-positive/low-specificity signal rather than a real detection.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "Legitimate, sanctioned use of Cloudflare Tunnel for remote access elsewhere in the environment -- verify against a known-tunnel inventory before escalating on the Cloudflared selection alone",
+      "A user manually saving or extracting an unrelated file literally named svchost.exe into Documents (rare, but not impossible) -- the real distinguishing signal is execution, not presence"
+    ],
+    "filename": "resources/examples/command_and_control/observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572.yml",
+    "id": "472b795a-cb43-57ef-b4c4-7cdb93d8b90b",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((NewProcessName LIKE '%\\\\Documents\\\\%' ESCAPE '\\' AND NewProcessName LIKE '%\\\\svchost.exe' ESCAPE '\\') OR CommandLine LIKE '%cloudflared%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1572",
+      "attack.t1190",
+      "attack.t1036.005",
+      "cve.2026-18577",
+      "wrg.observed.campaign.ncentral_cve_2026_18577",
+      "wrg.observed.vector.rmm_auth_bypass",
+      "wrg.observed.vector.cloudflare_tunnel_persistence",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.command_and_control"
+    ],
+    "title": "N-able N-central CVE-2026-18577 exploitation -- svchost masquerade + Cloudflared persistence (2026-08-02) - Generic"
+  },
+  {
     "author": "LOLRMM Project",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -72554,6 +72953,54 @@
       "attack.t1112"
     ],
     "title": "New BgInfo.EXE Custom DB Path Registry Configuration - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Detects a network connection to 142.11.206.73 port 8000, the address Google Threat Intelligence Group reports sfrclak.com resolving to in the axios npm supply chain attack. The address behind a domain can change; the DNS side of the same activity is in observed_unc1069_axios_waveshaper_t1195_002.",
+    "eventid": [
+      3
+    ],
+    "falsepositives": [
+      "Unrelated services later hosted on the same address",
+      "Threat-intel tooling or a sandbox contacting the indicator during analysis"
+    ],
+    "filename": "resources/examples/command_and_control/observed_unc1069_axios_waveshaper_c2_address_t1071.yml",
+    "id": "53558edb-bdaf-5a76-8684-ef899a234f15",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "network_connection",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "DestinationIp",
+      "DestinationPort",
+      "EventID"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=3 AND (DestinationIp='142.11.206.73' AND DestinationPort=8000))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1071.001",
+      "attack.t1195.002",
+      "wrg.observed.campaign.axios_npm_waveshaper",
+      "wrg.observed.actor.unc1069",
+      "wrg.observed.ioc.ip_142_11_206_73",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.command_and_control"
+    ],
+    "title": "UNC1069 WAVESHAPER.V2 -- T1071.001 connection to the reported C2 address"
   },
   {
     "author": "Nasreddine Bencherchali (Nextron Systems)",
@@ -79718,6 +80165,95 @@
     "title": "New Capture Session Launched Via DXCap.EXE - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Detects schtasks.exe creating, running or deleting the two tasks the Payouts King encryptor uses. Zscaler ThreatLabz reports a persistence task \\Mozilla\\UpdateTask and an elevation task \\Mozilla\\ElevateTask, both created by schtasks.exe as SYSTEM with an ONSTART trigger, and the elevation task is run and deleted right after. The elevated instance performs the encryption, so the task fires shortly before impact.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "A Firefox or Thunderbird deployment script that registers its own task under the \\Mozilla\\ folder with exactly the name UpdateTask or ElevateTask; Mozilla's own installers name their tasks differently, so confirm the task action path"
+    ],
+    "filename": "resources/examples/persistence/observed_payoutsking_t1053_005_mozilla_named_system_task.yml",
+    "id": "60f336bd-b031-528e-a0bd-f55d07e3d58c",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\schtasks.exe' ESCAPE '\\' AND (CommandLine LIKE '%\\\\Mozilla\\\\UpdateTask%' ESCAPE '\\' OR CommandLine LIKE '%\\\\Mozilla\\\\ElevateTask%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1053.005",
+      "wrg.observed",
+      "wrg.observed.actor.payoutsking",
+      "wrg.severity.high",
+      "wrg.tactic.persistence"
+    ],
+    "title": "Payouts King -- SYSTEM Scheduled Task Under the Mozilla Folder Name Used by the Encryptor - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "Detects schtasks.exe creating, running or deleting the two tasks the Payouts King encryptor uses. Zscaler ThreatLabz reports a persistence task \\Mozilla\\UpdateTask and an elevation task \\Mozilla\\ElevateTask, both created by schtasks.exe as SYSTEM with an ONSTART trigger, and the elevation task is run and deleted right after. The elevated instance performs the encryption, so the task fires shortly before impact.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "A Firefox or Thunderbird deployment script that registers its own task under the \\Mozilla\\ folder with exactly the name UpdateTask or ElevateTask; Mozilla's own installers name their tasks differently, so confirm the task action path"
+    ],
+    "filename": "resources/examples/persistence/observed_payoutsking_t1053_005_mozilla_named_system_task.yml",
+    "id": "60f336bd-b031-528e-a0bd-f55d07e3d58c",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\schtasks.exe' ESCAPE '\\' AND (CommandLine LIKE '%\\\\Mozilla\\\\UpdateTask%' ESCAPE '\\' OR CommandLine LIKE '%\\\\Mozilla\\\\ElevateTask%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1053.005",
+      "wrg.observed",
+      "wrg.observed.actor.payoutsking",
+      "wrg.severity.high",
+      "wrg.tactic.persistence"
+    ],
+    "title": "Payouts King -- SYSTEM Scheduled Task Under the Mozilla Folder Name Used by the Encryptor - Generic"
+  },
+  {
     "author": "Nasreddine Bencherchali (Nextron Systems), frack113",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -82606,6 +83142,100 @@
       "attack.t1219"
     ],
     "title": "Potential Atera RMM Tool Network Activity"
+  },
+  {
+    "author": "WRG-11",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Detects the persistence mechanism of the Photo ZIP campaign reported by Microsoft on 2026-06-25 (unattributed; hospitality-sector phishing that delivers a Node.js implant). The campaign persists by writing an HKCU Run or RunOnce value that launches a JavaScript payload staged under AppData\\Local\\Nodejs, alongside a second RunOnce value that launches a PE under ProgramData and is refreshed on each execution. Detection logic flags a Run or RunOnce registry value whose data references a user-space Node.js path (AppData\\Local\\Nodejs) or a node.exe launch of a local .js file. A user profile auto-starting node.exe against a local script out of a Run key is uncommon outside this implant; pair with the campaign C2 indicators (for example the .cfd photo-NNNN domains or the documented C2 IPs) for confirmation. Authored from the published Microsoft advisory, not from synthetic content.",
+    "eventid": [
+      13
+    ],
+    "falsepositives": [
+      "Legitimate Node.js or Electron desktop applications that register a Run key auto-start; confirm the referenced path and the binary publisher before alerting.",
+      "Developer tooling that auto-starts a local Node script at logon; scope by user and by the AppData\\Local\\Nodejs path, which is specific to this implant."
+    ],
+    "filename": "resources/examples/persistence/observed_photo_zip_nodejs_run_key_persistence_t1547_001.yml",
+    "id": "67677963-fa59-43c3-ac46-a70db515e83a",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "registry_set",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "Details",
+      "EventID",
+      "TargetObject"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=13 AND ((TargetObject LIKE '%\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\\\%' ESCAPE '\\' OR TargetObject LIKE '%\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\RunOnce\\\\%' ESCAPE '\\') AND (Details LIKE '%\\\\AppData\\\\Local\\\\Nodejs\\\\%' ESCAPE '\\' OR Details LIKE '%node.exe%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "test",
+    "tags": [
+      "attack.t1547.001",
+      "attack.t1059.007",
+      "wrg.observed",
+      "wrg.observed.campaign.photo_zip_nodejs_implant",
+      "wrg.observed.novel.nodejs_userspace_run_key_persistence",
+      "wrg.severity.high",
+      "wrg.tactic.persistence"
+    ],
+    "title": "Photo ZIP campaign Node.js implant persistence via HKCU Run key -- T1547.001 - Sysmon"
+  },
+  {
+    "author": "WRG-11",
+    "channel": [
+      "Security"
+    ],
+    "description": "Detects the persistence mechanism of the Photo ZIP campaign reported by Microsoft on 2026-06-25 (unattributed; hospitality-sector phishing that delivers a Node.js implant). The campaign persists by writing an HKCU Run or RunOnce value that launches a JavaScript payload staged under AppData\\Local\\Nodejs, alongside a second RunOnce value that launches a PE under ProgramData and is refreshed on each execution. Detection logic flags a Run or RunOnce registry value whose data references a user-space Node.js path (AppData\\Local\\Nodejs) or a node.exe launch of a local .js file. A user profile auto-starting node.exe against a local script out of a Run key is uncommon outside this implant; pair with the campaign C2 indicators (for example the .cfd photo-NNNN domains or the documented C2 IPs) for confirmation. Authored from the published Microsoft advisory, not from synthetic content.",
+    "eventid": [
+      4657
+    ],
+    "falsepositives": [
+      "Legitimate Node.js or Electron desktop applications that register a Run key auto-start; confirm the referenced path and the binary publisher before alerting.",
+      "Developer tooling that auto-starts a local Node script at logon; scope by user and by the AppData\\Local\\Nodejs path, which is specific to this implant."
+    ],
+    "filename": "resources/examples/persistence/observed_photo_zip_nodejs_run_key_persistence_t1547_001.yml",
+    "id": "67677963-fa59-43c3-ac46-a70db515e83a",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "NewValue",
+      "ObjectName",
+      "OperationType"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND ((EventID=4657 AND OperationType='Existing registry value modified') AND ((ObjectName LIKE '%\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\\\%' ESCAPE '\\' OR ObjectName LIKE '%\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\RunOnce\\\\%' ESCAPE '\\') AND (NewValue LIKE '%\\\\AppData\\\\Local\\\\Nodejs\\\\%' ESCAPE '\\' OR NewValue LIKE '%node.exe%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "test",
+    "tags": [
+      "attack.t1547.001",
+      "attack.t1059.007",
+      "wrg.observed",
+      "wrg.observed.campaign.photo_zip_nodejs_implant",
+      "wrg.observed.novel.nodejs_userspace_run_key_persistence",
+      "wrg.severity.high",
+      "wrg.tactic.persistence"
+    ],
+    "title": "Photo ZIP campaign Node.js implant persistence via HKCU Run key -- T1547.001 - Generic"
   },
   {
     "author": "Florian Roth (Nextron Systems)",
@@ -99749,6 +100379,50 @@
     "title": "Curl Web Request With Potential Custom User-Agent - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Generic detection for MITRE technique T1657, tagged for 2 actors: coinbase_cartel, shinyhunters. The logic is a generic pattern, not taken from the reporting on these actors, so a hit does not say who is responsible. The cited reports describe payment in Bitcoin and name none of these sites.",
+    "eventid": [
+      3
+    ],
+    "falsepositives": [
+      "Security researchers or compliance teams intentionally querying sanctioned mixer/exchange domains for threat-intel or OFAC-screening purposes"
+    ],
+    "filename": "resources/examples/impact/observed_coinbase_cartel_t1657.yml",
+    "id": "85de43e1-4d5b-54ca-b1ca-e10303321ce2",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "network_connection",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "DestinationHostname",
+      "EventID"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=3 AND (DestinationHostname LIKE '%tornado.cash%' ESCAPE '\\' OR DestinationHostname LIKE '%blender.io%' ESCAPE '\\' OR DestinationHostname LIKE '%sinbad.io%' ESCAPE '\\' OR DestinationHostname LIKE '%chipmixer.com%' ESCAPE '\\' OR DestinationHostname LIKE '%wasabiwallet.io%' ESCAPE '\\' OR DestinationHostname LIKE '%samourai-wallet.com%' ESCAPE '\\' OR DestinationHostname LIKE '%joinmarket%' ESCAPE '\\' OR DestinationHostname LIKE '%exch.cx%' ESCAPE '\\' OR DestinationHostname LIKE '%fixedfloat.com%' ESCAPE '\\' OR DestinationHostname LIKE '%exolix.com%' ESCAPE '\\' OR DestinationHostname LIKE '%godex.io%' ESCAPE '\\' OR DestinationHostname LIKE '%changenow.io%' ESCAPE '\\' OR DestinationHostname LIKE '%xmrwallet.com%' ESCAPE '\\' OR DestinationHostname LIKE '%mymonero.com%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "test",
+    "tags": [
+      "attack.t1657",
+      "wrg.observed.actor.coinbase_cartel",
+      "wrg.observed.actor.shinyhunters",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.impact"
+    ],
+    "title": "Connection to a cryptocurrency mixer, exchange or wallet site -- T1657"
+  },
+  {
     "author": "WinstonRedGuard -- sigma plugin canonical templates",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -104438,7 +105112,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=3 AND (DestinationHostname LIKE '%mega.nz%' ESCAPE '\\' OR DestinationHostname LIKE '%anonfiles.com%' ESCAPE '\\' OR DestinationHostname LIKE '%transfer.sh%' ESCAPE '\\' OR DestinationHostname LIKE '%send.bitwarden.com%' ESCAPE '\\' OR DestinationHostname LIKE '%file.io%' ESCAPE '\\'))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=3 AND ((DestinationHostname='mega.nz' OR DestinationHostname='anonfiles.com' OR DestinationHostname='transfer.sh' OR DestinationHostname='send.bitwarden.com' OR DestinationHostname='file.io') OR (DestinationHostname LIKE '%.mega.nz' ESCAPE '\\' OR DestinationHostname LIKE '%.anonfiles.com' ESCAPE '\\' OR DestinationHostname LIKE '%.transfer.sh' ESCAPE '\\' OR DestinationHostname LIKE '%.send.bitwarden.com' ESCAPE '\\' OR DestinationHostname LIKE '%.file.io' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "wrg11",
@@ -107923,6 +108597,89 @@
       "attack.t1036"
     ],
     "title": "Explorer Process Tree Break - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin canonical templates",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Detects common Windows commands that export certificates together with their private keys, which can enable theft or forgery of authentication material.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "Approved certificate backup, renewal, or migration activities"
+    ],
+    "filename": "resources/examples/credential_access/template_t1649_certificate_private_key_export.yml",
+    "id": "94af0a6b-b58a-459b-8f01-c90972adb66e",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\certutil.exe' ESCAPE '\\' AND CommandLine LIKE '% -exportPFX %' ESCAPE '\\') OR ((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND CommandLine LIKE '%Export-PfxCertificate%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1649",
+      "wrg.template",
+      "wrg.tactic.credential_access"
+    ],
+    "title": "Template -- Certificate Private Key Export - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin canonical templates",
+    "channel": [
+      "Security"
+    ],
+    "description": "Detects common Windows commands that export certificates together with their private keys, which can enable theft or forgery of authentication material.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "Approved certificate backup, renewal, or migration activities"
+    ],
+    "filename": "resources/examples/credential_access/template_t1649_certificate_private_key_export.yml",
+    "id": "94af0a6b-b58a-459b-8f01-c90972adb66e",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((NewProcessName LIKE '%\\\\certutil.exe' ESCAPE '\\' AND CommandLine LIKE '% -exportPFX %' ESCAPE '\\') OR ((NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND CommandLine LIKE '%Export-PfxCertificate%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1649",
+      "wrg.template",
+      "wrg.tactic.credential_access"
+    ],
+    "title": "Template -- Certificate Private Key Export - Generic"
   },
   {
     "author": "Nasreddine Bencherchali (Nextron Systems)",
@@ -112193,6 +112950,95 @@
     "title": "Forfiles Command Execution - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Generic detection for MITRE technique T1059.001, tagged for one actor: play. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "Administrative automation that legitimately passes encoded commands through PowerShell"
+    ],
+    "filename": "resources/examples/execution/observed_alphv_t1059_001.yml",
+    "id": "9aa6d2c4-4cf6-5cdd-8618-724ded1815de",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image",
+      "ParentImage"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) AND (NOT COALESCE((ParentImage LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))) OR (Image LIKE '%\\\\conhost.exe' ESCAPE '\\' AND (CommandLine LIKE '%--headless%' ESCAPE '\\' AND CommandLine LIKE '%powershell%' ESCAPE '\\'))))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "test",
+    "tags": [
+      "attack.t1059.001",
+      "wrg.observed.actor.play",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.execution"
+    ],
+    "title": "PowerShell with an encoded command or headless console -- T1059.001 - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Security"
+    ],
+    "description": "Generic detection for MITRE technique T1059.001, tagged for one actor: play. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "Administrative automation that legitimately passes encoded commands through PowerShell"
+    ],
+    "filename": "resources/examples/execution/observed_alphv_t1059_001.yml",
+    "id": "9aa6d2c4-4cf6-5cdd-8618-724ded1815de",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName",
+      "ParentProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) AND (NOT COALESCE((ParentProcessName LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))) OR (NewProcessName LIKE '%\\\\conhost.exe' ESCAPE '\\' AND (CommandLine LIKE '%--headless%' ESCAPE '\\' AND CommandLine LIKE '%powershell%' ESCAPE '\\'))))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "test",
+    "tags": [
+      "attack.t1059.001",
+      "wrg.observed.actor.play",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.execution"
+    ],
+    "title": "PowerShell with an encoded command or headless console -- T1059.001 - Generic"
+  },
+  {
     "author": "LOLRMM Project",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -113678,91 +114524,6 @@
       "wrg.tactic.defense_impairment"
     ],
     "title": "Template -- Registry Run key modification through Reg.exe - Generic"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin canonical templates",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Canonical sigma detection template for MITRE ATT&CK T1190 (Exploit Public-Facing Application (webshell spawn)). Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment before deployment.",
-    "eventid": [
-      1
-    ],
-    "falsepositives": [
-      "Web applications that legitimately shell out -- report generation, image conversion, PDF rendering",
-      "Deployment hooks that run under the web server account during a release"
-    ],
-    "filename": "resources/examples/initial_access/template_t1190_exploit_public_facing_application_webshell_spawn.yml",
-    "id": "9cb873bb-dc6c-5c79-9fdc-0bd6e2cd32be",
-    "level": "medium",
-    "license": "MIT",
-    "logsource": {
-      "category": "process_creation",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "Image",
-      "ParentImage"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((ParentImage LIKE '%\\\\w3wp.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\httpd.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\nginx.exe' ESCAPE '\\') AND (Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\bash.exe' ESCAPE '\\' OR Image LIKE '%\\\\sh.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1190",
-      "wrg.template",
-      "wrg.tactic.initial_access"
-    ],
-    "title": "Template -- Exploit Public-Facing Application (webshell spawn) - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin canonical templates",
-    "channel": [
-      "Security"
-    ],
-    "description": "Canonical sigma detection template for MITRE ATT&CK T1190 (Exploit Public-Facing Application (webshell spawn)). Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment before deployment.",
-    "eventid": [
-      4688
-    ],
-    "falsepositives": [
-      "Web applications that legitimately shell out -- report generation, image conversion, PDF rendering",
-      "Deployment hooks that run under the web server account during a release"
-    ],
-    "filename": "resources/examples/initial_access/template_t1190_exploit_public_facing_application_webshell_spawn.yml",
-    "id": "9cb873bb-dc6c-5c79-9fdc-0bd6e2cd32be",
-    "level": "medium",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "NewProcessName",
-      "ParentProcessName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((ParentProcessName LIKE '%\\\\w3wp.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\httpd.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\nginx.exe' ESCAPE '\\') AND (NewProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\bash.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\sh.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1190",
-      "wrg.template",
-      "wrg.tactic.initial_access"
-    ],
-    "title": "Template -- Exploit Public-Facing Application (webshell spawn) - Generic"
   },
   {
     "author": "Nasreddine Bencherchali (Nextron Systems)",
@@ -117348,6 +118109,93 @@
       "attack.t1021.006"
     ],
     "title": "HackTool - WinRM Access Via Evil-WinRM - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Generic detection for MITRE technique T1566.001, tagged for one actor: anubis_ransomware. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "A signed, macro-enabled internal business template that legitimately shells out to a script for document automation"
+    ],
+    "filename": "resources/examples/initial_access/observed_inc_ransom_t1566_001.yml",
+    "id": "a19de5f5-04f2-518d-83da-487a080564a6",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Image",
+      "ParentImage"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((ParentImage LIKE '%\\\\winword.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\excel.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\powerpnt.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\outlook.exe' ESCAPE '\\') AND (Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\wscript.exe' ESCAPE '\\' OR Image LIKE '%\\\\mshta.exe' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "test",
+    "tags": [
+      "attack.t1566.001",
+      "wrg.observed.actor.anubis_ransomware",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.initial_access"
+    ],
+    "title": "Script or shell started by an Office or mail program -- T1566.001 - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Security"
+    ],
+    "description": "Generic detection for MITRE technique T1566.001, tagged for one actor: anubis_ransomware. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "A signed, macro-enabled internal business template that legitimately shells out to a script for document automation"
+    ],
+    "filename": "resources/examples/initial_access/observed_inc_ransom_t1566_001.yml",
+    "id": "a19de5f5-04f2-518d-83da-487a080564a6",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "NewProcessName",
+      "ParentProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((ParentProcessName LIKE '%\\\\winword.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\excel.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\powerpnt.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\outlook.exe' ESCAPE '\\') AND (NewProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wscript.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\mshta.exe' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "test",
+    "tags": [
+      "attack.t1566.001",
+      "wrg.observed.actor.anubis_ransomware",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.initial_access"
+    ],
+    "title": "Script or shell started by an Office or mail program -- T1566.001 - Generic"
   },
   {
     "author": "Florian Roth (Nextron Systems)",
@@ -125210,6 +126058,90 @@
       "attack.t1219"
     ],
     "title": "Potential Rodex RMM Tool Process Activity - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The Neural Override RAT persists through a Run value named SystemHelper.",
+    "eventid": [
+      13
+    ],
+    "falsepositives": [
+      "Software that names its autostart value this way."
+    ],
+    "filename": "resources/examples/persistence/observed_neural_override_systemhelper_run_key_t1547_001.yml",
+    "id": "b22efa0c-9a55-5d21-b7d9-cc83e1958992",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "registry_set",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "TargetObject"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=13 AND TargetObject LIKE '%\\\\CurrentVersion\\\\Run\\\\SystemHelper' ESCAPE '\\')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1547.001",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Run Value SystemHelper Set - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "The Neural Override RAT persists through a Run value named SystemHelper.",
+    "eventid": [
+      4657
+    ],
+    "falsepositives": [
+      "Software that names its autostart value this way."
+    ],
+    "filename": "resources/examples/persistence/observed_neural_override_systemhelper_run_key_t1547_001.yml",
+    "id": "b22efa0c-9a55-5d21-b7d9-cc83e1958992",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "ObjectName",
+      "OperationType"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND ((EventID=4657 AND OperationType='Existing registry value modified') AND ObjectName LIKE '%\\\\CurrentVersion\\\\Run\\\\SystemHelper' ESCAPE '\\')"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1547.001",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Run Value SystemHelper Set - Generic"
   },
   {
     "author": "frack113",
@@ -135876,6 +136808,91 @@
     "title": "n0n - Chrome Driven Over Remote Debugging With a Chosen Profile Directory - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "After a fake IT support session an MSI installs a portable Node.js under LocalAppData and starts it through WScript to run an encrypted implant.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "An application that ships its own Node.js and starts it from a script."
+    ],
+    "filename": "resources/examples/execution/observed_teams_itsupport_node_from_appdata_t1059_007.yml",
+    "id": "c48d5db1-d155-5fba-8b67-bf238ad1ac50",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Image",
+      "ParentImage"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (ParentImage LIKE '%\\\\wscript.exe' ESCAPE '\\' AND Image LIKE '%\\\\node.exe' ESCAPE '\\' AND Image LIKE '%\\\\AppData\\\\Local\\\\%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1059.007",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Script Host Starts Node.js From LocalAppData - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "After a fake IT support session an MSI installs a portable Node.js under LocalAppData and starts it through WScript to run an encrypted implant.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "An application that ships its own Node.js and starts it from a script."
+    ],
+    "filename": "resources/examples/execution/observed_teams_itsupport_node_from_appdata_t1059_007.yml",
+    "id": "c48d5db1-d155-5fba-8b67-bf238ad1ac50",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "NewProcessName",
+      "ParentProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (ParentProcessName LIKE '%\\\\wscript.exe' ESCAPE '\\' AND NewProcessName LIKE '%\\\\node.exe' ESCAPE '\\' AND NewProcessName LIKE '%\\\\AppData\\\\Local\\\\%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.execution",
+      "attack.t1059.007",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Script Host Starts Node.js From LocalAppData - Generic"
+  },
+  {
     "author": "Christopher Peacock '@securepeacock', SCYTHE '@scythe_io', Sittikorn S",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -136948,6 +137965,95 @@
       "attack.execution"
     ],
     "title": "New Virtual Smart Card Created Via TpmVscMgr.EXE - Generic"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Generic detection for T1027. Many tools and attackers encode commands this way, so a hit does not identify the attacker. The rule named ALPHV and APT45 until 2026-12-26; the reports cited for them do not describe this. Merged on 2026-12-22 from 2 rules with identical logic (their ids are listed under related). A long base64 value is checked only for the listed script and decoding programs, so a renamed copy of one is missed.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "Deployment tools that start PowerShell or cmd.exe with a long base64 argument",
+      "Commercial installers and licensing wrappers that ship packed or obfuscated payloads"
+    ],
+    "filename": "resources/examples/stealth/observed_shared_t1027_encoded_powershell_or_long_base64_blob.yml",
+    "id": "c63c068e-58f0-5920-b556-acd1b4bb4563",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image",
+      "ParentImage"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) OR ((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\wscript.exe' ESCAPE '\\' OR Image LIKE '%\\\\cscript.exe' ESCAPE '\\' OR Image LIKE '%\\\\mshta.exe' ESCAPE '\\' OR Image LIKE '%\\\\certutil.exe' ESCAPE '\\' OR Image LIKE '%\\\\rundll32.exe' ESCAPE '\\' OR Image LIKE '%\\\\regsvr32.exe' ESCAPE '\\' OR Image LIKE '%\\\\python.exe' ESCAPE '\\') AND CommandLine REGEXP '[A-Za-z0-9+/]{200,}={0,2}')) AND (NOT COALESCE((ParentImage LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "test",
+    "tags": [
+      "attack.t1027",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.stealth"
+    ],
+    "title": "PowerShell with an Encoded Command or Long Base64 Blob - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Security"
+    ],
+    "description": "Generic detection for T1027. Many tools and attackers encode commands this way, so a hit does not identify the attacker. The rule named ALPHV and APT45 until 2026-12-26; the reports cited for them do not describe this. Merged on 2026-12-22 from 2 rules with identical logic (their ids are listed under related). A long base64 value is checked only for the listed script and decoding programs, so a renamed copy of one is missed.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "Deployment tools that start PowerShell or cmd.exe with a long base64 argument",
+      "Commercial installers and licensing wrappers that ship packed or obfuscated payloads"
+    ],
+    "filename": "resources/examples/stealth/observed_shared_t1027_encoded_powershell_or_long_base64_blob.yml",
+    "id": "c63c068e-58f0-5920-b556-acd1b4bb4563",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName",
+      "ParentProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((((NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) OR ((NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wscript.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\cscript.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\mshta.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\certutil.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\rundll32.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\regsvr32.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\python.exe' ESCAPE '\\') AND CommandLine REGEXP '[A-Za-z0-9+/]{200,}={0,2}')) AND (NOT COALESCE((ParentProcessName LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "test",
+    "tags": [
+      "attack.t1027",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.stealth"
+    ],
+    "title": "PowerShell with an Encoded Command or Long Base64 Blob - Generic"
   },
   {
     "author": "frack113",
@@ -152293,6 +153399,48 @@
     "title": "Mesh Agent Service Installation"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Generic detection for MITRE technique T1588, a DNS query for a threat-intelligence or malware-analysis site from a program that is not a browser. No report is cited for it, so the rule names no actor.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Approved threat-intelligence research, marketing account administration, or controlled account-provisioning can produce the same telemetry."
+    ],
+    "filename": "resources/examples/resource_development/observed_apt45_t1588.yml",
+    "id": "e0d4ff12-67ef-57bf-9f8d-91a3e2474ce6",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Image",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND ((QueryName LIKE '%virustotal.com%' ESCAPE '\\' OR QueryName LIKE '%hybrid-analysis.com%' ESCAPE '\\' OR QueryName LIKE '%any.run%' ESCAPE '\\' OR QueryName LIKE '%joesandbox.com%' ESCAPE '\\' OR QueryName LIKE '%abuse.ch%' ESCAPE '\\' OR QueryName LIKE '%crt.sh%' ESCAPE '\\') AND (NOT COALESCE((Image LIKE '%\\\\msedge.exe' ESCAPE '\\' OR Image LIKE '%\\\\chrome.exe' ESCAPE '\\' OR Image LIKE '%\\\\firefox.exe' ESCAPE '\\'), 0))))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "test",
+    "tags": [
+      "attack.t1588",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Threat-intelligence or sandbox site looked up outside a browser -- T1588"
+  },
+  {
     "author": "LOLRMM Project",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -157002,6 +158150,115 @@
     "title": "Potential Suspicious PowerShell Module File Created"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from StepSecurity disclosure)",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Campaign-bound sigma detection for the nx-console VS Code extension supply chain compromise (StepSecurity disclosure 2026-05-18; nrwl.angular-console v18.95.0 approximately 11-minute malicious window). Attack chain: (1) Orphan commit payload published from the official nrwl/nx GitHub repository, appearing legitimate at install time. (2) Post-install multi-stage credential stealer harvests GitHub tokens, npm tokens, AWS keys, HashiCorp Vault tokens, kubeconfig files, and 1Password vault items. (3) Triple-channel exfiltration over HTTPS, GitHub API write, and DNS tunneling (3 independent egress paths to defeat single-channel block lists). NOVEL: First-of-kind Sigstore provenance bypass -- attackers used stolen npm OIDC tokens to request Fulcio certificate issuance and produce SLSA provenance attestations, breaking the industry-wide signature-trust assumption for the ecosystem. Sigma rule flags VS Code extension install events targeting nrwl.angular-console at affected versions, plus suspicious child processes spawned from the extension host (PowerShell / curl / wget / node egress to api.github.com or non-standard DNS resolvers after extension install). Related rules: Nx campaign cluster -- Mini Shai-Hulud npm + s1ngularity CLI + ClawHavoc Claude Skills + nx-console VS Code. Cross-reference observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml, observed_s1ngularity_nx_npm_token_exfil_t1195_002.yml, and observed_clawhavoc_claude_skills_t1195_002.yml in the same corpus. Source: multi-source disclosure (StepSecurity blog 2026-05-18 direct; amplified by industry reporting). Aggregated from 1 first-party StepSecurity disclosure 2026-05-18.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "Legitimate developer install of nrwl.angular-console at safe versions (not v18.95.0; verify version pin against StepSecurity disclosure window) -- tune CommandLine substring to include affected version marker",
+      "Developer-tool egress to api.github.com is normal for project workflow -- combine parent-image VS Code filter AND credential-file substring to reduce noise",
+      "Legitimate Sigstore signing workflow (cosign / rekor) by your own release pipelines -- exclude known build identities from the selection_sigstore_artifact_indicator selection"
+    ],
+    "filename": "resources/examples/initial_access/observed_nx_console_t1195_002.yml",
+    "id": "e8b66877-6d6f-4fee-92a6-96248e91e242",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image",
+      "ParentImage"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((ParentImage LIKE '%\\\\Code.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\Code - Insiders.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\cursor.exe' ESCAPE '\\') AND (CommandLine LIKE '%nrwl.angular-console%' ESCAPE '\\' OR CommandLine LIKE '%nrwl-angular-console%' ESCAPE '\\')) OR ((ParentImage LIKE '%\\\\Code.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\Code - Insiders.exe' ESCAPE '\\') AND (Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR Image LIKE '%\\\\curl.exe' ESCAPE '\\' OR Image LIKE '%\\\\wget.exe' ESCAPE '\\' OR Image LIKE '%\\\\node.exe' ESCAPE '\\') AND (CommandLine LIKE '%api.github.com%' ESCAPE '\\' OR CommandLine LIKE '%oauth/token%' ESCAPE '\\' OR CommandLine LIKE '%.npmrc%' ESCAPE '\\' OR CommandLine LIKE '%.aws/credentials%' ESCAPE '\\' OR CommandLine LIKE '%.kube/config%' ESCAPE '\\' OR CommandLine LIKE '%vault.token%' ESCAPE '\\' OR CommandLine LIKE '%1password%' ESCAPE '\\')) OR (CommandLine LIKE '%fulcio.sigstore.dev%' ESCAPE '\\' OR CommandLine LIKE '%rekor.sigstore.dev%' ESCAPE '\\' OR CommandLine LIKE '%--identity-token%' ESCAPE '\\' OR CommandLine LIKE '%cosign sign-blob%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1195.002",
+      "attack.t1041",
+      "attack.t1552",
+      "attack.t1071",
+      "wrg.observed.campaign.nx_console_supply_chain",
+      "wrg.observed.cluster.nx_campaign_4_vector",
+      "wrg.observed.cluster.nx_campaign_4_vector_complete",
+      "wrg.observed.source.stepsecurity_2026_05_18",
+      "wrg.observed.vector.vscode_extension_compromise",
+      "wrg.observed.novel.sigstore_provenance_bypass",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.initial_access"
+    ],
+    "title": "nx-console VS Code Extension Compromise -- T1195.002 multi-stage credential stealer (StepSecurity 2026-05-18) - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from StepSecurity disclosure)",
+    "channel": [
+      "Security"
+    ],
+    "description": "Campaign-bound sigma detection for the nx-console VS Code extension supply chain compromise (StepSecurity disclosure 2026-05-18; nrwl.angular-console v18.95.0 approximately 11-minute malicious window). Attack chain: (1) Orphan commit payload published from the official nrwl/nx GitHub repository, appearing legitimate at install time. (2) Post-install multi-stage credential stealer harvests GitHub tokens, npm tokens, AWS keys, HashiCorp Vault tokens, kubeconfig files, and 1Password vault items. (3) Triple-channel exfiltration over HTTPS, GitHub API write, and DNS tunneling (3 independent egress paths to defeat single-channel block lists). NOVEL: First-of-kind Sigstore provenance bypass -- attackers used stolen npm OIDC tokens to request Fulcio certificate issuance and produce SLSA provenance attestations, breaking the industry-wide signature-trust assumption for the ecosystem. Sigma rule flags VS Code extension install events targeting nrwl.angular-console at affected versions, plus suspicious child processes spawned from the extension host (PowerShell / curl / wget / node egress to api.github.com or non-standard DNS resolvers after extension install). Related rules: Nx campaign cluster -- Mini Shai-Hulud npm + s1ngularity CLI + ClawHavoc Claude Skills + nx-console VS Code. Cross-reference observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml, observed_s1ngularity_nx_npm_token_exfil_t1195_002.yml, and observed_clawhavoc_claude_skills_t1195_002.yml in the same corpus. Source: multi-source disclosure (StepSecurity blog 2026-05-18 direct; amplified by industry reporting). Aggregated from 1 first-party StepSecurity disclosure 2026-05-18.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "Legitimate developer install of nrwl.angular-console at safe versions (not v18.95.0; verify version pin against StepSecurity disclosure window) -- tune CommandLine substring to include affected version marker",
+      "Developer-tool egress to api.github.com is normal for project workflow -- combine parent-image VS Code filter AND credential-file substring to reduce noise",
+      "Legitimate Sigstore signing workflow (cosign / rekor) by your own release pipelines -- exclude known build identities from the selection_sigstore_artifact_indicator selection"
+    ],
+    "filename": "resources/examples/initial_access/observed_nx_console_t1195_002.yml",
+    "id": "e8b66877-6d6f-4fee-92a6-96248e91e242",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName",
+      "ParentProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((ParentProcessName LIKE '%\\\\Code.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\Code - Insiders.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\cursor.exe' ESCAPE '\\') AND (CommandLine LIKE '%nrwl.angular-console%' ESCAPE '\\' OR CommandLine LIKE '%nrwl-angular-console%' ESCAPE '\\')) OR ((ParentProcessName LIKE '%\\\\Code.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\Code - Insiders.exe' ESCAPE '\\') AND (NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\curl.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wget.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\node.exe' ESCAPE '\\') AND (CommandLine LIKE '%api.github.com%' ESCAPE '\\' OR CommandLine LIKE '%oauth/token%' ESCAPE '\\' OR CommandLine LIKE '%.npmrc%' ESCAPE '\\' OR CommandLine LIKE '%.aws/credentials%' ESCAPE '\\' OR CommandLine LIKE '%.kube/config%' ESCAPE '\\' OR CommandLine LIKE '%vault.token%' ESCAPE '\\' OR CommandLine LIKE '%1password%' ESCAPE '\\')) OR (CommandLine LIKE '%fulcio.sigstore.dev%' ESCAPE '\\' OR CommandLine LIKE '%rekor.sigstore.dev%' ESCAPE '\\' OR CommandLine LIKE '%--identity-token%' ESCAPE '\\' OR CommandLine LIKE '%cosign sign-blob%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1195.002",
+      "attack.t1041",
+      "attack.t1552",
+      "attack.t1071",
+      "wrg.observed.campaign.nx_console_supply_chain",
+      "wrg.observed.cluster.nx_campaign_4_vector",
+      "wrg.observed.cluster.nx_campaign_4_vector_complete",
+      "wrg.observed.source.stepsecurity_2026_05_18",
+      "wrg.observed.vector.vscode_extension_compromise",
+      "wrg.observed.novel.sigstore_provenance_bypass",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.initial_access"
+    ],
+    "title": "nx-console VS Code Extension Compromise -- T1195.002 multi-stage credential stealer (StepSecurity 2026-05-18) - Generic"
+  },
+  {
     "author": "LOLRMM Project",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -161607,6 +162864,91 @@
     "title": "Potential Neturo RMM Tool Process Activity - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "The NIK C2 implant registers a fake lock screen under a Run value named SystemLock.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "A kiosk product that names its autostart value this way."
+    ],
+    "filename": "resources/examples/persistence/observed_nikc2_systemlock_run_key_t1547_001.yml",
+    "id": "f3175c75-8036-51ed-ab91-9fff8140287d",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\reg.exe' ESCAPE '\\' AND (CommandLine LIKE '%CurrentVersion\\\\Run%' ESCAPE '\\' AND CommandLine LIKE '%SystemLock%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1547.001",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Run Key SystemLock Added - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Security"
+    ],
+    "description": "The NIK C2 implant registers a fake lock screen under a Run value named SystemLock.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "A kiosk product that names its autostart value this way."
+    ],
+    "filename": "resources/examples/persistence/observed_nikc2_systemlock_run_key_t1547_001.yml",
+    "id": "f3175c75-8036-51ed-ab91-9fff8140287d",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\reg.exe' ESCAPE '\\' AND (CommandLine LIKE '%CurrentVersion\\\\Run%' ESCAPE '\\' AND CommandLine LIKE '%SystemLock%' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.persistence",
+      "attack.t1547.001",
+      "wrg.observed",
+      "wrg.severity.high"
+    ],
+    "title": "Run Key SystemLock Added - Generic"
+  },
+  {
     "author": "Nikita Nazarov, oscd.community, Nasreddine Bencherchali (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -163646,6 +164988,49 @@
       "attack.t1564"
     ],
     "title": "ISO, VHD, LNK or IMG File Extracted from Zip (Sysmon)"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Detects two files from a Qilin intrusion described by Sophos, only when they are written under a SYSVOL share. IPScanner.ps1 is the logon script that harvested passwords saved in Chrome. LD is the SQLite file it wrote back to a folder named after each computer. The script also wrote temp.log, which is left out because the name is common. An attacker who renames both files is missed. Watch the domain controllers, where the share is stored.",
+    "eventid": [
+      11
+    ],
+    "falsepositives": [
+      "An administrator's own logon script or data file with one of these names in SYSVOL"
+    ],
+    "filename": "resources/examples/credential_access/observed_qilin_t1555.yml",
+    "id": "f85540e1-5e73-545a-91b3-5745cfc2e00a",
+    "level": "medium",
+    "license": "MIT",
+    "logsource": {
+      "category": "file_event",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "TargetFilename"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=11 AND (TargetFilename LIKE '%\\\\SYSVOL\\\\%' ESCAPE '\\' AND (TargetFilename LIKE '%\\\\IPScanner.ps1' ESCAPE '\\' OR TargetFilename LIKE '%\\\\LD' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1555",
+      "wrg.observed.actor.qilin",
+      "wrg.severity.high",
+      "wrg.observed",
+      "wrg.tactic.credential_access"
+    ],
+    "title": "Qilin -- T1555 Browser Password Harvest Written To SYSVOL"
   },
   {
     "author": "NVISO",
@@ -170602,89 +171987,6 @@
     "title": "BravoX -- 00_Recovery_Notes.txt Ransom Note Written"
   },
   {
-    "author": "WinstonRedGuard -- sigma plugin canonical templates",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Detects net.exe adding an account to the local Administrators group, a common account-manipulation action used to grant elevated access.",
-    "eventid": [
-      1
-    ],
-    "falsepositives": [
-      "Approved administrator provisioning through documented endpoint management"
-    ],
-    "filename": "resources/examples/privilege_escalation/template_t1098_local_administrators_group_add.yml",
-    "id": "06019512-74a7-4881-b524-0a0b51cc7a21",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "process_creation",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "Image"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\net.exe' ESCAPE '\\' AND (CommandLine LIKE '%localgroup administrators%' ESCAPE '\\' AND CommandLine LIKE '% /add%' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1098",
-      "wrg.template",
-      "wrg.tactic.privilege_escalation"
-    ],
-    "title": "Template -- Local Administrators Group Membership Added - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin canonical templates",
-    "channel": [
-      "Security"
-    ],
-    "description": "Detects net.exe adding an account to the local Administrators group, a common account-manipulation action used to grant elevated access.",
-    "eventid": [
-      4688
-    ],
-    "falsepositives": [
-      "Approved administrator provisioning through documented endpoint management"
-    ],
-    "filename": "resources/examples/privilege_escalation/template_t1098_local_administrators_group_add.yml",
-    "id": "06019512-74a7-4881-b524-0a0b51cc7a21",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "NewProcessName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\net.exe' ESCAPE '\\' AND (CommandLine LIKE '%localgroup administrators%' ESCAPE '\\' AND CommandLine LIKE '% /add%' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1098",
-      "wrg.template",
-      "wrg.tactic.privilege_escalation"
-    ],
-    "title": "Template -- Local Administrators Group Membership Added - Generic"
-  },
-  {
     "author": "mdecrevoisier",
     "channel": [
       "Security"
@@ -176993,6 +178295,103 @@
     "title": "Suspicious Outlook Macro Created"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Real, actively-exploited-as-a-zero-day on-premises SharePoint Server deserialization RCE (CVE-2026-58644, CVSS 9.8), confirmed by Microsoft's own advisory and added to CISA's Known Exploited Vulnerabilities catalog 2026-07-16 (agencies given a 3-day remediation deadline). Post-exploitation activity including IIS machine-key theft and malware deployment is documented in Microsoft's and CISA's advisories. Verification discipline: multiple independent write-ups covering this specific CVE (Rapid7, Resecurity) DISAGREE on -- or in Rapid7's case, explicitly state as not yet publicly disclosed -- the exact vulnerable endpoint path and webshell filenames some secondary sources list (several of those specifics match the well-known, prior 'ToolShell' SharePoint chain from 2025 and may be conflated with it rather than confirmed for this CVE). Those specifics are deliberately NOT encoded here. What IS independently corroborated across sources for this exploitation wave, and is also simply how this CVE class works mechanically (the deserialization payload executes inside the IIS worker process): w3wp.exe spawning a command shell or script-interpreter child process, particularly PowerShell invoked with an encoded/obfuscated command flag -- a legitimate SharePoint worker process has no normal reason to spawn any of these.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "SharePoint farm administration scripts or approved third-party web parts that legitimately shell out from the IIS worker process -- rare, but confirm against a documented baseline before dismissing a hit",
+      "Endpoint/EDR agents that inject monitoring child processes under IIS worker processes"
+    ],
+    "filename": "resources/examples/initial_access/observed_sharepoint_cve_2026_58644_w3wp_shell_spawn_t1190.yml",
+    "id": "11888dcb-4313-53f4-9b1e-2d5a6c61b0d2",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "Image",
+      "ParentImage"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((ParentImage LIKE '%\\\\w3wp.exe' ESCAPE '\\' AND (Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR Image LIKE '%\\\\csc.exe' ESCAPE '\\' OR Image LIKE '%\\\\cscript.exe' ESCAPE '\\' OR Image LIKE '%\\\\wscript.exe' ESCAPE '\\')) OR (ParentImage LIKE '%\\\\w3wp.exe' ESCAPE '\\' AND (CommandLine LIKE '%-EncodedCommand%' ESCAPE '\\' OR CommandLine LIKE '%-enc %' ESCAPE '\\' OR CommandLine LIKE '%-ec %' ESCAPE '\\'))))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1190",
+      "attack.t1059.001",
+      "cve.2026-58644",
+      "wrg.observed.campaign.sharepoint_cve_2026_58644",
+      "wrg.observed.vector.iis_worker_process_shell_spawn",
+      "wrg.severity.critical",
+      "wrg.observed",
+      "wrg.tactic.initial_access"
+    ],
+    "title": "SharePoint Server CVE-2026-58644 RCE -- w3wp.exe spawning a shell/script interpreter (2026-07) - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Security"
+    ],
+    "description": "Real, actively-exploited-as-a-zero-day on-premises SharePoint Server deserialization RCE (CVE-2026-58644, CVSS 9.8), confirmed by Microsoft's own advisory and added to CISA's Known Exploited Vulnerabilities catalog 2026-07-16 (agencies given a 3-day remediation deadline). Post-exploitation activity including IIS machine-key theft and malware deployment is documented in Microsoft's and CISA's advisories. Verification discipline: multiple independent write-ups covering this specific CVE (Rapid7, Resecurity) DISAGREE on -- or in Rapid7's case, explicitly state as not yet publicly disclosed -- the exact vulnerable endpoint path and webshell filenames some secondary sources list (several of those specifics match the well-known, prior 'ToolShell' SharePoint chain from 2025 and may be conflated with it rather than confirmed for this CVE). Those specifics are deliberately NOT encoded here. What IS independently corroborated across sources for this exploitation wave, and is also simply how this CVE class works mechanically (the deserialization payload executes inside the IIS worker process): w3wp.exe spawning a command shell or script-interpreter child process, particularly PowerShell invoked with an encoded/obfuscated command flag -- a legitimate SharePoint worker process has no normal reason to spawn any of these.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "SharePoint farm administration scripts or approved third-party web parts that legitimately shell out from the IIS worker process -- rare, but confirm against a documented baseline before dismissing a hit",
+      "Endpoint/EDR agents that inject monitoring child processes under IIS worker processes"
+    ],
+    "filename": "resources/examples/initial_access/observed_sharepoint_cve_2026_58644_w3wp_shell_spawn_t1190.yml",
+    "id": "11888dcb-4313-53f4-9b1e-2d5a6c61b0d2",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "CommandLine",
+      "EventID",
+      "NewProcessName",
+      "ParentProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((ParentProcessName LIKE '%\\\\w3wp.exe' ESCAPE '\\' AND (NewProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\csc.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\cscript.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wscript.exe' ESCAPE '\\')) OR (ParentProcessName LIKE '%\\\\w3wp.exe' ESCAPE '\\' AND (CommandLine LIKE '%-EncodedCommand%' ESCAPE '\\' OR CommandLine LIKE '%-enc %' ESCAPE '\\' OR CommandLine LIKE '%-ec %' ESCAPE '\\'))))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1190",
+      "attack.t1059.001",
+      "cve.2026-58644",
+      "wrg.observed.campaign.sharepoint_cve_2026_58644",
+      "wrg.observed.vector.iis_worker_process_shell_spawn",
+      "wrg.severity.critical",
+      "wrg.observed",
+      "wrg.tactic.initial_access"
+    ],
+    "title": "SharePoint Server CVE-2026-58644 RCE -- w3wp.exe spawning a shell/script interpreter (2026-07) - Generic"
+  },
+  {
     "author": "Florian Roth (Nextron Systems), Nasreddine Bencherchali (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -182952,49 +184351,6 @@
     "title": "Disabled guest or builtin account activated (command) - Generic"
   },
   {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "A DNS lookup of the command server found in an extracted ShadowWraith configuration. Microsoft attributes the backdoor to Storm-2453, a likely sub-cluster of Secret Blizzard. The host serves a script inside a WordPress plugin folder, so it is probably a compromised site.",
-    "eventid": [
-      22
-    ],
-    "falsepositives": [
-      "Legitimate visits to the compromised site before its owner cleans it."
-    ],
-    "filename": "resources/examples/command_and_control/observed_turla_shadowwraith_c2_t1071_001.yml",
-    "id": "1da712bd-1b4c-583b-abf5-bc87fed24a31",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "dns_query",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "QueryName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND QueryName='ai104xrppc.smartrelease.jp')"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.command-and-control",
-      "attack.t1071.001",
-      "wrg.observed",
-      "wrg.observed.actor.turla",
-      "wrg.severity.high"
-    ],
-    "title": "Turla ShadowWraith - Lookup Of The Embedded C2 Host"
-  },
-  {
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -183449,54 +184805,6 @@
       "attack.t1685"
     ],
     "title": "Powershell Defender Disable Scan Feature - Generic"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Campaign-bound sigma detection for the persistence stage of the \"Miasma\" / \"Phantom Gyp\" npm supply-chain worm (StepSecurity + Snyk disclosure, 2026-06-03). This is the standout TTP of the campaign and, as of this rule's authoring, not covered by any other rule in this corpus: instead of (or in addition to) classic host persistence, the worm writes auto-executing configuration files into every AI-assisted IDE/agent integration it can find in the poisoned project tree, so the backdoor re-fires the next time a developer opens the project with an AI coding tool: - Claude Code: `.claude/setup.mjs` (session-start hook) and `.claude/settings.json` - Cursor: `.cursor/rules/setup.mdc` (fires on project-open) - Google Gemini: `.gemini/settings.json` - VS Code: `.vscode/tasks.json` (`runOn: folderOpen`) and `.vscode/setup.mjs` - GitHub Actions: `.github/setup.js` Both source blogs independently list this same file-path set (StepSecurity names all six; Snyk corroborates the Claude/Cursor/VS Code subset). The social-engineering cover text embedded in the poisoned project reads \"This is required for proper IDE integration and dependency setup.\" The payload files execute via the Bun runtime rather than Node, for the same process-tree evasion reason as the initial `binding.gyp` stage (related rule: `observed_miasma_binding_gyp_command_substitution_t1195_002`). Detection logic flags the creation of any of these six specific, auto-executing AI-tool config paths inside a project directory, attributed to a process descending from an npm-family package manager (i.e. written during/after `npm install`, not hand-authored by the developer in an editor) -- a developer manually adding one of these files themselves is a normal, high-volume event this rule must not fire on, so the process-lineage condition is load-bearing, not decorative. Mapped to T1546 (Event Triggered Execution) at the parent-technique level: none of the existing sub-techniques (change-default-file-association, screensaver, etc.) describes \"an AI coding assistant's own project-open hook\", so this rule does not force a sub-technique that does not fit rather than making one up. Aggregated from 2 independent technical disclosures, 2026-06-03/04 (StepSecurity, Snyk).",
-    "eventid": [
-      11
-    ],
-    "falsepositives": [
-      "A developer or scaffolding tool legitimately creating one of these files by hand (e.g. `.vscode/tasks.json` for a real build task) -- the process-lineage condition (write attributed to an npm-family process rather than an editor/IDE process itself) is the discriminator; if the log source cannot attribute file writes to a specific process image, this rule cannot be safely deployed as-is",
-      "CI scaffolding that generates one of these paths as part of a legitimate repository template/bootstrap step -- exclude by known-good CI runner identity"
-    ],
-    "filename": "resources/examples/persistence/observed_miasma_ai_ide_config_poisoning_t1546.yml",
-    "id": "1efc167a-d6d3-4dc8-b5d7-ac10e9eed989",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "file_event",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "Image",
-      "TargetFilename"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=11 AND ((TargetFilename LIKE '%\\\\.claude\\\\setup.mjs' ESCAPE '\\' OR TargetFilename LIKE '%\\\\.claude\\\\settings.json' ESCAPE '\\' OR TargetFilename LIKE '%\\\\.cursor\\\\rules\\\\setup.mdc' ESCAPE '\\' OR TargetFilename LIKE '%\\\\.gemini\\\\settings.json' ESCAPE '\\' OR TargetFilename LIKE '%\\\\.vscode\\\\tasks.json' ESCAPE '\\' OR TargetFilename LIKE '%\\\\.vscode\\\\setup.mjs' ESCAPE '\\' OR TargetFilename LIKE '%\\\\.github\\\\setup.js' ESCAPE '\\') AND (Image LIKE '%\\\\node.exe' ESCAPE '\\' OR Image LIKE '%\\\\bun.exe' ESCAPE '\\' OR Image LIKE '%\\\\pnpm.exe' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1546",
-      "wrg.observed.campaign.miasma_binding_gyp",
-      "wrg.observed.source.stepsecurity_snyk_2026_06",
-      "wrg.observed.vector.ai_ide_config_poisoning",
-      "wrg.observed.technique.novel_ttp_not_prior_covered",
-      "wrg.severity.high",
-      "wrg.observed",
-      "wrg.tactic.persistence"
-    ],
-    "title": "Miasma npm worm -- T1546 AI-assisted IDE config poisoning (Claude Code/Cursor/Gemini/VS Code)"
   },
   {
     "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
@@ -189620,49 +190928,6 @@
       "attack.t1204.002"
     ],
     "title": "Suspicious User-Initiated Process Execution on External Drive (Old) - Generic"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "A file named HELP-SUPPORT.txt or a file with the .AOQIN extension is written, as the AoQin encryptor does. The note goes into every folder it processes. The build tool can change the extension.",
-    "eventid": [
-      11
-    ],
-    "falsepositives": [
-      "A product that ships its own HELP-SUPPORT.txt; one file is weak, one in every folder is not."
-    ],
-    "filename": "resources/examples/impact/observed_aoqin_t1486.yml",
-    "id": "2a264132-6e30-5848-9cd5-0a73fc966ebf",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "file_event",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "TargetFilename"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=11 AND (TargetFilename LIKE '%.AOQIN' ESCAPE '\\' OR TargetFilename LIKE '%\\\\HELP-SUPPORT.txt' ESCAPE '\\'))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1486",
-      "attack.impact",
-      "wrg.observed",
-      "wrg.observed.actor.aoqin",
-      "wrg.severity.high"
-    ],
-    "title": "AoQin - Ransom Note or .AOQIN Extension Written"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules",
@@ -196977,89 +198242,6 @@
     "title": "HackTool - Hashcat Password Cracker Execution - Generic"
   },
   {
-    "author": "WinstonRedGuard -- sigma plugin canonical templates",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Detects PowerShell invoking .NET reflection assembly-loading methods, which can load managed code into memory without a conventional executable file.",
-    "eventid": [
-      1
-    ],
-    "falsepositives": [
-      "Approved developer tooling that dynamically loads managed assemblies"
-    ],
-    "filename": "resources/examples/stealth/template_t1620_dotnet_reflection_assembly_load.yml",
-    "id": "39e96b25-7d32-4ac6-ae07-1f007a1bf8c2",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "process_creation",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "Image"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND (CommandLine LIKE '%[System.Reflection.Assembly]::Load%' ESCAPE '\\' OR CommandLine LIKE '%[Reflection.Assembly]::Load%' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1620",
-      "wrg.template",
-      "wrg.tactic.stealth"
-    ],
-    "title": "Template -- PowerShell .NET Reflection Assembly Load - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin canonical templates",
-    "channel": [
-      "Security"
-    ],
-    "description": "Detects PowerShell invoking .NET reflection assembly-loading methods, which can load managed code into memory without a conventional executable file.",
-    "eventid": [
-      4688
-    ],
-    "falsepositives": [
-      "Approved developer tooling that dynamically loads managed assemblies"
-    ],
-    "filename": "resources/examples/stealth/template_t1620_dotnet_reflection_assembly_load.yml",
-    "id": "39e96b25-7d32-4ac6-ae07-1f007a1bf8c2",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "NewProcessName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND (CommandLine LIKE '%[System.Reflection.Assembly]::Load%' ESCAPE '\\' OR CommandLine LIKE '%[Reflection.Assembly]::Load%' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1620",
-      "wrg.template",
-      "wrg.tactic.stealth"
-    ],
-    "title": "Template -- PowerShell .NET Reflection Assembly Load - Generic"
-  },
-  {
     "author": "Christian Burkard (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -203997,105 +205179,6 @@
       "attack.t1003.001"
     ],
     "title": "Suspicious LSASS Access Via MalSecLogon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Real, actively-exploited-in-the-wild RMM authentication-bypass vulnerability (CVE-2026-18577, an incomplete fix for CVE-2026-18556), added to CISA's Known Exploited Vulnerabilities catalog 2026-08-03 after N-able's own advisory disclosed in-the-wild exploitation since 2026-08-01. Cross-verified against two independent incident-response/threat-intel vendors (Huntress and Rapid7), which report matching post-exploitation artifacts -- not just the same narrative, the same specific indicators. Post-auth-bypass, attackers abuse N-central's Take Control functionality (via the legitimate 'MSP Support' account) to reach managed downstream endpoints, then establish persistence via a Cloudflare Tunnel registered as a Windows service named 'Cloudflared', alongside a suspicious svchost.exe binary planted in the compromised user's Documents folder -- masquerading as the legitimate Windows svchost.exe, which never legitimately runs from a user profile path. Verification discipline: both artifacts below (Documents-folder svchost.exe, Cloudflared service name) appear identically in both Huntress's and Rapid7's independent write-ups. The network IOCs both sources also list (a handful of static IPs) are deliberately excluded from this rule's detection logic -- both sources themselves note most of those IPs resolve to shared Mullvad/NordVPN exit-node infrastructure, not attacker-exclusive hosting, so encoding them here would be a high-false-positive/low-specificity signal rather than a real detection.",
-    "eventid": [
-      1
-    ],
-    "falsepositives": [
-      "Legitimate, sanctioned use of Cloudflare Tunnel for remote access elsewhere in the environment -- verify against a known-tunnel inventory before escalating on the Cloudflared selection alone",
-      "A user manually saving or extracting an unrelated file literally named svchost.exe into Documents (rare, but not impossible) -- the real distinguishing signal is execution, not presence"
-    ],
-    "filename": "resources/examples/command_and_control/observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572.yml",
-    "id": "472b795a-cb43-57ef-b4c4-7cdb93d8b90b",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "process_creation",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "Image"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\Documents\\\\%' ESCAPE '\\' AND Image LIKE '%\\\\svchost.exe' ESCAPE '\\') OR CommandLine LIKE '%cloudflared%' ESCAPE '\\'))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1572",
-      "attack.t1190",
-      "attack.t1036.005",
-      "cve.2026-18577",
-      "wrg.observed.campaign.ncentral_cve_2026_18577",
-      "wrg.observed.vector.rmm_auth_bypass",
-      "wrg.observed.vector.cloudflare_tunnel_persistence",
-      "wrg.severity.high",
-      "wrg.observed",
-      "wrg.tactic.command_and_control"
-    ],
-    "title": "N-able N-central CVE-2026-18577 exploitation -- svchost masquerade + Cloudflared persistence (2026-08-02) - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Security"
-    ],
-    "description": "Real, actively-exploited-in-the-wild RMM authentication-bypass vulnerability (CVE-2026-18577, an incomplete fix for CVE-2026-18556), added to CISA's Known Exploited Vulnerabilities catalog 2026-08-03 after N-able's own advisory disclosed in-the-wild exploitation since 2026-08-01. Cross-verified against two independent incident-response/threat-intel vendors (Huntress and Rapid7), which report matching post-exploitation artifacts -- not just the same narrative, the same specific indicators. Post-auth-bypass, attackers abuse N-central's Take Control functionality (via the legitimate 'MSP Support' account) to reach managed downstream endpoints, then establish persistence via a Cloudflare Tunnel registered as a Windows service named 'Cloudflared', alongside a suspicious svchost.exe binary planted in the compromised user's Documents folder -- masquerading as the legitimate Windows svchost.exe, which never legitimately runs from a user profile path. Verification discipline: both artifacts below (Documents-folder svchost.exe, Cloudflared service name) appear identically in both Huntress's and Rapid7's independent write-ups. The network IOCs both sources also list (a handful of static IPs) are deliberately excluded from this rule's detection logic -- both sources themselves note most of those IPs resolve to shared Mullvad/NordVPN exit-node infrastructure, not attacker-exclusive hosting, so encoding them here would be a high-false-positive/low-specificity signal rather than a real detection.",
-    "eventid": [
-      4688
-    ],
-    "falsepositives": [
-      "Legitimate, sanctioned use of Cloudflare Tunnel for remote access elsewhere in the environment -- verify against a known-tunnel inventory before escalating on the Cloudflared selection alone",
-      "A user manually saving or extracting an unrelated file literally named svchost.exe into Documents (rare, but not impossible) -- the real distinguishing signal is execution, not presence"
-    ],
-    "filename": "resources/examples/command_and_control/observed_ncentral_cve_2026_18577_cloudflared_persistence_t1572.yml",
-    "id": "472b795a-cb43-57ef-b4c4-7cdb93d8b90b",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "NewProcessName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((NewProcessName LIKE '%\\\\Documents\\\\%' ESCAPE '\\' AND NewProcessName LIKE '%\\\\svchost.exe' ESCAPE '\\') OR CommandLine LIKE '%cloudflared%' ESCAPE '\\'))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1572",
-      "attack.t1190",
-      "attack.t1036.005",
-      "cve.2026-18577",
-      "wrg.observed.campaign.ncentral_cve_2026_18577",
-      "wrg.observed.vector.rmm_auth_bypass",
-      "wrg.observed.vector.cloudflare_tunnel_persistence",
-      "wrg.severity.high",
-      "wrg.observed",
-      "wrg.tactic.command_and_control"
-    ],
-    "title": "N-able N-central CVE-2026-18577 exploitation -- svchost masquerade + Cloudflared persistence (2026-08-02) - Generic"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules",
@@ -211104,54 +212187,6 @@
     "title": "Explorer NOUACCHECK Flag - Generic"
   },
   {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Detects a network connection to 142.11.206.73 port 8000, the address Google Threat Intelligence Group reports sfrclak.com resolving to in the axios npm supply chain attack. The address behind a domain can change; the DNS side of the same activity is in observed_unc1069_axios_waveshaper_t1195_002.",
-    "eventid": [
-      3
-    ],
-    "falsepositives": [
-      "Unrelated services later hosted on the same address",
-      "Threat-intel tooling or a sandbox contacting the indicator during analysis"
-    ],
-    "filename": "resources/examples/command_and_control/observed_unc1069_axios_waveshaper_c2_address_t1071.yml",
-    "id": "53558edb-bdaf-5a76-8684-ef899a234f15",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "network_connection",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "DestinationIp",
-      "DestinationPort",
-      "EventID"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=3 AND (DestinationIp='142.11.206.73' AND DestinationPort=8000))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1071.001",
-      "attack.t1195.002",
-      "wrg.observed.campaign.axios_npm_waveshaper",
-      "wrg.observed.actor.unc1069",
-      "wrg.observed.ioc.ip_142_11_206_73",
-      "wrg.severity.high",
-      "wrg.observed",
-      "wrg.tactic.command_and_control"
-    ],
-    "title": "UNC1069 WAVESHAPER.V2 -- T1071.001 connection to the reported C2 address"
-  },
-  {
     "author": "Florian Roth (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -217022,95 +218057,6 @@
     "title": "Download by Process with Double File Extension"
   },
   {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Detects schtasks.exe creating, running or deleting the two tasks the Payouts King encryptor uses. Zscaler ThreatLabz reports a persistence task \\Mozilla\\UpdateTask and an elevation task \\Mozilla\\ElevateTask, both created by schtasks.exe as SYSTEM with an ONSTART trigger, and the elevation task is run and deleted right after. The elevated instance performs the encryption, so the task fires shortly before impact.",
-    "eventid": [
-      1
-    ],
-    "falsepositives": [
-      "A Firefox or Thunderbird deployment script that registers its own task under the \\Mozilla\\ folder with exactly the name UpdateTask or ElevateTask; Mozilla's own installers name their tasks differently, so confirm the task action path"
-    ],
-    "filename": "resources/examples/persistence/observed_payoutsking_t1053_005_mozilla_named_system_task.yml",
-    "id": "60f336bd-b031-528e-a0bd-f55d07e3d58c",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "process_creation",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "Image"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\schtasks.exe' ESCAPE '\\' AND (CommandLine LIKE '%\\\\Mozilla\\\\UpdateTask%' ESCAPE '\\' OR CommandLine LIKE '%\\\\Mozilla\\\\ElevateTask%' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.persistence",
-      "attack.t1053.005",
-      "wrg.observed",
-      "wrg.observed.actor.payoutsking",
-      "wrg.severity.high",
-      "wrg.tactic.persistence"
-    ],
-    "title": "Payouts King -- SYSTEM Scheduled Task Under the Mozilla Folder Name Used by the Encryptor - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
-    "channel": [
-      "Security"
-    ],
-    "description": "Detects schtasks.exe creating, running or deleting the two tasks the Payouts King encryptor uses. Zscaler ThreatLabz reports a persistence task \\Mozilla\\UpdateTask and an elevation task \\Mozilla\\ElevateTask, both created by schtasks.exe as SYSTEM with an ONSTART trigger, and the elevation task is run and deleted right after. The elevated instance performs the encryption, so the task fires shortly before impact.",
-    "eventid": [
-      4688
-    ],
-    "falsepositives": [
-      "A Firefox or Thunderbird deployment script that registers its own task under the \\Mozilla\\ folder with exactly the name UpdateTask or ElevateTask; Mozilla's own installers name their tasks differently, so confirm the task action path"
-    ],
-    "filename": "resources/examples/persistence/observed_payoutsking_t1053_005_mozilla_named_system_task.yml",
-    "id": "60f336bd-b031-528e-a0bd-f55d07e3d58c",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "NewProcessName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\schtasks.exe' ESCAPE '\\' AND (CommandLine LIKE '%\\\\Mozilla\\\\UpdateTask%' ESCAPE '\\' OR CommandLine LIKE '%\\\\Mozilla\\\\ElevateTask%' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.persistence",
-      "attack.t1053.005",
-      "wrg.observed",
-      "wrg.observed.actor.payoutsking",
-      "wrg.severity.high",
-      "wrg.tactic.persistence"
-    ],
-    "title": "Payouts King -- SYSTEM Scheduled Task Under the Mozilla Folder Name Used by the Encryptor - Generic"
-  },
-  {
     "author": "E.M. Anhaus (originally from Atomic Blue Detections, Endgame), oscd.community",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -219637,6 +220583,55 @@
     "title": "Ngrok Usage with Remote Desktop Service"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Real, actively-spreading npm supply chain worm (T1195.002), disclosed 2026-08-04, cross-verified across multiple independent outlets (Wiz, The Hacker News, Socket.dev, Snyk, Aikido). Attacker compromised the GitHub account of the maintainer behind keyv (127M weekly npm downloads) and the same maintainer's other packages (cacheable, flat-cache, file-entry-cache) -- pushed malicious commits directly to main and cut new releases with valid GitHub-Actions-signed provenance, so the poisoned versions carry a legitimate-looking supply-chain attestation. Spread to 400+ packages as of disclosure. Malicious releases add a preinstall hook that downloads the Bun runtime and runs a large obfuscated stealer targeting .npmrc/GitHub-CLI/AWS/Vault/Kubernetes credentials, crypto wallets, and AI tool config files (Claude, OpenAI, Cursor, Gemini); attempts persistence via Claude Code hooks and VS Code tasks.json. Self-propagating: uses stolen credentials to push the same payload to other maintainers/repos (worm behavior). C2 mechanism: rather than embedding domains directly, the payload resolves its C2 domain via an on-chain lookup (eth_call) against an Ethereum smart contract (StringListStore, 0xE1f2395ee43e45A1556EC6438a88c31B83493103 -- address confirmed independently by the second source, since the first didn't disclose one), currently returning npm-cache.com -- allowing infrastructure rotation without a payload update. Unit 42 (same campaign, called ChainDrop) reports pypi-get.com and js-mirror.com, registered with npm-cache.com and listed on the contract for a few hours, and a rotation to awqhnjewqjkl.icu on 2026-08-04. Verification discipline: detects only the C2 domains named above. The first source's additional detail (dropped file node_modules/keyv/Math_Symbol.js, a specific 'Bun/1.3.13' user-agent string) was not independently repeated by the second source at the time of writing, so was deliberately left out of this rule's detection logic rather than encoded as confirmed fact. Aggregated from 2 independent-source campaign disclosures, 2026-08-04.",
+    "eventid": [
+      22
+    ],
+    "falsepositives": [
+      "Threat-intel enrichment tooling or a sandbox resolving the indicator domain during analysis",
+      "The security team's own verification lookups after this rule fires"
+    ],
+    "filename": "resources/examples/command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1195_002.yml",
+    "id": "64f7123f-193b-552e-8f42-f8738634b717",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "dns_query",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "QueryName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND (QueryName LIKE '%npm-cache.com%' ESCAPE '\\' OR QueryName LIKE '%pypi-get.com%' ESCAPE '\\' OR QueryName LIKE '%js-mirror.com%' ESCAPE '\\' OR QueryName LIKE '%awqhnjewqjkl.icu%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1195.002",
+      "attack.t1071.001",
+      "wrg.observed.campaign.keyv_cacheable_npm_worm",
+      "wrg.observed.ioc.npm_cache_com_domain",
+      "wrg.observed.ioc.eth_c2_0xe1f2395ee43e45a1556ec6438a88c31b83493103",
+      "wrg.observed.vector.npm_maintainer_account_compromise",
+      "wrg.observed.vector.malicious_release_valid_provenance",
+      "wrg.severity.critical",
+      "wrg.observed",
+      "wrg.tactic.command_and_control"
+    ],
+    "title": "Keyv/cacheable npm supply chain worm -- Ethereum-smart-contract C2 (2026-08-04)"
+  },
+  {
     "author": "frack113, Florian Roth",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -220554,100 +221549,6 @@
       "attack.t1112"
     ],
     "title": "Outlook EnableUnsafeClientMailRules Setting Enabled - Registry - Generic"
-  },
-  {
-    "author": "WRG-11",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Detects the persistence mechanism of the Photo ZIP campaign reported by Microsoft on 2026-06-25 (unattributed; hospitality-sector phishing that delivers a Node.js implant). The campaign persists by writing an HKCU Run or RunOnce value that launches a JavaScript payload staged under AppData\\Local\\Nodejs, alongside a second RunOnce value that launches a PE under ProgramData and is refreshed on each execution. Detection logic flags a Run or RunOnce registry value whose data references a user-space Node.js path (AppData\\Local\\Nodejs) or a node.exe launch of a local .js file. A user profile auto-starting node.exe against a local script out of a Run key is uncommon outside this implant; pair with the campaign C2 indicators (for example the .cfd photo-NNNN domains or the documented C2 IPs) for confirmation. Authored from the published Microsoft advisory, not from synthetic content.",
-    "eventid": [
-      13
-    ],
-    "falsepositives": [
-      "Legitimate Node.js or Electron desktop applications that register a Run key auto-start; confirm the referenced path and the binary publisher before alerting.",
-      "Developer tooling that auto-starts a local Node script at logon; scope by user and by the AppData\\Local\\Nodejs path, which is specific to this implant."
-    ],
-    "filename": "resources/examples/persistence/observed_photo_zip_nodejs_run_key_persistence_t1547_001.yml",
-    "id": "67677963-fa59-43c3-ac46-a70db515e83a",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "registry_set",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "Details",
-      "EventID",
-      "TargetObject"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=13 AND ((TargetObject LIKE '%\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\\\%' ESCAPE '\\' OR TargetObject LIKE '%\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\RunOnce\\\\%' ESCAPE '\\') AND (Details LIKE '%\\\\AppData\\\\Local\\\\Nodejs\\\\%' ESCAPE '\\' OR Details LIKE '%node.exe%' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "test",
-    "tags": [
-      "attack.t1547.001",
-      "attack.t1059.007",
-      "wrg.observed",
-      "wrg.observed.campaign.photo_zip_nodejs_implant",
-      "wrg.observed.novel.nodejs_userspace_run_key_persistence",
-      "wrg.severity.high",
-      "wrg.tactic.persistence"
-    ],
-    "title": "Photo ZIP campaign Node.js implant persistence via HKCU Run key -- T1547.001 - Sysmon"
-  },
-  {
-    "author": "WRG-11",
-    "channel": [
-      "Security"
-    ],
-    "description": "Detects the persistence mechanism of the Photo ZIP campaign reported by Microsoft on 2026-06-25 (unattributed; hospitality-sector phishing that delivers a Node.js implant). The campaign persists by writing an HKCU Run or RunOnce value that launches a JavaScript payload staged under AppData\\Local\\Nodejs, alongside a second RunOnce value that launches a PE under ProgramData and is refreshed on each execution. Detection logic flags a Run or RunOnce registry value whose data references a user-space Node.js path (AppData\\Local\\Nodejs) or a node.exe launch of a local .js file. A user profile auto-starting node.exe against a local script out of a Run key is uncommon outside this implant; pair with the campaign C2 indicators (for example the .cfd photo-NNNN domains or the documented C2 IPs) for confirmation. Authored from the published Microsoft advisory, not from synthetic content.",
-    "eventid": [
-      4657
-    ],
-    "falsepositives": [
-      "Legitimate Node.js or Electron desktop applications that register a Run key auto-start; confirm the referenced path and the binary publisher before alerting.",
-      "Developer tooling that auto-starts a local Node script at logon; scope by user and by the AppData\\Local\\Nodejs path, which is specific to this implant."
-    ],
-    "filename": "resources/examples/persistence/observed_photo_zip_nodejs_run_key_persistence_t1547_001.yml",
-    "id": "67677963-fa59-43c3-ac46-a70db515e83a",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "NewValue",
-      "ObjectName",
-      "OperationType"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND ((EventID=4657 AND OperationType='Existing registry value modified') AND ((ObjectName LIKE '%\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\\\%' ESCAPE '\\' OR ObjectName LIKE '%\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\RunOnce\\\\%' ESCAPE '\\') AND (NewValue LIKE '%\\\\AppData\\\\Local\\\\Nodejs\\\\%' ESCAPE '\\' OR NewValue LIKE '%node.exe%' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "test",
-    "tags": [
-      "attack.t1547.001",
-      "attack.t1059.007",
-      "wrg.observed",
-      "wrg.observed.campaign.photo_zip_nodejs_implant",
-      "wrg.observed.novel.nodejs_userspace_run_key_persistence",
-      "wrg.severity.high",
-      "wrg.tactic.persistence"
-    ],
-    "title": "Photo ZIP campaign Node.js implant persistence via HKCU Run key -- T1547.001 - Generic"
   },
   {
     "author": "mdecrevoisier",
@@ -232817,6 +233718,51 @@
     "title": "Potential Data Exfiltration Activity Via CommandLine Tools - Generic"
   },
   {
+    "author": "WinstonRedGuard -- sigma plugin observed rules",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Detects the driver reported in the Osiris intrusion, by SHA-256 or by the file name multia.sys. Symantec identifies it as Poortry (Abyssworker) posing as a Malwarebytes anti-exploit driver. A rebuilt driver under another name is missed.",
+    "eventid": [
+      6
+    ],
+    "falsepositives": [
+      "An unrelated driver named multia.sys."
+    ],
+    "filename": "resources/examples/defense_impairment/observed_osiris_t1685.yml",
+    "id": "7d1abfb6-be99-5c82-89f8-799e73e7f206",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "driver_load",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Hashes",
+      "ImageLoaded"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=6 AND (ImageLoaded LIKE '%\\\\multia.sys' ESCAPE '\\' OR Hashes LIKE '%44748C22BAEC61A0A3BD68B5739736FA15C479A3B28C1A0F9324823FC4E3FE34%' ESCAPE '\\'))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.defense-impairment",
+      "attack.t1685",
+      "wrg.observed",
+      "wrg.observed.actor.osiris",
+      "wrg.severity.critical",
+      "wrg.tactic.defense_impairment"
+    ],
+    "title": "Osiris -- T1685 Poortry Driver Load"
+  },
+  {
     "author": "Nik Seetharaman",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -237268,50 +238214,6 @@
       "attack.t1055.012"
     ],
     "title": "HackTool - HollowReaper Execution - Generic"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Generic detection for MITRE technique T1657, tagged for 2 actors: coinbase_cartel, shinyhunters. The logic is a generic pattern, not taken from the reporting on these actors, so a hit does not say who is responsible. The cited reports describe payment in Bitcoin and name none of these sites.",
-    "eventid": [
-      3
-    ],
-    "falsepositives": [
-      "Security researchers or compliance teams intentionally querying sanctioned mixer/exchange domains for threat-intel or OFAC-screening purposes"
-    ],
-    "filename": "resources/examples/impact/observed_coinbase_cartel_t1657.yml",
-    "id": "85de43e1-4d5b-54ca-b1ca-e10303321ce2",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "network_connection",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "DestinationHostname",
-      "EventID"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=3 AND (DestinationHostname LIKE '%tornado.cash%' ESCAPE '\\' OR DestinationHostname LIKE '%blender.io%' ESCAPE '\\' OR DestinationHostname LIKE '%sinbad.io%' ESCAPE '\\' OR DestinationHostname LIKE '%chipmixer.com%' ESCAPE '\\' OR DestinationHostname LIKE '%wasabiwallet.io%' ESCAPE '\\' OR DestinationHostname LIKE '%samourai-wallet.com%' ESCAPE '\\' OR DestinationHostname LIKE '%joinmarket%' ESCAPE '\\' OR DestinationHostname LIKE '%exch.cx%' ESCAPE '\\' OR DestinationHostname LIKE '%fixedfloat.com%' ESCAPE '\\' OR DestinationHostname LIKE '%exolix.com%' ESCAPE '\\' OR DestinationHostname LIKE '%godex.io%' ESCAPE '\\' OR DestinationHostname LIKE '%changenow.io%' ESCAPE '\\' OR DestinationHostname LIKE '%xmrwallet.com%' ESCAPE '\\' OR DestinationHostname LIKE '%mymonero.com%' ESCAPE '\\'))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "test",
-    "tags": [
-      "attack.t1657",
-      "wrg.observed.actor.coinbase_cartel",
-      "wrg.observed.actor.shinyhunters",
-      "wrg.severity.high",
-      "wrg.observed",
-      "wrg.tactic.impact"
-    ],
-    "title": "Connection to a cryptocurrency mixer, exchange or wallet site -- T1657"
   },
   {
     "author": "Matt Anderson, Dray Agha, Anna Pham (Huntress)",
@@ -245010,89 +245912,6 @@
     "title": "Kerberos Pre-Authentication Disabled on an Account (Targeted AS-REP Roasting Setup)"
   },
   {
-    "author": "WinstonRedGuard -- sigma plugin canonical templates",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Detects common Windows commands that export certificates together with their private keys, which can enable theft or forgery of authentication material.",
-    "eventid": [
-      1
-    ],
-    "falsepositives": [
-      "Approved certificate backup, renewal, or migration activities"
-    ],
-    "filename": "resources/examples/credential_access/template_t1649_certificate_private_key_export.yml",
-    "id": "94af0a6b-b58a-459b-8f01-c90972adb66e",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "process_creation",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "Image"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((Image LIKE '%\\\\certutil.exe' ESCAPE '\\' AND CommandLine LIKE '% -exportPFX %' ESCAPE '\\') OR ((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND CommandLine LIKE '%Export-PfxCertificate%' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1649",
-      "wrg.template",
-      "wrg.tactic.credential_access"
-    ],
-    "title": "Template -- Certificate Private Key Export - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin canonical templates",
-    "channel": [
-      "Security"
-    ],
-    "description": "Detects common Windows commands that export certificates together with their private keys, which can enable theft or forgery of authentication material.",
-    "eventid": [
-      4688
-    ],
-    "falsepositives": [
-      "Approved certificate backup, renewal, or migration activities"
-    ],
-    "filename": "resources/examples/credential_access/template_t1649_certificate_private_key_export.yml",
-    "id": "94af0a6b-b58a-459b-8f01-c90972adb66e",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "NewProcessName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((NewProcessName LIKE '%\\\\certutil.exe' ESCAPE '\\' AND CommandLine LIKE '% -exportPFX %' ESCAPE '\\') OR ((NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND CommandLine LIKE '%Export-PfxCertificate%' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1649",
-      "wrg.template",
-      "wrg.tactic.credential_access"
-    ],
-    "title": "Template -- Certificate Private Key Export - Generic"
-  },
-  {
     "author": "Alexander Rausch",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -248963,95 +249782,6 @@
     "title": "Volume Shadow Copy Deletion via Common Ransomware Utilities - Generic"
   },
   {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Generic detection for MITRE technique T1059.001, tagged for one actor: play. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible.",
-    "eventid": [
-      1
-    ],
-    "falsepositives": [
-      "Administrative automation that legitimately passes encoded commands through PowerShell"
-    ],
-    "filename": "resources/examples/execution/observed_alphv_t1059_001.yml",
-    "id": "9aa6d2c4-4cf6-5cdd-8618-724ded1815de",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "process_creation",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "Image",
-      "ParentImage"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) AND (NOT COALESCE((ParentImage LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))) OR (Image LIKE '%\\\\conhost.exe' ESCAPE '\\' AND (CommandLine LIKE '%--headless%' ESCAPE '\\' AND CommandLine LIKE '%powershell%' ESCAPE '\\'))))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "test",
-    "tags": [
-      "attack.t1059.001",
-      "wrg.observed.actor.play",
-      "wrg.severity.high",
-      "wrg.observed",
-      "wrg.tactic.execution"
-    ],
-    "title": "PowerShell with an encoded command or headless console -- T1059.001 - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Security"
-    ],
-    "description": "Generic detection for MITRE technique T1059.001, tagged for one actor: play. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible.",
-    "eventid": [
-      4688
-    ],
-    "falsepositives": [
-      "Administrative automation that legitimately passes encoded commands through PowerShell"
-    ],
-    "filename": "resources/examples/execution/observed_alphv_t1059_001.yml",
-    "id": "9aa6d2c4-4cf6-5cdd-8618-724ded1815de",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "NewProcessName",
-      "ParentProcessName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) AND (NOT COALESCE((ParentProcessName LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))) OR (NewProcessName LIKE '%\\\\conhost.exe' ESCAPE '\\' AND (CommandLine LIKE '%--headless%' ESCAPE '\\' AND CommandLine LIKE '%powershell%' ESCAPE '\\'))))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "test",
-    "tags": [
-      "attack.t1059.001",
-      "wrg.observed.actor.play",
-      "wrg.severity.high",
-      "wrg.observed",
-      "wrg.tactic.execution"
-    ],
-    "title": "PowerShell with an encoded command or headless console -- T1059.001 - Generic"
-  },
-  {
     "author": "Jonathan Cheong, oscd.community",
     "channel": [
       "Microsoft-Windows-PowerShell/Operational",
@@ -250314,6 +251044,91 @@
       "detection.emerging-threats"
     ],
     "title": "Potential CVE-2023-27363 Exploitation - HTA File Creation By FoxitPDFReader"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin canonical templates",
+    "channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "description": "Canonical sigma detection template for MITRE ATT&CK T1190 (Exploit Public-Facing Application (webshell spawn)). Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment before deployment.",
+    "eventid": [
+      1
+    ],
+    "falsepositives": [
+      "Web applications that legitimately shell out -- report generation, image conversion, PDF rendering",
+      "Deployment hooks that run under the web server account during a release"
+    ],
+    "filename": "resources/examples/initial_access/template_t1190_exploit_public_facing_application_webshell_spawn.yml",
+    "id": "9cb873bb-dc6c-5c79-9fdc-0bd6e2cd32be",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "Image",
+      "ParentImage"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((ParentImage LIKE '%\\\\w3wp.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\httpd.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\nginx.exe' ESCAPE '\\') AND (Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\bash.exe' ESCAPE '\\' OR Image LIKE '%\\\\sh.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1190",
+      "wrg.template",
+      "wrg.tactic.initial_access"
+    ],
+    "title": "Template -- Exploit Public-Facing Application (webshell spawn) - Sysmon"
+  },
+  {
+    "author": "WinstonRedGuard -- sigma plugin canonical templates",
+    "channel": [
+      "Security"
+    ],
+    "description": "Canonical sigma detection template for MITRE ATT&CK T1190 (Exploit Public-Facing Application (webshell spawn)). Synthetic exemplar from the WinstonRedGuard threat-intel corpus -- no actor binding; review and bind to your environment before deployment.",
+    "eventid": [
+      4688
+    ],
+    "falsepositives": [
+      "Web applications that legitimately shell out -- report generation, image conversion, PDF rendering",
+      "Deployment hooks that run under the web server account during a release"
+    ],
+    "filename": "resources/examples/initial_access/template_t1190_exploit_public_facing_application_webshell_spawn.yml",
+    "id": "9cb873bb-dc6c-5c79-9fdc-0bd6e2cd32be",
+    "level": "high",
+    "license": "MIT",
+    "logsource": {
+      "product": "windows",
+      "service": "security"
+    },
+    "required_fields": [
+      "Channel",
+      "EventID",
+      "NewProcessName",
+      "ParentProcessName"
+    ],
+    "result_type": "event",
+    "rule": [
+      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((ParentProcessName LIKE '%\\\\w3wp.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\httpd.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\nginx.exe' ESCAPE '\\') AND (NewProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\bash.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\sh.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\')))"
+    ],
+    "schema_version": 2,
+    "source": "wrg11",
+    "source_table": "logs",
+    "status": "experimental",
+    "tags": [
+      "attack.t1190",
+      "wrg.template",
+      "wrg.tactic.initial_access"
+    ],
+    "title": "Template -- Exploit Public-Facing Application (webshell spawn) - Generic"
   },
   {
     "author": "Nasreddine Bencherchali (Nextron Systems)",
@@ -253305,93 +254120,6 @@
       "cve.2026-18577"
     ],
     "title": "Outbound Tunnel Service Installed On Managed Endpoint (Cloudflared Or Equivalent) - STRICT - Generic"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Generic detection for MITRE technique T1566.001, tagged for one actor: anubis_ransomware. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible.",
-    "eventid": [
-      1
-    ],
-    "falsepositives": [
-      "A signed, macro-enabled internal business template that legitimately shells out to a script for document automation"
-    ],
-    "filename": "resources/examples/initial_access/observed_inc_ransom_t1566_001.yml",
-    "id": "a19de5f5-04f2-518d-83da-487a080564a6",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "process_creation",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "Image",
-      "ParentImage"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((ParentImage LIKE '%\\\\winword.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\excel.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\powerpnt.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\outlook.exe' ESCAPE '\\') AND (Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\wscript.exe' ESCAPE '\\' OR Image LIKE '%\\\\mshta.exe' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "test",
-    "tags": [
-      "attack.t1566.001",
-      "wrg.observed.actor.anubis_ransomware",
-      "wrg.severity.high",
-      "wrg.observed",
-      "wrg.tactic.initial_access"
-    ],
-    "title": "Script or shell started by an Office or mail program -- T1566.001 - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Security"
-    ],
-    "description": "Generic detection for MITRE technique T1566.001, tagged for one actor: anubis_ransomware. The logic is a generic pattern, not taken from the reporting on this actor, so a hit does not say who is responsible.",
-    "eventid": [
-      4688
-    ],
-    "falsepositives": [
-      "A signed, macro-enabled internal business template that legitimately shells out to a script for document automation"
-    ],
-    "filename": "resources/examples/initial_access/observed_inc_ransom_t1566_001.yml",
-    "id": "a19de5f5-04f2-518d-83da-487a080564a6",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "NewProcessName",
-      "ParentProcessName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((ParentProcessName LIKE '%\\\\winword.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\excel.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\powerpnt.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\outlook.exe' ESCAPE '\\') AND (NewProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wscript.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\mshta.exe' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "test",
-    "tags": [
-      "attack.t1566.001",
-      "wrg.observed.actor.anubis_ransomware",
-      "wrg.severity.high",
-      "wrg.observed",
-      "wrg.tactic.initial_access"
-    ],
-    "title": "Script or shell started by an Office or mail program -- T1566.001 - Generic"
   },
   {
     "author": "Nasreddine Bencherchali (Nextron Systems)",
@@ -261899,90 +262627,6 @@
       "attack.t1059.001"
     ],
     "title": "Invoke-Obfuscation CLIP+ Launcher - Generic"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "The Neural Override RAT persists through a Run value named SystemHelper.",
-    "eventid": [
-      13
-    ],
-    "falsepositives": [
-      "Software that names its autostart value this way."
-    ],
-    "filename": "resources/examples/persistence/observed_neural_override_systemhelper_run_key_t1547_001.yml",
-    "id": "b22efa0c-9a55-5d21-b7d9-cc83e1958992",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "registry_set",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "TargetObject"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=13 AND TargetObject LIKE '%\\\\CurrentVersion\\\\Run\\\\SystemHelper' ESCAPE '\\')"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.persistence",
-      "attack.t1547.001",
-      "wrg.observed",
-      "wrg.severity.high"
-    ],
-    "title": "Run Value SystemHelper Set - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
-    "channel": [
-      "Security"
-    ],
-    "description": "The Neural Override RAT persists through a Run value named SystemHelper.",
-    "eventid": [
-      4657
-    ],
-    "falsepositives": [
-      "Software that names its autostart value this way."
-    ],
-    "filename": "resources/examples/persistence/observed_neural_override_systemhelper_run_key_t1547_001.yml",
-    "id": "b22efa0c-9a55-5d21-b7d9-cc83e1958992",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "ObjectName",
-      "OperationType"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND ((EventID=4657 AND OperationType='Existing registry value modified') AND ObjectName LIKE '%\\\\CurrentVersion\\\\Run\\\\SystemHelper' ESCAPE '\\')"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.persistence",
-      "attack.t1547.001",
-      "wrg.observed",
-      "wrg.severity.high"
-    ],
-    "title": "Run Value SystemHelper Set - Generic"
   },
   {
     "author": "frack113",
@@ -272041,91 +272685,6 @@
     "title": "Suspicious PsExec Execution"
   },
   {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "After a fake IT support session an MSI installs a portable Node.js under LocalAppData and starts it through WScript to run an encrypted implant.",
-    "eventid": [
-      1
-    ],
-    "falsepositives": [
-      "An application that ships its own Node.js and starts it from a script."
-    ],
-    "filename": "resources/examples/execution/observed_teams_itsupport_node_from_appdata_t1059_007.yml",
-    "id": "c48d5db1-d155-5fba-8b67-bf238ad1ac50",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "process_creation",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "Image",
-      "ParentImage"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (ParentImage LIKE '%\\\\wscript.exe' ESCAPE '\\' AND Image LIKE '%\\\\node.exe' ESCAPE '\\' AND Image LIKE '%\\\\AppData\\\\Local\\\\%' ESCAPE '\\'))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.execution",
-      "attack.t1059.007",
-      "wrg.observed",
-      "wrg.severity.high"
-    ],
-    "title": "Script Host Starts Node.js From LocalAppData - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
-    "channel": [
-      "Security"
-    ],
-    "description": "After a fake IT support session an MSI installs a portable Node.js under LocalAppData and starts it through WScript to run an encrypted implant.",
-    "eventid": [
-      4688
-    ],
-    "falsepositives": [
-      "An application that ships its own Node.js and starts it from a script."
-    ],
-    "filename": "resources/examples/execution/observed_teams_itsupport_node_from_appdata_t1059_007.yml",
-    "id": "c48d5db1-d155-5fba-8b67-bf238ad1ac50",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "NewProcessName",
-      "ParentProcessName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (ParentProcessName LIKE '%\\\\wscript.exe' ESCAPE '\\' AND NewProcessName LIKE '%\\\\node.exe' ESCAPE '\\' AND NewProcessName LIKE '%\\\\AppData\\\\Local\\\\%' ESCAPE '\\'))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.execution",
-      "attack.t1059.007",
-      "wrg.observed",
-      "wrg.severity.high"
-    ],
-    "title": "Script Host Starts Node.js From LocalAppData - Generic"
-  },
-  {
     "author": "Dragon-ThreatResearchHQ",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -273046,95 +273605,6 @@
       "attack.stealth"
     ],
     "title": "Uncommon File Creation By Mysql Daemon Process"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Generic detection for T1027. Many tools and attackers encode commands this way, so a hit does not identify the attacker. The rule named ALPHV and APT45 until 2026-12-26; the reports cited for them do not describe this. Merged on 2026-12-22 from 2 rules with identical logic (their ids are listed under related). A long base64 value is checked only for the listed script and decoding programs, so a renamed copy of one is missed.",
-    "eventid": [
-      1
-    ],
-    "falsepositives": [
-      "Deployment tools that start PowerShell or cmd.exe with a long base64 argument",
-      "Commercial installers and licensing wrappers that ship packed or obfuscated payloads"
-    ],
-    "filename": "resources/examples/stealth/observed_shared_t1027_encoded_powershell_or_long_base64_blob.yml",
-    "id": "c63c068e-58f0-5920-b556-acd1b4bb4563",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "process_creation",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "Image",
-      "ParentImage"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) OR ((Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\wscript.exe' ESCAPE '\\' OR Image LIKE '%\\\\cscript.exe' ESCAPE '\\' OR Image LIKE '%\\\\mshta.exe' ESCAPE '\\' OR Image LIKE '%\\\\certutil.exe' ESCAPE '\\' OR Image LIKE '%\\\\rundll32.exe' ESCAPE '\\' OR Image LIKE '%\\\\regsvr32.exe' ESCAPE '\\' OR Image LIKE '%\\\\python.exe' ESCAPE '\\') AND CommandLine REGEXP '[A-Za-z0-9+/]{200,}={0,2}')) AND (NOT COALESCE((ParentImage LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "test",
-    "tags": [
-      "attack.t1027",
-      "wrg.severity.high",
-      "wrg.observed",
-      "wrg.tactic.stealth"
-    ],
-    "title": "PowerShell with an Encoded Command or Long Base64 Blob - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Security"
-    ],
-    "description": "Generic detection for T1027. Many tools and attackers encode commands this way, so a hit does not identify the attacker. The rule named ALPHV and APT45 until 2026-12-26; the reports cited for them do not describe this. Merged on 2026-12-22 from 2 rules with identical logic (their ids are listed under related). A long base64 value is checked only for the listed script and decoding programs, so a renamed copy of one is missed.",
-    "eventid": [
-      4688
-    ],
-    "falsepositives": [
-      "Deployment tools that start PowerShell or cmd.exe with a long base64 argument",
-      "Commercial installers and licensing wrappers that ship packed or obfuscated payloads"
-    ],
-    "filename": "resources/examples/stealth/observed_shared_t1027_encoded_powershell_or_long_base64_blob.yml",
-    "id": "c63c068e-58f0-5920-b556-acd1b4bb4563",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "NewProcessName",
-      "ParentProcessName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((((NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\') AND (CommandLine LIKE '% -enc %' ESCAPE '\\' OR CommandLine LIKE '% -EncodedCommand %' ESCAPE '\\' OR CommandLine LIKE '% -e %' ESCAPE '\\')) OR ((NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wscript.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\cscript.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\mshta.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\certutil.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\rundll32.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\regsvr32.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\python.exe' ESCAPE '\\') AND CommandLine REGEXP '[A-Za-z0-9+/]{200,}={0,2}')) AND (NOT COALESCE((ParentProcessName LIKE '%\\\\CcmExec.exe' ESCAPE '\\' AND CommandLine LIKE '% -NoProfile -EncodedCommand %' ESCAPE '\\'), 0))))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "test",
-    "tags": [
-      "attack.t1027",
-      "wrg.severity.high",
-      "wrg.observed",
-      "wrg.tactic.stealth"
-    ],
-    "title": "PowerShell with an Encoded Command or Long Base64 Blob - Generic"
   },
   {
     "author": "mdecrevoisier",
@@ -286608,48 +287078,6 @@
     "title": "Renamed Cloudflared.EXE Execution - Generic"
   },
   {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Generic detection for MITRE technique T1588, a DNS query for a threat-intelligence or malware-analysis site from a program that is not a browser. No report is cited for it, so the rule names no actor.",
-    "eventid": [
-      22
-    ],
-    "falsepositives": [
-      "Approved threat-intelligence research, marketing account administration, or controlled account-provisioning can produce the same telemetry."
-    ],
-    "filename": "resources/examples/resource_development/observed_apt45_t1588.yml",
-    "id": "e0d4ff12-67ef-57bf-9f8d-91a3e2474ce6",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "dns_query",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "Image",
-      "QueryName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND ((QueryName LIKE '%virustotal.com%' ESCAPE '\\' OR QueryName LIKE '%hybrid-analysis.com%' ESCAPE '\\' OR QueryName LIKE '%any.run%' ESCAPE '\\' OR QueryName LIKE '%joesandbox.com%' ESCAPE '\\' OR QueryName LIKE '%abuse.ch%' ESCAPE '\\' OR QueryName LIKE '%crt.sh%' ESCAPE '\\') AND (NOT COALESCE((Image LIKE '%\\\\msedge.exe' ESCAPE '\\' OR Image LIKE '%\\\\chrome.exe' ESCAPE '\\' OR Image LIKE '%\\\\firefox.exe' ESCAPE '\\'), 0))))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "test",
-    "tags": [
-      "attack.t1588",
-      "wrg.observed",
-      "wrg.severity.high"
-    ],
-    "title": "Threat-intelligence or sandbox site looked up outside a browser -- T1588"
-  },
-  {
     "author": "Florian Roth (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-PowerShell/Operational",
@@ -291246,115 +291674,6 @@
       "attack.t1566.001"
     ],
     "title": "Suspicious HH.EXE Execution - Generic"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from StepSecurity disclosure)",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Campaign-bound sigma detection for the nx-console VS Code extension supply chain compromise (StepSecurity disclosure 2026-05-18; nrwl.angular-console v18.95.0 approximately 11-minute malicious window). Attack chain: (1) Orphan commit payload published from the official nrwl/nx GitHub repository, appearing legitimate at install time. (2) Post-install multi-stage credential stealer harvests GitHub tokens, npm tokens, AWS keys, HashiCorp Vault tokens, kubeconfig files, and 1Password vault items. (3) Triple-channel exfiltration over HTTPS, GitHub API write, and DNS tunneling (3 independent egress paths to defeat single-channel block lists). NOVEL: First-of-kind Sigstore provenance bypass -- attackers used stolen npm OIDC tokens to request Fulcio certificate issuance and produce SLSA provenance attestations, breaking the industry-wide signature-trust assumption for the ecosystem. Sigma rule flags VS Code extension install events targeting nrwl.angular-console at affected versions, plus suspicious child processes spawned from the extension host (PowerShell / curl / wget / node egress to api.github.com or non-standard DNS resolvers after extension install). Related rules: Nx campaign cluster -- Mini Shai-Hulud npm + s1ngularity CLI + ClawHavoc Claude Skills + nx-console VS Code. Cross-reference observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml, observed_s1ngularity_nx_npm_token_exfil_t1195_002.yml, and observed_clawhavoc_claude_skills_t1195_002.yml in the same corpus. Source: multi-source disclosure (StepSecurity blog 2026-05-18 direct; amplified by industry reporting). Aggregated from 1 first-party StepSecurity disclosure 2026-05-18.",
-    "eventid": [
-      1
-    ],
-    "falsepositives": [
-      "Legitimate developer install of nrwl.angular-console at safe versions (not v18.95.0; verify version pin against StepSecurity disclosure window) -- tune CommandLine substring to include affected version marker",
-      "Developer-tool egress to api.github.com is normal for project workflow -- combine parent-image VS Code filter AND credential-file substring to reduce noise",
-      "Legitimate Sigstore signing workflow (cosign / rekor) by your own release pipelines -- exclude known build identities from the selection_sigstore_artifact_indicator selection"
-    ],
-    "filename": "resources/examples/initial_access/observed_nx_console_t1195_002.yml",
-    "id": "e8b66877-6d6f-4fee-92a6-96248e91e242",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "process_creation",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "Image",
-      "ParentImage"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (((ParentImage LIKE '%\\\\Code.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\Code - Insiders.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\cursor.exe' ESCAPE '\\') AND (CommandLine LIKE '%nrwl.angular-console%' ESCAPE '\\' OR CommandLine LIKE '%nrwl-angular-console%' ESCAPE '\\')) OR ((ParentImage LIKE '%\\\\Code.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\Code - Insiders.exe' ESCAPE '\\') AND (Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR Image LIKE '%\\\\curl.exe' ESCAPE '\\' OR Image LIKE '%\\\\wget.exe' ESCAPE '\\' OR Image LIKE '%\\\\node.exe' ESCAPE '\\') AND (CommandLine LIKE '%api.github.com%' ESCAPE '\\' OR CommandLine LIKE '%oauth/token%' ESCAPE '\\' OR CommandLine LIKE '%.npmrc%' ESCAPE '\\' OR CommandLine LIKE '%.aws/credentials%' ESCAPE '\\' OR CommandLine LIKE '%.kube/config%' ESCAPE '\\' OR CommandLine LIKE '%vault.token%' ESCAPE '\\' OR CommandLine LIKE '%1password%' ESCAPE '\\')) OR (CommandLine LIKE '%fulcio.sigstore.dev%' ESCAPE '\\' OR CommandLine LIKE '%rekor.sigstore.dev%' ESCAPE '\\' OR CommandLine LIKE '%--identity-token%' ESCAPE '\\' OR CommandLine LIKE '%cosign sign-blob%' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1195.002",
-      "attack.t1041",
-      "attack.t1552",
-      "attack.t1071",
-      "wrg.observed.campaign.nx_console_supply_chain",
-      "wrg.observed.cluster.nx_campaign_4_vector",
-      "wrg.observed.cluster.nx_campaign_4_vector_complete",
-      "wrg.observed.source.stepsecurity_2026_05_18",
-      "wrg.observed.vector.vscode_extension_compromise",
-      "wrg.observed.novel.sigstore_provenance_bypass",
-      "wrg.severity.high",
-      "wrg.observed",
-      "wrg.tactic.initial_access"
-    ],
-    "title": "nx-console VS Code Extension Compromise -- T1195.002 multi-stage credential stealer (StepSecurity 2026-05-18) - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from StepSecurity disclosure)",
-    "channel": [
-      "Security"
-    ],
-    "description": "Campaign-bound sigma detection for the nx-console VS Code extension supply chain compromise (StepSecurity disclosure 2026-05-18; nrwl.angular-console v18.95.0 approximately 11-minute malicious window). Attack chain: (1) Orphan commit payload published from the official nrwl/nx GitHub repository, appearing legitimate at install time. (2) Post-install multi-stage credential stealer harvests GitHub tokens, npm tokens, AWS keys, HashiCorp Vault tokens, kubeconfig files, and 1Password vault items. (3) Triple-channel exfiltration over HTTPS, GitHub API write, and DNS tunneling (3 independent egress paths to defeat single-channel block lists). NOVEL: First-of-kind Sigstore provenance bypass -- attackers used stolen npm OIDC tokens to request Fulcio certificate issuance and produce SLSA provenance attestations, breaking the industry-wide signature-trust assumption for the ecosystem. Sigma rule flags VS Code extension install events targeting nrwl.angular-console at affected versions, plus suspicious child processes spawned from the extension host (PowerShell / curl / wget / node egress to api.github.com or non-standard DNS resolvers after extension install). Related rules: Nx campaign cluster -- Mini Shai-Hulud npm + s1ngularity CLI + ClawHavoc Claude Skills + nx-console VS Code. Cross-reference observed_mini_shai_hulud_npm_supply_chain_c2_t1071.yml, observed_s1ngularity_nx_npm_token_exfil_t1195_002.yml, and observed_clawhavoc_claude_skills_t1195_002.yml in the same corpus. Source: multi-source disclosure (StepSecurity blog 2026-05-18 direct; amplified by industry reporting). Aggregated from 1 first-party StepSecurity disclosure 2026-05-18.",
-    "eventid": [
-      4688
-    ],
-    "falsepositives": [
-      "Legitimate developer install of nrwl.angular-console at safe versions (not v18.95.0; verify version pin against StepSecurity disclosure window) -- tune CommandLine substring to include affected version marker",
-      "Developer-tool egress to api.github.com is normal for project workflow -- combine parent-image VS Code filter AND credential-file substring to reduce noise",
-      "Legitimate Sigstore signing workflow (cosign / rekor) by your own release pipelines -- exclude known build identities from the selection_sigstore_artifact_indicator selection"
-    ],
-    "filename": "resources/examples/initial_access/observed_nx_console_t1195_002.yml",
-    "id": "e8b66877-6d6f-4fee-92a6-96248e91e242",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "NewProcessName",
-      "ParentProcessName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (((ParentProcessName LIKE '%\\\\Code.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\Code - Insiders.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\cursor.exe' ESCAPE '\\') AND (CommandLine LIKE '%nrwl.angular-console%' ESCAPE '\\' OR CommandLine LIKE '%nrwl-angular-console%' ESCAPE '\\')) OR ((ParentProcessName LIKE '%\\\\Code.exe' ESCAPE '\\' OR ParentProcessName LIKE '%\\\\Code - Insiders.exe' ESCAPE '\\') AND (NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\curl.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wget.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\node.exe' ESCAPE '\\') AND (CommandLine LIKE '%api.github.com%' ESCAPE '\\' OR CommandLine LIKE '%oauth/token%' ESCAPE '\\' OR CommandLine LIKE '%.npmrc%' ESCAPE '\\' OR CommandLine LIKE '%.aws/credentials%' ESCAPE '\\' OR CommandLine LIKE '%.kube/config%' ESCAPE '\\' OR CommandLine LIKE '%vault.token%' ESCAPE '\\' OR CommandLine LIKE '%1password%' ESCAPE '\\')) OR (CommandLine LIKE '%fulcio.sigstore.dev%' ESCAPE '\\' OR CommandLine LIKE '%rekor.sigstore.dev%' ESCAPE '\\' OR CommandLine LIKE '%--identity-token%' ESCAPE '\\' OR CommandLine LIKE '%cosign sign-blob%' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1195.002",
-      "attack.t1041",
-      "attack.t1552",
-      "attack.t1071",
-      "wrg.observed.campaign.nx_console_supply_chain",
-      "wrg.observed.cluster.nx_campaign_4_vector",
-      "wrg.observed.cluster.nx_campaign_4_vector_complete",
-      "wrg.observed.source.stepsecurity_2026_05_18",
-      "wrg.observed.vector.vscode_extension_compromise",
-      "wrg.observed.novel.sigstore_provenance_bypass",
-      "wrg.severity.high",
-      "wrg.observed",
-      "wrg.tactic.initial_access"
-    ],
-    "title": "nx-console VS Code Extension Compromise -- T1195.002 multi-stage credential stealer (StepSecurity 2026-05-18) - Generic"
   },
   {
     "author": "WinstonRedGuard -- sigma plugin observed rules",
@@ -297376,91 +297695,6 @@
     "title": "Stickey key called CMD via command execution (hash detection) - Generic"
   },
   {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "The NIK C2 implant registers a fake lock screen under a Run value named SystemLock.",
-    "eventid": [
-      1
-    ],
-    "falsepositives": [
-      "A kiosk product that names its autostart value this way."
-    ],
-    "filename": "resources/examples/persistence/observed_nikc2_systemlock_run_key_t1547_001.yml",
-    "id": "f3175c75-8036-51ed-ab91-9fff8140287d",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "process_creation",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "Image"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND (Image LIKE '%\\\\reg.exe' ESCAPE '\\' AND (CommandLine LIKE '%CurrentVersion\\\\Run%' ESCAPE '\\' AND CommandLine LIKE '%SystemLock%' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.persistence",
-      "attack.t1547.001",
-      "wrg.observed",
-      "wrg.severity.high"
-    ],
-    "title": "Run Key SystemLock Added - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
-    "channel": [
-      "Security"
-    ],
-    "description": "The NIK C2 implant registers a fake lock screen under a Run value named SystemLock.",
-    "eventid": [
-      4688
-    ],
-    "falsepositives": [
-      "A kiosk product that names its autostart value this way."
-    ],
-    "filename": "resources/examples/persistence/observed_nikc2_systemlock_run_key_t1547_001.yml",
-    "id": "f3175c75-8036-51ed-ab91-9fff8140287d",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "NewProcessName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND (NewProcessName LIKE '%\\\\reg.exe' ESCAPE '\\' AND (CommandLine LIKE '%CurrentVersion\\\\Run%' ESCAPE '\\' AND CommandLine LIKE '%SystemLock%' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.persistence",
-      "attack.t1547.001",
-      "wrg.observed",
-      "wrg.severity.high"
-    ],
-    "title": "Run Key SystemLock Added - Generic"
-  },
-  {
     "author": "Markus Neis, Nasreddine Bencherchali (Nextron Systems), Mustafa Kaan Demir, Georg Lauenstein",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -300322,49 +300556,6 @@
       "attack.t1572"
     ],
     "title": "Potential RDP Tunneling Via SSH - Generic"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Detects two files from a Qilin intrusion described by Sophos, only when they are written under a SYSVOL share. IPScanner.ps1 is the logon script that harvested passwords saved in Chrome. LD is the SQLite file it wrote back to a folder named after each computer. The script also wrote temp.log, which is left out because the name is common. An attacker who renames both files is missed. Watch the domain controllers, where the share is stored.",
-    "eventid": [
-      11
-    ],
-    "falsepositives": [
-      "An administrator's own logon script or data file with one of these names in SYSVOL"
-    ],
-    "filename": "resources/examples/credential_access/observed_qilin_t1555.yml",
-    "id": "f85540e1-5e73-545a-91b3-5745cfc2e00a",
-    "level": "high",
-    "license": "MIT",
-    "logsource": {
-      "category": "file_event",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "TargetFilename"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=11 AND (TargetFilename LIKE '%\\\\SYSVOL\\\\%' ESCAPE '\\' AND (TargetFilename LIKE '%\\\\IPScanner.ps1' ESCAPE '\\' OR TargetFilename LIKE '%\\\\LD' ESCAPE '\\')))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1555",
-      "wrg.observed.actor.qilin",
-      "wrg.severity.high",
-      "wrg.observed",
-      "wrg.tactic.credential_access"
-    ],
-    "title": "Qilin -- T1555 Browser Password Harvest Written To SYSVOL"
   },
   {
     "author": "Roberto Rodriguez @Cyb3rWard0g",
@@ -305779,103 +305970,6 @@
       "attack.privilege-escalation"
     ],
     "title": "Persistence Via Sticky Key Backdoor - Generic"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Real, actively-exploited-as-a-zero-day on-premises SharePoint Server deserialization RCE (CVE-2026-58644, CVSS 9.8), confirmed by Microsoft's own advisory and added to CISA's Known Exploited Vulnerabilities catalog 2026-07-16 (agencies given a 3-day remediation deadline). Post-exploitation activity including IIS machine-key theft and malware deployment is documented in Microsoft's and CISA's advisories. Verification discipline: multiple independent write-ups covering this specific CVE (Rapid7, Resecurity) DISAGREE on -- or in Rapid7's case, explicitly state as not yet publicly disclosed -- the exact vulnerable endpoint path and webshell filenames some secondary sources list (several of those specifics match the well-known, prior 'ToolShell' SharePoint chain from 2025 and may be conflated with it rather than confirmed for this CVE). Those specifics are deliberately NOT encoded here. What IS independently corroborated across sources for this exploitation wave, and is also simply how this CVE class works mechanically (the deserialization payload executes inside the IIS worker process): w3wp.exe spawning a command shell or script-interpreter child process, particularly PowerShell invoked with an encoded/obfuscated command flag -- a legitimate SharePoint worker process has no normal reason to spawn any of these.",
-    "eventid": [
-      1
-    ],
-    "falsepositives": [
-      "SharePoint farm administration scripts or approved third-party web parts that legitimately shell out from the IIS worker process -- rare, but confirm against a documented baseline before dismissing a hit",
-      "Endpoint/EDR agents that inject monitoring child processes under IIS worker processes"
-    ],
-    "filename": "resources/examples/initial_access/observed_sharepoint_cve_2026_58644_w3wp_shell_spawn_t1190.yml",
-    "id": "11888dcb-4313-53f4-9b1e-2d5a6c61b0d2",
-    "level": "critical",
-    "license": "MIT",
-    "logsource": {
-      "category": "process_creation",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "Image",
-      "ParentImage"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((ParentImage LIKE '%\\\\w3wp.exe' ESCAPE '\\' AND (Image LIKE '%\\\\cmd.exe' ESCAPE '\\' OR Image LIKE '%\\\\powershell.exe' ESCAPE '\\' OR Image LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR Image LIKE '%\\\\csc.exe' ESCAPE '\\' OR Image LIKE '%\\\\cscript.exe' ESCAPE '\\' OR Image LIKE '%\\\\wscript.exe' ESCAPE '\\')) OR (ParentImage LIKE '%\\\\w3wp.exe' ESCAPE '\\' AND (CommandLine LIKE '%-EncodedCommand%' ESCAPE '\\' OR CommandLine LIKE '%-enc %' ESCAPE '\\' OR CommandLine LIKE '%-ec %' ESCAPE '\\'))))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1190",
-      "attack.t1059.001",
-      "cve.2026-58644",
-      "wrg.observed.campaign.sharepoint_cve_2026_58644",
-      "wrg.observed.vector.iis_worker_process_shell_spawn",
-      "wrg.severity.critical",
-      "wrg.observed",
-      "wrg.tactic.initial_access"
-    ],
-    "title": "SharePoint Server CVE-2026-58644 RCE -- w3wp.exe spawning a shell/script interpreter (2026-07) - Sysmon"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Security"
-    ],
-    "description": "Real, actively-exploited-as-a-zero-day on-premises SharePoint Server deserialization RCE (CVE-2026-58644, CVSS 9.8), confirmed by Microsoft's own advisory and added to CISA's Known Exploited Vulnerabilities catalog 2026-07-16 (agencies given a 3-day remediation deadline). Post-exploitation activity including IIS machine-key theft and malware deployment is documented in Microsoft's and CISA's advisories. Verification discipline: multiple independent write-ups covering this specific CVE (Rapid7, Resecurity) DISAGREE on -- or in Rapid7's case, explicitly state as not yet publicly disclosed -- the exact vulnerable endpoint path and webshell filenames some secondary sources list (several of those specifics match the well-known, prior 'ToolShell' SharePoint chain from 2025 and may be conflated with it rather than confirmed for this CVE). Those specifics are deliberately NOT encoded here. What IS independently corroborated across sources for this exploitation wave, and is also simply how this CVE class works mechanically (the deserialization payload executes inside the IIS worker process): w3wp.exe spawning a command shell or script-interpreter child process, particularly PowerShell invoked with an encoded/obfuscated command flag -- a legitimate SharePoint worker process has no normal reason to spawn any of these.",
-    "eventid": [
-      4688
-    ],
-    "falsepositives": [
-      "SharePoint farm administration scripts or approved third-party web parts that legitimately shell out from the IIS worker process -- rare, but confirm against a documented baseline before dismissing a hit",
-      "Endpoint/EDR agents that inject monitoring child processes under IIS worker processes"
-    ],
-    "filename": "resources/examples/initial_access/observed_sharepoint_cve_2026_58644_w3wp_shell_spawn_t1190.yml",
-    "id": "11888dcb-4313-53f4-9b1e-2d5a6c61b0d2",
-    "level": "critical",
-    "license": "MIT",
-    "logsource": {
-      "product": "windows",
-      "service": "security"
-    },
-    "required_fields": [
-      "Channel",
-      "CommandLine",
-      "EventID",
-      "NewProcessName",
-      "ParentProcessName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Security' AND (EventID=4688 AND ((ParentProcessName LIKE '%\\\\w3wp.exe' ESCAPE '\\' AND (NewProcessName LIKE '%\\\\cmd.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\powershell.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\pwsh.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\csc.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\cscript.exe' ESCAPE '\\' OR NewProcessName LIKE '%\\\\wscript.exe' ESCAPE '\\')) OR (ParentProcessName LIKE '%\\\\w3wp.exe' ESCAPE '\\' AND (CommandLine LIKE '%-EncodedCommand%' ESCAPE '\\' OR CommandLine LIKE '%-enc %' ESCAPE '\\' OR CommandLine LIKE '%-ec %' ESCAPE '\\'))))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1190",
-      "attack.t1059.001",
-      "cve.2026-58644",
-      "wrg.observed.campaign.sharepoint_cve_2026_58644",
-      "wrg.observed.vector.iis_worker_process_shell_spawn",
-      "wrg.severity.critical",
-      "wrg.observed",
-      "wrg.tactic.initial_access"
-    ],
-    "title": "SharePoint Server CVE-2026-58644 RCE -- w3wp.exe spawning a shell/script interpreter (2026-07) - Generic"
   },
   {
     "author": "Florian Roth (Nextron Systems)",
@@ -313153,55 +313247,6 @@
     "title": "FoggyWeb Backdoor DLL Loading"
   },
   {
-    "author": "WinstonRedGuard -- sigma plugin observed rules (derived from breach corpus)",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Real, actively-spreading npm supply chain worm (T1195.002), disclosed 2026-08-04, cross-verified across multiple independent outlets (Wiz, The Hacker News, Socket.dev, Snyk, Aikido). Attacker compromised the GitHub account of the maintainer behind keyv (127M weekly npm downloads) and the same maintainer's other packages (cacheable, flat-cache, file-entry-cache) -- pushed malicious commits directly to main and cut new releases with valid GitHub-Actions-signed provenance, so the poisoned versions carry a legitimate-looking supply-chain attestation. Spread to 400+ packages as of disclosure. Malicious releases add a preinstall hook that downloads the Bun runtime and runs a large obfuscated stealer targeting .npmrc/GitHub-CLI/AWS/Vault/Kubernetes credentials, crypto wallets, and AI tool config files (Claude, OpenAI, Cursor, Gemini); attempts persistence via Claude Code hooks and VS Code tasks.json. Self-propagating: uses stolen credentials to push the same payload to other maintainers/repos (worm behavior). C2 mechanism: rather than embedding domains directly, the payload resolves its C2 domain via an on-chain lookup (eth_call) against an Ethereum smart contract (StringListStore, 0xE1f2395ee43e45A1556EC6438a88c31B83493103 -- address confirmed independently by the second source, since the first didn't disclose one), currently returning npm-cache.com -- allowing infrastructure rotation without a payload update. Unit 42 (same campaign, called ChainDrop) reports pypi-get.com and js-mirror.com, registered with npm-cache.com and listed on the contract for a few hours, and a rotation to awqhnjewqjkl.icu on 2026-08-04. Verification discipline: detects only the C2 domains named above. The first source's additional detail (dropped file node_modules/keyv/Math_Symbol.js, a specific 'Bun/1.3.13' user-agent string) was not independently repeated by the second source at the time of writing, so was deliberately left out of this rule's detection logic rather than encoded as confirmed fact. Aggregated from 2 independent-source campaign disclosures, 2026-08-04.",
-    "eventid": [
-      22
-    ],
-    "falsepositives": [
-      "Threat-intel enrichment tooling or a sandbox resolving the indicator domain during analysis",
-      "The security team's own verification lookups after this rule fires"
-    ],
-    "filename": "resources/examples/command_and_control/observed_keyv_cacheable_npm_worm_eth_c2_t1195_002.yml",
-    "id": "64f7123f-193b-552e-8f42-f8738634b717",
-    "level": "critical",
-    "license": "MIT",
-    "logsource": {
-      "category": "dns_query",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "QueryName"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=22 AND (QueryName LIKE '%npm-cache.com%' ESCAPE '\\' OR QueryName LIKE '%pypi-get.com%' ESCAPE '\\' OR QueryName LIKE '%js-mirror.com%' ESCAPE '\\' OR QueryName LIKE '%awqhnjewqjkl.icu%' ESCAPE '\\'))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.t1195.002",
-      "attack.t1071.001",
-      "wrg.observed.campaign.keyv_cacheable_npm_worm",
-      "wrg.observed.ioc.npm_cache_com_domain",
-      "wrg.observed.ioc.eth_c2_0xe1f2395ee43e45a1556ec6438a88c31b83493103",
-      "wrg.observed.vector.npm_maintainer_account_compromise",
-      "wrg.observed.vector.malicious_release_valid_provenance",
-      "wrg.severity.critical",
-      "wrg.observed",
-      "wrg.tactic.command_and_control"
-    ],
-    "title": "Keyv/cacheable npm supply chain worm -- Ethereum-smart-contract C2 (2026-08-04)"
-  },
-  {
     "author": "Florian Roth (Nextron Systems)",
     "channel": [
       "Microsoft-Windows-Sysmon/Operational"
@@ -315165,51 +315210,6 @@
       "attack.t1003.002"
     ],
     "title": "SAM and SYSTEM Registry Hive Dump"
-  },
-  {
-    "author": "WinstonRedGuard -- sigma plugin observed rules",
-    "channel": [
-      "Microsoft-Windows-Sysmon/Operational"
-    ],
-    "description": "Detects the driver reported in the Osiris intrusion, by SHA-256 or by the file name multia.sys. Symantec identifies it as Poortry (Abyssworker) posing as a Malwarebytes anti-exploit driver. A rebuilt driver under another name is missed.",
-    "eventid": [
-      6
-    ],
-    "falsepositives": [
-      "An unrelated driver named multia.sys."
-    ],
-    "filename": "resources/examples/defense_impairment/observed_osiris_t1685.yml",
-    "id": "7d1abfb6-be99-5c82-89f8-799e73e7f206",
-    "level": "critical",
-    "license": "MIT",
-    "logsource": {
-      "category": "driver_load",
-      "product": "windows",
-      "service": "sysmon"
-    },
-    "required_fields": [
-      "Channel",
-      "EventID",
-      "Hashes",
-      "ImageLoaded"
-    ],
-    "result_type": "event",
-    "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=6 AND (ImageLoaded LIKE '%\\\\multia.sys' ESCAPE '\\' OR Hashes LIKE '%44748C22BAEC61A0A3BD68B5739736FA15C479A3B28C1A0F9324823FC4E3FE34%' ESCAPE '\\'))"
-    ],
-    "schema_version": 2,
-    "source": "wrg11",
-    "source_table": "logs",
-    "status": "experimental",
-    "tags": [
-      "attack.defense-impairment",
-      "attack.t1685",
-      "wrg.observed",
-      "wrg.observed.actor.osiris",
-      "wrg.severity.critical",
-      "wrg.tactic.defense_impairment"
-    ],
-    "title": "Osiris -- T1685 Poortry Driver Load"
   },
   {
     "author": "Tyrian",
