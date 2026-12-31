@@ -51,11 +51,11 @@
   "official_baseline": {
     "artifacts": {
       "rules_linux.json": "15987ff5b80aaddf84724dd38fdbf8cd9cbff089ba47d8613802d1d31f0a0c0f",
-      "rules_windows_generic.json": "a03d3d3085782759c086e339a3e1e3313d6f430f61eb4fabfd11fe040552e340",
-      "rules_windows_sysmon.json": "68d04ea5e1b328a8ff5853e8e85485139388ef4691bb6c15204432dd714d831f"
+      "rules_windows_generic.json": "04256bc251623755de4c58d07cd1de214a756ef784c650f9bce5441130db53a6",
+      "rules_windows_sysmon.json": "08ef75771d1fdce94a7b22d5761ca0092e6d109dc2556be18ef8b818761241c6"
     },
     "repository": "SigmaHQ/sigma",
-    "revision": "7e5653f48a85fd2e12f79f2ead7451776e49dce0"
+    "revision": "7421f5e4ffa9edc630c54fcd7dd34c57203ac1c8"
   },
   "official_duplicates_removed": {
     "native/correlations": 0,
@@ -2559,7 +2559,7 @@
     }
   ],
   "repository": "Yamato-Security/hayabusa-rules",
-  "revision": "259081afba55d11a2d121dc86116243a46781051",
+  "revision": "02ab92e70bdab57c3b4caa0c30e73c991915c06a",
   "source": "hayabusa",
   "status": "validated",
   "tools": {

@@ -37,7 +37,7 @@
       },
       "license": "DRL-1.1",
       "repository": "Yamato-Security/hayabusa-rules",
-      "revision": "259081afba55d11a2d121dc86116243a46781051",
+      "revision": "02ab92e70bdab57c3b4caa0c30e73c991915c06a",
       "status": "current"
     },
     "huntress": {
@@ -105,11 +105,11 @@
     },
     "sigmahq": {
       "artifacts": {
-        "rules_windows_merged.json": "e3aa14356ee5ffeb515f6b515246048bf6c8cbd7397f3bf80c80cb6333313919"
+        "rules_windows_merged.json": "4d4d7aab1be3c3a9144444cce0bb1c3c8b22cd10c77d6938b9c28bcdc5f732ee"
       },
       "license": "DRL-1.1",
       "repository": "SigmaHQ/sigma",
-      "revision": "7e5653f48a85fd2e12f79f2ead7451776e49dce0",
+      "revision": "7421f5e4ffa9edc630c54fcd7dd34c57203ac1c8",
       "status": "current"
     },
     "tsale": {
@@ -136,7 +136,7 @@
       },
       "license": "MIT",
       "repository": "WRG-11/wrg-sigma-rules",
-      "revision": "706e7980dfc30309cea4286ff0014aadb00dc1b9",
+      "revision": "b25d8208bf040e27f7c899461205dccf4b601a01",
       "status": "current"
     }
   },

@@ -15978,7 +15978,7 @@
       "path": "rules-emerging-threats/2024/TA/Forest-Blizzard/file_event_win_apt_forest_blizzard_constrained_js.yml",
       "profile": "generic",
       "reason": "no mapping for logsource in this profile",
-      "sha256": "a14454dd408587511f07c715acbc253d38f262b10d4adce38fde46f7fca27370"
+      "sha256": "de080fa988c6f5ffc829df16da4d80e061e62f82d66c0f50bed80dc61a9cdcdb"
     },
     {
       "document": "0",
@@ -28823,7 +28823,7 @@
       "path": "rules/windows/process_creation/proc_creation_win_hktl_crackmapexec_execution.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "b5025160d8050b272b0801762cf4d6cdb0c128980bf5c69261ef55568bcb2c71"
+      "sha256": "8501aa4e99c5318038f1bc8dd708763010ff989f6cbb8e2dc80d688416d75510"
     },
     {
       "document": "0",
@@ -40016,7 +40016,7 @@
       "path": "rules-emerging-threats/2024/TA/Forest-Blizzard/file_event_win_apt_forest_blizzard_constrained_js.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "a14454dd408587511f07c715acbc253d38f262b10d4adce38fde46f7fca27370"
+      "sha256": "de080fa988c6f5ffc829df16da4d80e061e62f82d66c0f50bed80dc61a9cdcdb"
     },
     {
       "document": "0",
@@ -55767,7 +55767,7 @@
       "document": "0",
       "id": "42a993dd-bb3e-48c8-b372-4d6684c4106c",
       "path": "rules/windows/process_creation/proc_creation_win_hktl_crackmapexec_execution.yml",
-      "sha256": "b5025160d8050b272b0801762cf4d6cdb0c128980bf5c69261ef55568bcb2c71"
+      "sha256": "8501aa4e99c5318038f1bc8dd708763010ff989f6cbb8e2dc80d688416d75510"
     },
     {
       "adaptations": {},
@@ -67072,7 +67072,7 @@
       "document": "0",
       "id": "ec7c4e9b-9bc9-47c7-a32f-b53b598da642",
       "path": "rules-emerging-threats/2024/TA/Forest-Blizzard/file_event_win_apt_forest_blizzard_constrained_js.yml",
-      "sha256": "a14454dd408587511f07c715acbc253d38f262b10d4adce38fde46f7fca27370"
+      "sha256": "de080fa988c6f5ffc829df16da4d80e061e62f82d66c0f50bed80dc61a9cdcdb"
     },
     {
       "adaptations": {},
@@ -68644,7 +68644,7 @@
     }
   ],
   "repository": "SigmaHQ/sigma",
-  "revision": "7e5653f48a85fd2e12f79f2ead7451776e49dce0",
+  "revision": "7421f5e4ffa9edc630c54fcd7dd34c57203ac1c8",
   "source": "sigmahq",
   "status": "validated",
   "tools": {
