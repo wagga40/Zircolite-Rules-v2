@@ -400,12 +400,12 @@
   "input_documents": 41,
   "official_baseline": {
     "artifacts": {
-      "rules_linux.json": "15987ff5b80aaddf84724dd38fdbf8cd9cbff089ba47d8613802d1d31f0a0c0f",
+      "rules_linux.json": "8a8f794def1b66a20e86a77d4c2e1c1324d20ca4a513d2d0a58a430826bea494",
       "rules_windows_generic.json": "04256bc251623755de4c58d07cd1de214a756ef784c650f9bce5441130db53a6",
-      "rules_windows_sysmon.json": "08ef75771d1fdce94a7b22d5761ca0092e6d109dc2556be18ef8b818761241c6"
+      "rules_windows_sysmon.json": "d2e42da6521a028225a199d16fb29f5ffb7d8d8538464e3f9d044fca8ffd4b51"
     },
     "repository": "SigmaHQ/sigma",
-    "revision": "7421f5e4ffa9edc630c54fcd7dd34c57203ac1c8"
+    "revision": "a75d8c60219e454740c88a104b2526ad94bb03ba"
   },
   "official_duplicates_removed": {
     "generic/correlations": 0,

@@ -2,8 +2,8 @@
   "aggregates": {
     "windows_all": {
       "artifacts": {
-        "provenance/windows_all.json": "8cb775abe4f9ff87a67cf3c53815a8e5eb1019b2b83143468a5f0ae62f15cf0d",
-        "rules_windows_all.json": "c225fa74f1ed6bd5d16ec8106e9fa646c004287bbe13c8aa626f36ced808f99c"
+        "provenance/windows_all.json": "8bafb9f99892c97a2ab8a75a685094c18b069be65800468683aed7623a1287a2",
+        "rules_windows_all.json": "f327f0bfa8b6192918fa91af8e9cf04535f541c793fab9d9b588a8548b433482"
       },
       "inputs": {
         "adpack": {
@@ -39,7 +39,7 @@
           },
           "license": "DRL-1.1",
           "repository": "Yamato-Security/hayabusa-rules",
-          "revision": "02ab92e70bdab57c3b4caa0c30e73c991915c06a",
+          "revision": "29897b3efb5f0b297e9cafdea6f48cc69612d900",
           "status": "current"
         },
         "huntress": {
@@ -48,7 +48,7 @@
           },
           "license": "MIT",
           "repository": "huntresslabs/threat-intel",
-          "revision": "f4e2443f01b73e3f6cc8056d0d0844f8f716d9b1",
+          "revision": "07b213be1cab16f3e36ca3519c6374f3c3cda646",
           "status": "current"
         },
         "joesecurity": {
@@ -71,11 +71,11 @@
         },
         "lolrmm": {
           "artifacts": {
-            "rules_lolrmm_windows_merged.json": "db39f4fda13e3562de2e9ab9fcc027e09e7bcc22ec767a62ea385c867c5a9369"
+            "rules_lolrmm_windows_merged.json": "463a9f32070597bb7141203bdcb6740c4545e1315628a18b0401e7f8f263945e"
           },
           "license": "Apache-2.0",
           "repository": "magicsword-io/LOLRMM",
-          "revision": "080b33950dfcbb52fcbcc107d3db60cd392326f0",
+          "revision": "60cb54c58c06f65646095b05fa370283b86c123a",
           "status": "current"
         },
         "mbabinski": {
@@ -107,11 +107,11 @@
         },
         "sigmahq": {
           "artifacts": {
-            "rules_windows_merged.json": "4d4d7aab1be3c3a9144444cce0bb1c3c8b22cd10c77d6938b9c28bcdc5f732ee"
+            "rules_windows_merged.json": "ce1e2726464a5c327251c0ef29c48ad7d00cdfcee5192e65973d164b85b93b74"
           },
           "license": "DRL-1.1",
           "repository": "SigmaHQ/sigma",
-          "revision": "7421f5e4ffa9edc630c54fcd7dd34c57203ac1c8",
+          "revision": "a75d8c60219e454740c88a104b2526ad94bb03ba",
           "status": "current"
         },
         "tsale": {
@@ -156,12 +156,12 @@
         "experimental/rules_adpack_windows_merged_correlation.json": "8e78602d6ca474b1b7a306b1411427ff57e63677206be31c37dd811873a98c94",
         "experimental/rules_adpack_windows_sysmon_correlation.json": "0064849571ab71b62bb1c4a6f3baabd7ef68a5b4c8f4f43fa96b79ef9a2e39cb",
         "licenses/adpack.txt": "970ce9d61e9627b73253e78ac19229c368e46364ddd54845f9d9ef13d05db308",
-        "provenance/adpack.json": "cc74433d87bcca22e2aa862395e1513b8943709ae4534b044d25e2cb59e8c3eb",
+        "provenance/adpack.json": "37a0d9d8e377d58ef2aeca2f7ff59d6796a0fd17ffad391063951219c2e88365",
         "rules_adpack_windows_generic.json": "7138f2a9c6469b7556e9325326e32ee2c0d3cb318f5905f599096daba863d567",
         "rules_adpack_windows_merged.json": "19cb3083450cbe74c4080e22836235a3f7c4e485e32a08d2e3a4d88f57f54e1a",
         "rules_adpack_windows_sysmon.json": "e36d9370af6925a38b5ca535427a01e5f930ed4a0a618c18b47bb7b9a27d71b6"
       },
-      "last_success": "2026-12-31T08:01:38+00:00",
+      "last_success": "2027-01-01T08:32:29+00:00",
       "license": "MIT",
       "repository": "404SecNotFound/Active-Directory-Pentest-Detection-Pack",
       "revision": "00bfe53ad2da9074cf2207d8473fc2e893d64e56",
@@ -186,13 +186,13 @@
     "dragon": {
       "artifacts": {
         "licenses/dragon.txt": "a7cbd353d10a0d200d812d2df0a2e62788fca4561c7fd31ca54ebec7382312d1",
-        "provenance/dragon.json": "9b273f636c333e622f0e9164832dd2de523271745669fb08e8a49a1e4bfe3f65",
+        "provenance/dragon.json": "2ed057d4d9f19766d467477c6813ac84e25ec3b79b568b9719766ef99591ce73",
         "rules_dragon_linux.json": "9e1218e721869d5c57ecb7c719c028b441bdb3cb1be09a4c0bda4fa3280eeb68",
         "rules_dragon_windows_generic.json": "1c82f096a3e250ae8d5f59d4cb475669e52a78d153243a4580cd9c48ca910e95",
         "rules_dragon_windows_merged.json": "5586583b2d9ac986481cf07aa4c0d6fbb0c151c72f650e244e4f5ff527f6f316",
         "rules_dragon_windows_sysmon.json": "24b6d20b0c1c4ba10fb437e849c44b2686033da3463dbf4eefe914b7a81dfac5"
       },
-      "last_success": "2026-12-31T08:01:40+00:00",
+      "last_success": "2027-01-01T08:32:30+00:00",
       "license": "MIT",
       "repository": "frknaykc/Dragon-ThreatResearchHQ",
       "revision": "47b5f65e6e65dc9ce1a4829242cf61ff6e12eb98",
@@ -217,13 +217,13 @@
         "experimental/rules_hatchepsoute_windows_merged_correlation.json": "5e2b09648ba04db9d21e5deb27186d187d44b9c09ff3a70f97324986e9836ebd",
         "experimental/rules_hatchepsoute_windows_sysmon_correlation.json": "5e2b09648ba04db9d21e5deb27186d187d44b9c09ff3a70f97324986e9836ebd",
         "licenses/hatchepsoute.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-        "provenance/hatchepsoute.json": "f7dffec149510dfc9b16cc8ca9e1eb457fe675a1c5572de654ff64629e07c3ac",
+        "provenance/hatchepsoute.json": "0e20fe16579dc30e881df8817e7690d0f4c2d85eb0d502be1e2f127706aadab9",
         "rules_hatchepsoute_linux.json": "5d5a672bb3ce91c21ac9120a4c38324dffad5b273ed65a7660cec705b39cca57",
         "rules_hatchepsoute_windows_generic.json": "515f0bbd286dbf006f0715d246876f84f4f699c2ac94e1a60d91711d915fd441",
         "rules_hatchepsoute_windows_merged.json": "3df1b45a28da1dadc6bf0d498fc27a67b604b5cf9a75342117fba469d14f1228",
         "rules_hatchepsoute_windows_sysmon.json": "72ed8e905cccfb8543f9b696aa4f19367bee88cb55f54fe641c0b71524e6dc87"
       },
-      "last_success": "2026-12-31T08:01:41+00:00",
+      "last_success": "2027-01-01T08:32:31+00:00",
       "license": "Apache-2.0",
       "repository": "Hatchepsoute/sigma-rules",
       "revision": "a0e04d88249f410f7049cc7d0743031aedc8e384",
@@ -249,13 +249,13 @@
       "artifacts": {
         "experimental/rules_hayabusa_windows_native_correlation.json": "84221228be562d93c5582547797f15e0bd98a900df6adf3d8b7a797f2c2c6c33",
         "licenses/hayabusa.txt": "d5f4c36a0528e01cfdd9e4fc60879201d3af49b41c520200643d321fe53da5f9",
-        "provenance/hayabusa.json": "2ebb447b5200847e3b5a705eb6f3ddc8999cf909253c3ccc4f77e1b2e609a565",
+        "provenance/hayabusa.json": "30b20628c82efc6908dc3f95dd5819e70a5b00595ee37722300d483fda07dec7",
         "rules_hayabusa_windows_native.json": "cfbb6a1facff4c2e1c1e0421204019a517caaa2d9f53b32b2b5b475c26411d7a"
       },
-      "last_success": "2026-12-31T08:01:47+00:00",
+      "last_success": "2027-01-01T08:32:38+00:00",
       "license": "DRL-1.1",
       "repository": "Yamato-Security/hayabusa-rules",
-      "revision": "02ab92e70bdab57c3b4caa0c30e73c991915c06a",
+      "revision": "29897b3efb5f0b297e9cafdea6f48cc69612d900",
       "rule_counts": {
         "experimental/rules_hayabusa_windows_native_correlation.json": 3,
         "rules_hayabusa_windows_native.json": 203
@@ -273,15 +273,15 @@
     "huntress": {
       "artifacts": {
         "licenses/huntress.txt": "3d16cc91cd5ccca5cb58593acfdfd35b307dcea130de6147d1b2ad2b238ea991",
-        "provenance/huntress.json": "eec66cb53fbb95d3878d9dfbec84119836246cfa63a702af7ddd9663f03c8870",
+        "provenance/huntress.json": "dda9583efba678db67148c686a2729d300c927c10d19765e871363529680bb8a",
         "rules_huntress_windows_generic.json": "9673216769668f92d8364e9a88acd8f7a385debdd608a6297719be08b16d18b8",
         "rules_huntress_windows_merged.json": "8f0a1de0609456df3f91a9b52e81800270aa9982438e17cd1f8d42514a480557",
         "rules_huntress_windows_sysmon.json": "630c6e60c5658f40f573efea5234fc7c3ccb9c88f599b383551576fa46e9a4ac"
       },
-      "last_success": "2026-12-31T08:01:50+00:00",
+      "last_success": "2027-01-01T08:32:40+00:00",
       "license": "MIT",
       "repository": "huntresslabs/threat-intel",
-      "revision": "f4e2443f01b73e3f6cc8056d0d0844f8f716d9b1",
+      "revision": "07b213be1cab16f3e36ca3519c6374f3c3cda646",
       "rule_counts": {
         "rules_huntress_windows_generic.json": 42,
         "rules_huntress_windows_merged.json": 83,
@@ -300,12 +300,12 @@
     "joesecurity": {
       "artifacts": {
         "licenses/joesecurity.txt": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
-        "provenance/joesecurity.json": "880d3805fb4dcf4c59c318b07803bb98cecdaba7df969910a388b8a3d0285367",
+        "provenance/joesecurity.json": "41943e26e1fe8c9d39d847e986588ecc9312860f2f8fba37e97a60fe1bb61422",
         "rules_joesecurity_windows_generic.json": "24a5c7b51a48b643acce275b258c0edf9496ea903586c10fcaad7bcabea4aa97",
         "rules_joesecurity_windows_merged.json": "5b8d09b53a3e612ae276bb39fd5aa73822acc11826a2fce781d935a31222c468",
         "rules_joesecurity_windows_sysmon.json": "51ac96e37d27274bc2f8832cc93861ba65155627dca4496e39d4b3e1136f258b"
       },
-      "last_success": "2026-12-31T08:01:51+00:00",
+      "last_success": "2027-01-01T08:32:41+00:00",
       "license": "GPL-3.0",
       "repository": "joesecurity/sigma-rules",
       "revision": "cb91be06c8c95ce63aa9aa5006a7835678136a96",
@@ -327,10 +327,10 @@
     "loldrivers": {
       "artifacts": {
         "licenses/loldrivers.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-        "provenance/loldrivers.json": "66f54696fde51cc15234be7f8c7f067ebb75aa460834f4e7b07f96a8785f81f6",
+        "provenance/loldrivers.json": "d1fbcb1bb268415833a6d9b22921e68a1d95eb8ac70adc40ed769a977bd898bb",
         "rules_loldrivers_windows_sysmon.json": "aa5415f87deea749da1089d83e2dd12cff29578905692b9ccc4bfb6c4d5d00cb"
       },
-      "last_success": "2026-12-31T08:01:51+00:00",
+      "last_success": "2027-01-01T08:32:42+00:00",
       "license": "Apache-2.0",
       "repository": "magicsword-io/LOLDrivers",
       "revision": "59c904e1c3f7b6cc4bc600e96950f980a91bd8c5",
@@ -350,15 +350,15 @@
     "lolrmm": {
       "artifacts": {
         "licenses/lolrmm.txt": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
-        "provenance/lolrmm.json": "1a4dd9dd7bed39a4e4b1942b09b07117fbcdae9ea827da074bacdab9176bdaf7",
-        "rules_lolrmm_windows_generic.json": "cd7244050fa82b577bde7278c8f5e0fb1d5e3164240903e941f8b2024b0ff2cc",
-        "rules_lolrmm_windows_merged.json": "db39f4fda13e3562de2e9ab9fcc027e09e7bcc22ec767a62ea385c867c5a9369",
-        "rules_lolrmm_windows_sysmon.json": "ea1322c0ecc0e9b4802738c197c89c67d6ed11ad36b07cd33bfde9f5aba221a6"
+        "provenance/lolrmm.json": "46f5cbae2f502a1b7c066ca97d9ae20ee5479a0817f0d3572c376c78e572585a",
+        "rules_lolrmm_windows_generic.json": "cb3bcaf080f3a7ede9e0eea3786ba833b20f09b0de7bc4a656c2e9923f8e8f0e",
+        "rules_lolrmm_windows_merged.json": "463a9f32070597bb7141203bdcb6740c4545e1315628a18b0401e7f8f263945e",
+        "rules_lolrmm_windows_sysmon.json": "a24815da04cab50defff9bf58327d182453874ee01a36940a81b93fc279d0012"
       },
-      "last_success": "2026-12-31T08:01:56+00:00",
+      "last_success": "2027-01-01T08:32:46+00:00",
       "license": "Apache-2.0",
       "repository": "magicsword-io/LOLRMM",
-      "revision": "080b33950dfcbb52fcbcc107d3db60cd392326f0",
+      "revision": "60cb54c58c06f65646095b05fa370283b86c123a",
       "rule_counts": {
         "rules_lolrmm_windows_generic.json": 376,
         "rules_lolrmm_windows_merged.json": 1078,
@@ -380,12 +380,12 @@
         "experimental/rules_mbabinski_windows_merged_correlation.json": "9816be80c9b13015b1712be0a56957be5b4c43e5044da0a43c054177e9bc4454",
         "experimental/rules_mbabinski_windows_sysmon_correlation.json": "e293d26f3b71b1cc1a0e511de6aa0641d5ee8e2dcea66cacee0412c4446ad303",
         "licenses/mbabinski.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
-        "provenance/mbabinski.json": "87483b9c3ddc609c658ba0e76cf15ffeb3ca9b1734dea8b900a437a2cf546b9a",
+        "provenance/mbabinski.json": "cd50a0877b04b199c22094cd115344d868feba1f9a3e0af90dcdb62e572f16e8",
         "rules_mbabinski_windows_generic.json": "00b6d6288bb88562b0e634e634b637e9f046ed403b3f184cde3752d598b55f6c",
         "rules_mbabinski_windows_merged.json": "f4cb60093fb118f84af96c63a432b59c2e8297a7691425b05d544e532992eedc",
         "rules_mbabinski_windows_sysmon.json": "5bc41b848296c8a86db2c156514ea26aac713e9f2303c865f2f0d162681b9771"
       },
-      "last_success": "2026-12-31T08:02:00+00:00",
+      "last_success": "2027-01-01T08:32:49+00:00",
       "license": "GPL-3.0",
       "repository": "mbabinski/Sigma-Rules",
       "revision": "9dea7a5c15cfd422ec320e7fabd93f0c3634181d",
@@ -413,12 +413,12 @@
         "experimental/rules_mdecrevoisier_windows_merged_correlation.json": "246facede60a19632b3dc1d1f278de34e4d02bda70b4f8262551c7ac3e12c944",
         "experimental/rules_mdecrevoisier_windows_sysmon_correlation.json": "246facede60a19632b3dc1d1f278de34e4d02bda70b4f8262551c7ac3e12c944",
         "licenses/mdecrevoisier.txt": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
-        "provenance/mdecrevoisier.json": "0d8f32f61426d605b228645567aca1d66a28264eea4cea1f3030e87f9a5b8606",
+        "provenance/mdecrevoisier.json": "4153a13848ba6fb56e756ff21e86a4787456f0cb69c513af41e2a1b9e060326e",
         "rules_mdecrevoisier_windows_generic.json": "2b2f4bdac5b58e7affc221b026018e0f59e4d84e28f3b63aa3a0ad8733879b15",
         "rules_mdecrevoisier_windows_merged.json": "7121e5fb6e2b7775b726f1d34886dfe22e6235854a63e1cd236474b3bd7b1fab",
         "rules_mdecrevoisier_windows_sysmon.json": "7e83487a555fda8c457141c44fc218d131d975a83af2ae81a61dd903827e6070"
       },
-      "last_success": "2026-12-31T08:02:01+00:00",
+      "last_success": "2027-01-01T08:32:50+00:00",
       "license": "CC0-1.0",
       "repository": "mdecrevoisier/SIGMA-detection-rules",
       "revision": "d61408af8769c74c96296b7ccc92d4bc3abb15af",
@@ -443,12 +443,12 @@
     "reversinglabs": {
       "artifacts": {
         "licenses/reversinglabs.txt": "fc712c1de7dab79a854640c74eda8a93dcbbf6d8eb8d9a54c4a5ccbc532dd0c1",
-        "provenance/reversinglabs.json": "99b21541b9fda4da3c1a7830bad45427ed365dcd6a1811aeaff0476d006587c0",
+        "provenance/reversinglabs.json": "1f2c1f5b4748f392069828cc9fedc1f7a83986ad9af1d0493e426f0f6e60d06b",
         "rules_reversinglabs_windows_generic.json": "ff9423586d146a8bfee362edbfeb997ec5e95bd88657784756033bd510d3d44d",
         "rules_reversinglabs_windows_merged.json": "abc203efcf994a92c49798d29ac83d6d4551c4b96a9fbbb1cdaa17e10e1725e9",
         "rules_reversinglabs_windows_sysmon.json": "a293611a991e13faf2fd1ce1781dce43a375e38f690f95fb2f660058367a0ade"
       },
-      "last_success": "2026-12-31T08:02:03+00:00",
+      "last_success": "2027-01-01T08:32:52+00:00",
       "license": "MIT",
       "repository": "reversinglabs/reversinglabs-siem-rules",
       "revision": "23fc452b527f2f8e08c26c6dffc0f734e750a2be",
@@ -470,16 +470,16 @@
     "sigmahq": {
       "artifacts": {
         "licenses/sigmahq.txt": "4213ed7e21d9435b0aa0aa7d11016e6ab3e4664fa71738ff507306fadce79597",
-        "provenance/sigmahq.json": "49d51acc3dd6d1d4b9ca73fcbb48356340e5891904ea49e403d3a6a2b15462a3",
-        "rules_linux.json": "15987ff5b80aaddf84724dd38fdbf8cd9cbff089ba47d8613802d1d31f0a0c0f",
+        "provenance/sigmahq.json": "d4737de8ec93fa8edf8fdfe395080078ac60716eaa4c36078102b11146d50821",
+        "rules_linux.json": "8a8f794def1b66a20e86a77d4c2e1c1324d20ca4a513d2d0a58a430826bea494",
         "rules_windows_generic.json": "04256bc251623755de4c58d07cd1de214a756ef784c650f9bce5441130db53a6",
-        "rules_windows_merged.json": "4d4d7aab1be3c3a9144444cce0bb1c3c8b22cd10c77d6938b9c28bcdc5f732ee",
-        "rules_windows_sysmon.json": "08ef75771d1fdce94a7b22d5761ca0092e6d109dc2556be18ef8b818761241c6"
+        "rules_windows_merged.json": "ce1e2726464a5c327251c0ef29c48ad7d00cdfcee5192e65973d164b85b93b74",
+        "rules_windows_sysmon.json": "d2e42da6521a028225a199d16fb29f5ffb7d8d8538464e3f9d044fca8ffd4b51"
       },
-      "last_success": "2026-12-31T08:01:16+00:00",
+      "last_success": "2027-01-01T08:32:07+00:00",
       "license": "DRL-1.1",
       "repository": "SigmaHQ/sigma",
-      "revision": "7421f5e4ffa9edc630c54fcd7dd34c57203ac1c8",
+      "revision": "a75d8c60219e454740c88a104b2526ad94bb03ba",
       "rule_counts": {
         "rules_linux.json": 217,
         "rules_windows_generic.json": 2279,
@@ -499,12 +499,12 @@
     "tsale": {
       "artifacts": {
         "licenses/tsale.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
-        "provenance/tsale.json": "bd2323b1d2e28944e93f3c23c8bd422a79819d424aa7857c918ddbb6b38658c1",
+        "provenance/tsale.json": "840f4d9dfe271a691b547abd77f55bd8d70a656b389db4cf48be9ca0e1276abf",
         "rules_tsale_windows_generic.json": "5af939b73c6faee3b7813d956842c323050503701743fa2d4a0881bd803db0ca",
         "rules_tsale_windows_merged.json": "ace333c708daf4e86da9832a7a02a1ced6dcef75e5b6f0619960163f6b8a6da8",
         "rules_tsale_windows_sysmon.json": "372f876e188e4c137c4fb1932790abe5f9fc690e8a8b6ade60b1c8431c0d94d9"
       },
-      "last_success": "2026-12-31T08:02:04+00:00",
+      "last_success": "2027-01-01T08:32:53+00:00",
       "license": "GPL-3.0",
       "repository": "tsale/Sigma_rules",
       "revision": "f5190e6b6c5ba9e6729845f13ac916590e90b0d8",
@@ -526,13 +526,13 @@
     "tyrian": {
       "artifacts": {
         "licenses/tyrian.txt": "440e050b15431621a0768e2be8f5a0e9c4eaca730989b31e3e45130a0043b85a",
-        "provenance/tyrian.json": "030e4cf4bedffeb15243cc92cc17efcc31b62f6d08873b270917b3b818a8db71",
+        "provenance/tyrian.json": "bfc4e320f32ba0cd005fb0c68ccd9e0d6fb818e13e6b433759c8e8764c7a2f5d",
         "rules_tyrian_linux.json": "3ad73685fd84a02362c86322e4ddeefe34e7d2cfcbd22aed403bc681dcde0786",
         "rules_tyrian_windows_generic.json": "8d381e1889fce252ca919dfd89e7214da07921f12dbeb996818f7f8993e2b5fd",
         "rules_tyrian_windows_merged.json": "99b65be78d3f1df73468acbb1504cee5b8648b83521babe5b5e0fc26d9178fba",
         "rules_tyrian_windows_sysmon.json": "508062f0cbd783bffc87009eee8f18e9ded6b6e00b62f972dbcd125852017cf0"
       },
-      "last_success": "2026-12-31T08:02:05+00:00",
+      "last_success": "2027-01-01T08:32:54+00:00",
       "license": "MIT",
       "repository": "zshguy/tyrian-detection-pack",
       "revision": "b2cea417bcbd1316ac571b29a5dc459ce387a7c2",
@@ -559,13 +559,13 @@
         "experimental/rules_wrg11_windows_merged_correlation.json": "78a59d6bc4b748d60bc63613c350726257d090a282153d58f4a58b73776a7721",
         "experimental/rules_wrg11_windows_sysmon_correlation.json": "295d86b40b701f2616aba08c188b340e152d3fbc0e3123c39bb06cef0e0c8619",
         "licenses/wrg11.txt": "2af072a300d0c32eac227a1649b34221128b2396c2e44f7571716ff45154c5a1",
-        "provenance/wrg11.json": "6203f07486bcc559ae7257e9ba261bb04cd654204e7e7f1ad2a7028e317ef2cc",
+        "provenance/wrg11.json": "33b2cf54b6f443b362c01eac214d2c572a1160507982d8e6d80fc1e7ef0278c7",
         "rules_wrg11_linux.json": "8dd92774ed700aa2b1b23d1c2146f8848465d0ae4653f064aeea83f81e71ced1",
         "rules_wrg11_windows_generic.json": "df9423a96d8b2520ee7009ce8328aaebd90971c2cb45de8a800f0b368b951024",
         "rules_wrg11_windows_merged.json": "e5a1d9d3b1c91356961d8d8c19d8dd44c650842995e09d339237f51ac93329e8",
         "rules_wrg11_windows_sysmon.json": "32b40f4ab4ea02ff74e5432ca352749af18f65f581f3b0206673eff6402e85bd"
       },
-      "last_success": "2026-12-31T08:02:06+00:00",
+      "last_success": "2027-01-01T08:32:55+00:00",
       "license": "MIT",
       "repository": "WRG-11/wrg-sigma-rules",
       "revision": "b25d8208bf040e27f7c899461205dccf4b601a01",

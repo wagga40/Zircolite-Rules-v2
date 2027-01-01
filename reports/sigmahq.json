@@ -6024,7 +6024,7 @@
       "path": "rules-emerging-threats/2024/Exploits/CVE-2024-3094/proc_creation_lnx_exploit_cve_2024_3094_sshd_child_process.yml",
       "profile": "sysmon",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "34703b1b156d969bed89ff2034d2e73e9e0530a4b276762f37ceb1ebfd065461"
+      "sha256": "b41bac0981b1699f9dcccf707156e09f621e01cfe28bec413d71bc8a0c4f16b7"
     },
     {
       "document": "0",
@@ -11659,7 +11659,7 @@
       "path": "rules/windows/create_remote_thread/create_remote_thread_win_susp_uncommon_target_image.yml",
       "profile": "generic",
       "reason": "no mapping for logsource in this profile",
-      "sha256": "225961bad8ea7548e84dfd4789d5ce9c42c68edee5532b03158f4376fa19e383"
+      "sha256": "ef176ec6ef9795837c03a5ea99cdfc812c702c6e0f4dc2a0c387ae431d301fc7"
     },
     {
       "document": "0",
@@ -13633,7 +13633,7 @@
       "path": "rules/windows/image_load/image_load_side_load_from_non_system_location.yml",
       "profile": "generic",
       "reason": "no mapping for logsource in this profile",
-      "sha256": "b5950df3fbd84af1e31eb96bc278a2891588db305ff96141917db7a7fb241df7"
+      "sha256": "ef571c78b7efd2fd784f5adf6433e42edc03b34827fa100194a29053026d1e8e"
     },
     {
       "document": "0",
@@ -15894,7 +15894,7 @@
       "path": "rules-emerging-threats/2024/Exploits/CVE-2024-3094/proc_creation_lnx_exploit_cve_2024_3094_sshd_child_process.yml",
       "profile": "generic",
       "reason": "logsource product 'linux' is outside this profile",
-      "sha256": "34703b1b156d969bed89ff2034d2e73e9e0530a4b276762f37ceb1ebfd065461"
+      "sha256": "b41bac0981b1699f9dcccf707156e09f621e01cfe28bec413d71bc8a0c4f16b7"
     },
     {
       "document": "0",
@@ -22768,7 +22768,7 @@
       "path": "rules/windows/create_remote_thread/create_remote_thread_win_susp_uncommon_target_image.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "225961bad8ea7548e84dfd4789d5ce9c42c68edee5532b03158f4376fa19e383"
+      "sha256": "ef176ec6ef9795837c03a5ea99cdfc812c702c6e0f4dc2a0c387ae431d301fc7"
     },
     {
       "document": "0",
@@ -24742,7 +24742,7 @@
       "path": "rules/windows/image_load/image_load_side_load_from_non_system_location.yml",
       "profile": "linux",
       "reason": "logsource product 'windows' is outside this profile",
-      "sha256": "b5950df3fbd84af1e31eb96bc278a2891588db305ff96141917db7a7fb241df7"
+      "sha256": "ef571c78b7efd2fd784f5adf6433e42edc03b34827fa100194a29053026d1e8e"
     },
     {
       "document": "0",
@@ -49712,7 +49712,7 @@
       "document": "0",
       "id": "a1a144b7-5c9b-4853-a559-2172be8d4a03",
       "path": "rules/windows/create_remote_thread/create_remote_thread_win_susp_uncommon_target_image.yml",
-      "sha256": "225961bad8ea7548e84dfd4789d5ce9c42c68edee5532b03158f4376fa19e383"
+      "sha256": "ef176ec6ef9795837c03a5ea99cdfc812c702c6e0f4dc2a0c387ae431d301fc7"
     },
     {
       "adaptations": {},
@@ -51686,7 +51686,7 @@
       "document": "0",
       "id": "4fc0deee-0057-4998-ab31-d24e46e0aba4",
       "path": "rules/windows/image_load/image_load_side_load_from_non_system_location.yml",
-      "sha256": "b5950df3fbd84af1e31eb96bc278a2891588db305ff96141917db7a7fb241df7"
+      "sha256": "ef571c78b7efd2fd784f5adf6433e42edc03b34827fa100194a29053026d1e8e"
     },
     {
       "adaptations": {},
@@ -66876,7 +66876,7 @@
       "document": "0",
       "id": "9aa27839-e8ba-4d7a-ac1a-746c22c3d1e5",
       "path": "rules-emerging-threats/2024/Exploits/CVE-2024-3094/proc_creation_lnx_exploit_cve_2024_3094_sshd_child_process.yml",
-      "sha256": "34703b1b156d969bed89ff2034d2e73e9e0530a4b276762f37ceb1ebfd065461"
+      "sha256": "b41bac0981b1699f9dcccf707156e09f621e01cfe28bec413d71bc8a0c4f16b7"
     },
     {
       "adaptations": {},
@@ -68644,7 +68644,7 @@
     }
   ],
   "repository": "SigmaHQ/sigma",
-  "revision": "7421f5e4ffa9edc630c54fcd7dd34c57203ac1c8",
+  "revision": "a75d8c60219e454740c88a104b2526ad94bb03ba",
   "source": "sigmahq",
   "status": "validated",
   "tools": {

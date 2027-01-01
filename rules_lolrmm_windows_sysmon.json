@@ -9313,7 +9313,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=3 AND (DestinationHostname LIKE '%.simple-help.com' ESCAPE '\\' OR DestinationHostname LIKE '%.simple-help.com.' ESCAPE '\\' OR DestinationHostname='simple-help.com' OR DestinationHostname='simple-help.com.'))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=3 AND (DestinationHostname LIKE '%.simple-help.com' ESCAPE '\\' OR DestinationHostname LIKE '%.simple-help.com.' ESCAPE '\\' OR DestinationHostname='simple-help.com' OR DestinationHostname='simple-help.com.' OR DestinationHostname LIKE '%.dronemaker.org' ESCAPE '\\' OR DestinationHostname LIKE '%.dronemaker.org.' ESCAPE '\\' OR DestinationHostname LIKE '%.microuptime.com' ESCAPE '\\' OR DestinationHostname LIKE '%.microuptime.com.' ESCAPE '\\' OR DestinationHostname LIKE '%.telesupportgroup.com' ESCAPE '\\' OR DestinationHostname LIKE '%.telesupportgroup.com.' ESCAPE '\\' OR DestinationHostname='dronemaker.org' OR DestinationHostname='dronemaker.org.' OR DestinationHostname='microuptime.com' OR DestinationHostname='microuptime.com.' OR DestinationHostname='telesupportgroup.com' OR DestinationHostname='telesupportgroup.com.'))"
     ],
     "schema_version": 2,
     "source": "lolrmm",
@@ -15228,7 +15228,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((ParentImage LIKE '%\\\\simplehelpcustomer.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\simpleservice.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\simplegatewayservice.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\remote access.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\windowslauncher.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\spsrv.exe' ESCAPE '\\') OR (Image LIKE '%\\\\simplehelpcustomer.exe' ESCAPE '\\' OR Image LIKE '%\\\\simpleservice.exe' ESCAPE '\\' OR Image LIKE '%\\\\simplegatewayservice.exe' ESCAPE '\\' OR Image LIKE '%\\\\remote access.exe' ESCAPE '\\' OR Image LIKE '%\\\\windowslauncher.exe' ESCAPE '\\' OR Image LIKE '%\\\\spsrv.exe' ESCAPE '\\')))"
+      "SELECT * FROM logs WHERE Channel='Microsoft-Windows-Sysmon/Operational' AND (EventID=1 AND ((ParentImage LIKE '%\\\\simplehelpcustomer.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\simpleservice.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\simplegatewayservice.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\remote access.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\windowslauncher.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\spsrv.exe' ESCAPE '\\' OR ParentImage LIKE '%\\\\vhost.exe' ESCAPE '\\') OR (Image LIKE '%\\\\simplehelpcustomer.exe' ESCAPE '\\' OR Image LIKE '%\\\\simpleservice.exe' ESCAPE '\\' OR Image LIKE '%\\\\simplegatewayservice.exe' ESCAPE '\\' OR Image LIKE '%\\\\remote access.exe' ESCAPE '\\' OR Image LIKE '%\\\\windowslauncher.exe' ESCAPE '\\' OR Image LIKE '%\\\\spsrv.exe' ESCAPE '\\' OR Image LIKE '%\\\\vhost.exe' ESCAPE '\\')))"
     ],
     "schema_version": 2,
     "source": "lolrmm",

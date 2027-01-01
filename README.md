@@ -8,7 +8,7 @@ Ready-to-use [Zircolite](https://github.com/wagga40/Zircolite) rulesets, convert
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/overview-dark.svg">
-  <img alt="15 of 15 sources current; 5,041 unique Windows detections (7,813 entries in rules_windows_all.json); 330 Linux rules; 54 experimental correlations; rules last changed 2026-12-31. Severity of unique detections: informational 139, low 378, medium 2,162, high 2,048, critical 319." src="docs/assets/overview-light.svg" width="100%">
+  <img alt="15 of 15 sources current; 5,041 unique Windows detections (7,813 entries in rules_windows_all.json); 330 Linux rules; 54 experimental correlations; rules last changed 2027-01-01. Severity of unique detections: informational 139, low 378, medium 2,162, high 2,048, critical 319." src="docs/assets/overview-light.svg" width="100%">
 </picture>
 
 <picture>

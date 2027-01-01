@@ -6520,7 +6520,7 @@
     ],
     "result_type": "event",
     "rule": [
-      "SELECT * FROM logs WHERE ParentImage LIKE '%/sshd' ESCAPE '\\' AND (CommandLine LIKE 'bash -c%' ESCAPE '\\' OR CommandLine LIKE 'sh -c%' ESCAPE '\\') AND User='root'"
+      "SELECT * FROM logs WHERE (ParentImage LIKE '%/sshd' ESCAPE '\\' AND (CommandLine LIKE 'bash -c%' ESCAPE '\\' OR CommandLine LIKE 'sh -c%' ESCAPE '\\') AND User='root') AND (NOT COALESCE((CommandLine='sh -c /usr/bin/env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin run-parts --lsbsysinit /etc/update-motd.d > /run/motd.dynamic.new' OR CommandLine='sh -c -- /usr/bin/env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin run-parts --lsbsysinit /etc/update-motd.d > /run/motd.dynamic.new'), 0))"
     ],
     "schema_version": 2,
     "source": "sigmahq",

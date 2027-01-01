@@ -37,7 +37,7 @@
       },
       "license": "DRL-1.1",
       "repository": "Yamato-Security/hayabusa-rules",
-      "revision": "02ab92e70bdab57c3b4caa0c30e73c991915c06a",
+      "revision": "29897b3efb5f0b297e9cafdea6f48cc69612d900",
       "status": "current"
     },
     "huntress": {
@@ -46,7 +46,7 @@
       },
       "license": "MIT",
       "repository": "huntresslabs/threat-intel",
-      "revision": "f4e2443f01b73e3f6cc8056d0d0844f8f716d9b1",
+      "revision": "07b213be1cab16f3e36ca3519c6374f3c3cda646",
       "status": "current"
     },
     "joesecurity": {
@@ -69,11 +69,11 @@
     },
     "lolrmm": {
       "artifacts": {
-        "rules_lolrmm_windows_merged.json": "db39f4fda13e3562de2e9ab9fcc027e09e7bcc22ec767a62ea385c867c5a9369"
+        "rules_lolrmm_windows_merged.json": "463a9f32070597bb7141203bdcb6740c4545e1315628a18b0401e7f8f263945e"
       },
       "license": "Apache-2.0",
       "repository": "magicsword-io/LOLRMM",
-      "revision": "080b33950dfcbb52fcbcc107d3db60cd392326f0",
+      "revision": "60cb54c58c06f65646095b05fa370283b86c123a",
       "status": "current"
     },
     "mbabinski": {
@@ -105,11 +105,11 @@
     },
     "sigmahq": {
       "artifacts": {
-        "rules_windows_merged.json": "4d4d7aab1be3c3a9144444cce0bb1c3c8b22cd10c77d6938b9c28bcdc5f732ee"
+        "rules_windows_merged.json": "ce1e2726464a5c327251c0ef29c48ad7d00cdfcee5192e65973d164b85b93b74"
       },
       "license": "DRL-1.1",
       "repository": "SigmaHQ/sigma",
-      "revision": "7421f5e4ffa9edc630c54fcd7dd34c57203ac1c8",
+      "revision": "a75d8c60219e454740c88a104b2526ad94bb03ba",
       "status": "current"
     },
     "tsale": {
