@@ -369,51 +369,5 @@
         "steps": 7863980
       }
     }
-  },
-  {
-    "sql": "28564f6d7bb200731173781f3a56b0d9fc16ed156884885d725c529456d6044a",
-    "id": "f208d6d8-d83a-4c2c-960d-877c37da84e5",
-    "source": "huntress",
-    "title": "Process with No Name",
-    "cost": [
-      "noisy"
-    ],
-    "per_million_events": {
-      "win10-client": {
-        "matched": 2802,
-        "steps": 142829
-      },
-      "win2022": {
-        "matched": 5262,
-        "steps": 2940533
-      },
-      "win2022-ad": {
-        "matched": 8318,
-        "steps": 422628
-      }
-    }
-  },
-  {
-    "sql": "a06a10a021fe3e1fd03028597a8d2863e48eab65662436754680b9839a87f1c6",
-    "id": "f208d6d8-d83a-4c2c-960d-877c37da84e5",
-    "source": "huntress",
-    "title": "Process with No Name",
-    "cost": [
-      "noisy"
-    ],
-    "per_million_events": {
-      "win10-client": {
-        "matched": 91,
-        "steps": 2551
-      },
-      "win2022": {
-        "matched": 5348,
-        "steps": 2985962
-      },
-      "win2022-ad": {
-        "matched": 8368,
-        "steps": 316418
-      }
-    }
   }
 ]

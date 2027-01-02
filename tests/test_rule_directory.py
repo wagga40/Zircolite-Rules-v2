@@ -92,6 +92,22 @@ def test_a_partial_run_publishes_what_a_full_run_does(published, change):
         "two" if change == "dropped" else "one"}
 
 
+def test_the_sigmahq_version_of_a_rule_replaces_the_others(tmp_path):
+    outdated = detection(detection={"selection": {"Image|endswith": "\\old.exe"}, "condition": "selection"})
+    roots = {"sigmahq": source(tmp_path / "sigmahq", [detection(), detection(id=identifier(1))]),
+             "copies": source(tmp_path / "copies", [outdated, OTHER])}
+    output = tmp_path / "published"
+    found = lambda: {(rule["source"], rule["id"]) for rule in rules(output)}
+    assert not publish(tmp_path, roots)
+    assert found() == {("sigmahq", detection()["id"]), ("sigmahq", identifier(1)), ("copies", identifier(3))}
+    assert "sigmahq" in manifest(output)["sources"]["copies"]["yields_to"]
+    # The top level publishes both versions, as it always has.
+    assert outdated["id"] in {rule["id"] for rule in json.loads((output / "rules_copies_windows_sysmon.json").read_text())}
+    write(roots["sigmahq"], detection(id=identifier(1)))
+    assert not publish(tmp_path, roots)
+    assert ("copies", outdated["id"]) in found()
+
+
 def test_a_source_published_on_its_own_rebuilds_those_that_left_rules_to_it(published):
     root, roots, output = published
     write(roots["one"], detection(id=identifier(1)))
@@ -196,7 +212,8 @@ def test_notes_in_the_directory_are_ignored(published):
     (lambda entries: entries[0].update(cost=["regex"]), "does not belong in"),
     (lambda entries: entries[0].update(family="linux"), "does not belong in"),
     (lambda entries: entries[0].update(source="other"), "does not belong in"),
-    (lambda entries: entries[0].update(profiles=[]), "unknown profiles or costs"),
+    (lambda entries: entries[0].update(profiles=[]), "unknown profiles, costs or adaptations"),
+    (lambda entries: entries[0].update(adapted="rewritten"), "unknown profiles, costs or adaptations"),
     (lambda entries: entries.append(entries[0]), "published twice")])
 def test_a_file_that_breaks_a_promise_is_refused(published, change, problem):
     _, _, output = published

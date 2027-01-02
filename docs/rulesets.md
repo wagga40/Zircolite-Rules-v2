@@ -66,7 +66,7 @@ jq '[.[] | select(.level == "high" or .level == "critical")]' rules_windows_all.
 
 `rulesets/` is for the next Zircolite version; no released version reads it yet. Zircolite 4.12 and older keep using the files above, and `-U` does not install this directory there.
 
-It holds the same rules and more: macOS, web, cloud and network rules, and keyword rules. Each log source family has one file, with a rule on each line:
+It holds the same rules and more: macOS, web, cloud and network rules, keyword rules, four more [sources](sources.md), and [rewritten rules](sources.md#rules-rewritten-for-rulesets). Each log source family has one file, with a rule on each line:
 
 | File | Rules |
 |---|---|
@@ -85,10 +85,12 @@ A rule is published once, whichever profiles it is for. Entries have these field
 - `family`: the file it belongs to.
 - `profiles`: the mappings that give this SQL: `sysmon`, `generic`, `native`, `linux_sysmon` (Sysmon for Linux), `linux` (Sigma field names), or `other` (every other family, also with Sigma field names).
 - `field_paths`: for columns read from nested fields, the path in the event, such as `{"userIdentity_type": "userIdentity.type"}`. The parts of the path are joined with `_`, so `file.path` and `FilePath` stay apart. Other columns are the field's letters and digits.
+- `adapted`: for a rule whose logic or log source was rewritten, [how](sources.md#rules-rewritten-for-rulesets).
 - `cost`: in `-extended` files only, why the rule is there.
 
 | Cost | The rule |
 |---|---|
+| `any-event` | counts on its log source to select events, for example any process with a path in the XProtect log. Zircolite does not check the log source, so run the rule on that log only |
 | `keywords` | searches the text of whole events, which Zircolite must store a second time. It uses schema version 3, and its SQL reads the `_sigma_fulltext` column |
 | `no-channel` | names no Windows channel, so Zircolite reads every event |
 | `regex` | runs a regular expression on events that neither an event ID nor fixed text of 3 or more characters has narrowed down |
@@ -97,6 +99,8 @@ A rule is published once, whichever profiles it is for. Entries have these field
 | `unbound` | is a Linux rule without a channel. Its variant for Sysmon for Linux is in `linux.json`; use this one for logs from another tool with the same field names |
 
 Every rule in `windows.json` names a channel and none searches keywords, so Zircolite's event filter stays on. `noisy` and `slow` are [measured](maintenance.md#measured-costs), for Windows rules only.
+
+`correlations.json` turns the event filter off. The time a counting correlation takes also grows with the square of the events that one group has within its time frame: 8,000 in a window take about 30 seconds, and hundreds of thousands do not finish. Run it on logs you have narrowed down.
 
 ```bash
 # SigmaHQ only, for hosts without Sysmon

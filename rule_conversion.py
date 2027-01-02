@@ -19,9 +19,10 @@ from sigma.processing.transformations import FieldMappingTransformation
 from exclusion_records import approval, matches
 from rule_bounds import NEVER, rule_bounds
 from rule_cost import rule_costs
-from rule_families import (EXTRA_PROFILES, LINUX_SYSMON, NO_PLATFORM, column, extra_applicable, family,
-                           linux_sysmon_pipeline, naming)
-from rule_sources import adapt, later, read_documents, template_reason, validate_attack_tags
+from rule_families import (EXTRA_PROFILES, LINUX_SYSMON, column, extra_applicable, family, linux_sysmon_pipeline,
+                           names_no_platform, naming)
+from rule_recovery import ADAPTATIONS, count_as_correlation, for_each_platform, with_own_events
+from rule_sources import Document, adapt, later, read_documents, template_reason, validate_attack_tags
 
 LEVELS = ["informational", "low", "medium", "high", "critical"]
 FULLTEXT = "_sigma_fulltext"  # the column Zircolite fills with an event's text when a rule searches it
@@ -107,7 +108,7 @@ def detection_fields(detection):
 
 def applicable(rule, profile):
     if profile in ("linux_sysmon", "other"):
-        return extra_applicable(rule.logsource, profile)
+        return extra_applicable(rule.logsource, profile), ""
     product = rule.logsource.product
     if product != ("linux" if profile == "linux" else "windows"):
         return False, f"logsource product {product!r} is outside this profile"
@@ -201,10 +202,15 @@ def sort_rules(rules):
     return sorted(rules, key=lambda r: (LEVELS.index(r["level"]), r["id"], tuple(r["rule"]), r["title"]))
 
 
-def deduplicate(rules):
+def directory_identity(entry):
+    """An entry of rulesets/, where Linux and macOS rules without a channel can share an ID and SQL."""
+    return *identity(entry), entry["family"]
+
+
+def deduplicate(rules, key=identity):
     found = {}
     for rule in rules:
-        found.setdefault(identity(rule), rule)
+        found.setdefault(key(rule), rule)
     return sort_rules(found.values())
 
 
@@ -305,6 +311,7 @@ def select_rules(parsed, profile, excluded_references):
 
 # The steps whose records a report lists one after the other, for each profile.
 SELECTING, CONVERTING = 0, 1
+CONTRADICTION = "can never match: contradictory Channel or EventID values in this profile"
 
 
 def convert_profile(source, spec, parsed, profile, excluded_references, rename=False):
@@ -365,7 +372,7 @@ def convert_profile(source, spec, parsed, profile, excluded_references, rename=F
             if len(bounds) == len(entries) and bounds[index] is NEVER:
                 exclusions.append((CONVERTING, position, {
                     **document.location(), "profile": profile,
-                    "reason": "can never match: contradictory Channel or EventID values in this profile"}))
+                    "reason": CONTRADICTION}))
                 continue
             try:
                 # Attribution survives cross-source bundles such as rules_windows_all.json.
@@ -403,7 +410,7 @@ def convert_chunk(source, spec, documents, excluded_references):
             unparsed.append((position, error_record(document, "parse", "*", exc)))
     profiles = {}
     for profile in all_profiles(spec):
-        published = profile in spec["profiles"]
+        published = profile in top_level_profiles(spec)
         failures, exclusions, entries, counts = convert_profile(
             source, spec, parsed, profile, excluded_references, rename=not published)
         events, correlations = [], []
@@ -418,21 +425,64 @@ def convert_chunk(source, spec, documents, excluded_references):
             if any(column(field) != field for *_, entry, _ in entries for field in columns_read(entry)):
                 more, _, entries, _ = convert_profile(source, spec, parsed, profile, excluded_references, rename=True)
                 failures += [failure for failure in more if failure not in failures]
-        else:
-            # Broken references fail in the published profiles too. Of the rules left
-            # out here, only those no profile takes are worth a line in the report.
+        elif profile not in spec["profiles"]:
+            # Broken references fail in the source's own profiles too, which
+            # also report the rules outside them.
             failures = [item for item in failures if item[0] != SELECTING]
-            exclusions = [item for item in exclusions
-                          if item[0] != SELECTING or item[-1]["reason"].startswith(NO_PLATFORM)]
+            exclusions = [item for item in exclusions if item[0] != SELECTING]
         profiles[profile] = {
             "failures": failures, "exclusions": exclusions, "events": events, "correlations": correlations,
             "directory": [(position, {**entry, **extra, "profiles": [profile]}) for position, *_, entry, extra in entries],
             "counts": counts}
+    recovered, failed = recover(parsed, profiles)
+    unparsed += failed
+    for adaptation, rules in recovered.items():
+        for profile, result in profiles.items():
+            failures, exclusions, entries, _ = convert_profile(source, spec, rules, profile, {}, rename=True)
+            result["failures"] += failures
+            result["exclusions"] += [item for item in exclusions if item[0] != SELECTING]
+            result["directory"] += [(position, {**entry, **extra, "profiles": [profile], "adapted": adaptation})
+                                    for position, *_, entry, extra in entries]
     return unparsed, profiles
 
 
+def recover(parsed, profiles):
+    """Rewrite the rules that publish nothing as written, by adaptation, for rulesets/.
+
+    A rewritten rule that fails is reviewed like any other. A rule without a
+    rewrite stays out, as its own failure or exclusion already says.
+    """
+    recovered, failed = {name: [] for name in ADAPTATIONS}, []
+    contradicted = {position for result in profiles.values() for _, position, record in result["exclusions"]
+                    if record["reason"] == CONTRADICTION}
+    published = {position for result in profiles.values() for position, _ in result["directory"]}
+    for position, _, document in parsed:
+        if "correlation" in document.data:
+            continue
+        try:
+            if names_no_platform(document.data["logsource"]):
+                adaptation, rewritten = "platform", for_each_platform(document.data, parse_rule(document))
+            elif position in contradicted - published:
+                own = with_own_events(document.data, rule_bounds(parse_rule(document)))
+                adaptation, rewritten = "log-source", [own] if own else []
+            else:
+                adaptation = "aggregation"
+                rewritten = count_as_correlation(document.data, f"{document.path}#{document.document}") or []
+            for data in rewritten:
+                copy = Document(document.path, document.sha256, document.document, data)
+                recovered[adaptation].append((position, parse_rule(copy), copy))
+        except Exception as exc:
+            failed.append((position, error_record(document, "parse", "*", exc)))
+    return {adaptation: rules for adaptation, rules in recovered.items() if rules}, failed
+
+
+def top_level_profiles(spec):
+    """The profiles a source publishes outside rulesets/, for Zircolite 4.12 and older."""
+    return () if spec.get("rulesets_only") else spec["profiles"]
+
+
 def all_profiles(spec):
-    """The profiles a source publishes at the top level, then those converted for rulesets/ only."""
+    """The profiles a source names, then those converted for rulesets/ whatever the source."""
     return [*spec["profiles"], *(profile for profile in EXTRA_PROFILES if profile not in spec["profiles"])]
 
 
@@ -442,10 +492,10 @@ def columns_read(entry):
 
 
 def merge_profiles(rules):
-    """One entry per rule and SQL, with every profile that converts to it."""
+    """One entry per rule, family and SQL, with every profile that converts to it."""
     found = {}
     for rule in rules:
-        first = found.setdefault(identity(rule), rule)
+        first = found.setdefault(directory_identity(rule), rule)
         first["profiles"] = sorted({*first["profiles"], *rule["profiles"]})
     return list(found.values())
 
@@ -499,7 +549,7 @@ def finish_source(source, spec, exclusions, started):
         directory += rules
         report["profiles"][profile] = {key: sum(piece["counts"][key] for piece in pieces)
                                        for key in ("eligible", "converted", "reference_only")}
-        if profile in spec["profiles"]:
+        if profile in top_level_profiles(spec):
             outputs[profile] = {kind: deduplicate(gather(kind)) for kind in ("events", "correlations")}
             report["profiles"][profile].update({kind: len(rules) for kind, rules in outputs[profile].items()})
         else:
@@ -507,7 +557,8 @@ def finish_source(source, spec, exclusions, started):
     for failure in report["failures"]:
         failure.update(approval(source, failure, exclusions))
     report["status"] = "failed" if any(not f["approved"] for f in report["failures"]) else "validated"
-    if not any(result["events"] or result["correlations"] for result in outputs.values()):
+    if not any(result["events"] or result["correlations"] for result in outputs.values()) and not (
+            spec.get("rulesets_only") and directory):
         report["status"] = "failed"
         report["error"] = "Source produced no validated rules"
     return outputs, report, merge_profiles(directory)

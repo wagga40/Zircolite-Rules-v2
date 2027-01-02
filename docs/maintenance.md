@@ -98,7 +98,7 @@ The workflow also checks that the published rules still detect the sample logs S
 
 ## Adding a source
 
-1. Add the source to `sources.json`, including its license file.
+1. Add the source to `sources.json`, including its license file. Set `rulesets_only` unless Zircolite 4.12 and older should get its rules too.
 2. Run `pdm run audit --sources <name>` and read `build/audit/reports/<name>.json`.
 3. Handle the failures: add reviewed records to `exclusions.json` (`pdm run draft` drafts them), or `exclude` patterns for non-rule YAML.
 4. If it has rules for a product that `rule_families.py` does not know, add the product to `CLOUD` or `NETWORK`; otherwise they go to `web.json`.

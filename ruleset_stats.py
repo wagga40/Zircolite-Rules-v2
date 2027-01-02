@@ -330,6 +330,9 @@ def render_dashboard(manifest, rulesets, directory=None):
             revision = f"`{revision[:25]}…`"
         own = [row["ids"] for row in rulesets if row["source"] == name and not row["name"].startswith("experimental/")]
         rules = f"{len(set().union(*own)):,}" if own else "—"
+        if not own and (apart := {rule["id"] for entries in (directory or {}).values() for rule in entries
+                                  if rule["source"] == name}):
+            rules = f"[{len(apart):,} in rulesets/](#rulesets-after-zircolite-412)"
         lines.append(f"| [{name}](https://github.com/{details['repository']}) | {details['status']} "
                      f"| {details.get('license') or '—'} | {revision or '—'} "
                      f"| {(details.get('last_success') or '—')[:16].replace('T', ' ')} | {rules} |")

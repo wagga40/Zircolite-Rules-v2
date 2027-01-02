@@ -19,6 +19,8 @@ def windows_all_files(output, manifest):
     rules, inputs, left_out, left_out_entries = [], {}, {}, 0
     for source, details in sorted(manifest["sources"].items(), key=lambda item: (item[0] != "sigmahq", item[0])):
         published = details.get("rule_counts", {})
+        if "rule_counts" in details and not published:
+            continue  # It publishes in rulesets/ only, so its status says nothing about this file.
         merged = artifact_name(source, "merged", "events")
         profiles = ("merged", "native") if merged in published else ("sysmon", "generic", "native")
         names = [artifact_name(source, profile, "events") for profile in profiles

@@ -11,9 +11,10 @@ import json
 from collections import Counter
 
 from rule_budget import with_measured
-from rule_conversion import deduplicate, identity
+from rule_conversion import deduplicate, directory_identity
 from rule_cost import COSTS
 from rule_families import FAMILIES
+from rule_recovery import ADAPTATIONS
 from rule_sources import digest
 
 DIRECTORY = "rulesets"
@@ -71,13 +72,14 @@ def verify_directory(output, release):
         for rule in rules:
             if rule["source"] not in manifest["sources"] or file_name(rule) != name:
                 raise ValueError(f"{rule['id']} does not belong in {DIRECTORY}/{name}")
-            if not rule["profiles"] or not set(rule.get("cost", [])) <= COSTS.keys():
-                raise ValueError(f"{rule['id']} has unknown profiles or costs in {DIRECTORY}/{name}")
+            if (not rule["profiles"] or not set(rule.get("cost", [])) <= COSTS.keys()
+                    or rule.get("adapted") not in (None, *ADAPTATIONS)):
+                raise ValueError(f"{rule['id']} has unknown profiles, costs or adaptations in {DIRECTORY}/{name}")
             # One such rule makes Zircolite read every event of a run.
             if name == "windows.json" and (not rule["channel"] or rule["schema_version"] == 3):
                 raise ValueError(f"{rule['id']} would switch off the event filter for {DIRECTORY}/{name}")
-            seen[identity(rule)] += 1
-    if repeated := [rule_id for (rule_id, _), count in seen.items() if count > 1]:
+            seen[directory_identity(rule)] += 1
+    if repeated := [rule_id for (rule_id, *_), count in seen.items() if count > 1]:
         raise ValueError(f"{repeated[0]} is published twice in {DIRECTORY}/")
     return files
 
@@ -112,19 +114,24 @@ def source_rules(files):
 def directory_files(release, rules, yielded=None, measured=None):
     """The files of rulesets/ for each source's rules, SigmaHQ's first wherever two sources publish the same one.
 
+    The other sources' copies of a rule SigmaHQ publishes are left out even when
+    they differ: they have its ID, and are most often older versions of it.
     `yielded` holds the recorded `yields_to` of sources whose rules come from
     the published files, which no longer contain the rules they left out.
     `measured` holds the costs of the rules over the budget, by SQL.
     """
     ordered = sorted(rules, key=lambda source: (source != "sigmahq", source))
-    owner, yields = {}, {source: {} for source in ordered}
+    official = {rule["id"] for rule in rules.get("sigmahq", [])}
+    owner, yields, kept = {}, {source: {} for source in ordered}, []
     for source in ordered:
         for rule in rules[source]:
-            first = owner.setdefault(identity(rule), source)
-            if first != source:
+            first = "sigmahq" if rule["id"] in official else owner.setdefault(directory_identity(rule), source)
+            if first == source:
+                kept.append(rule)
+            else:
                 yields[source][first] = release["sources"][first].get("revision")
     grouped = {}
-    for rule in deduplicate(rule for source in ordered for rule in rules[source]):
+    for rule in deduplicate(kept, directory_identity):
         rule = with_measured(rule, measured or {})
         grouped.setdefault(file_name(rule), []).append(rule)
     files = {name: rule_lines(entries) for name, entries in sorted(grouped.items())}
@@ -135,7 +142,7 @@ def directory_files(release, rules, yielded=None, measured=None):
     manifest = {
         "layout": LAYOUT,
         "files": {name: {"sha256": digest(files[name]), "rules": len(grouped[name])} for name in files},
-        "families": FAMILIES, "costs": COSTS,
+        "families": FAMILIES, "costs": COSTS, "adaptations": ADAPTATIONS,
         "sources": {source: {
             **{key: release["sources"][source].get(key) for key in ("repository", "revision", "status", "license", "tools")},
             "license_file": f"licenses/{source}.txt", "rules": counts[source],

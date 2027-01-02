@@ -34,8 +34,8 @@ PACKAGES = ("pysigma", "pysigma-backend-sqlite", "pysigma-pipeline-sysmon", "pys
 SOURCES_FAILED = 3
 DOWNLOADS = 8  # sources fetched at the same time
 # The code that decides what a source publishes.
-GENERATOR = ("gen_ruleset.py", "exclusion_records.py", "rule_bounds.py", "rule_conversion.py", "rule_cost.py",
-             "rule_directory.py", "rule_families.py", "rule_sources.py")
+GENERATOR = ("gen_ruleset.py", "exclusion_records.py", "rule_bounds.py", "rule_budget.py", "rule_conversion.py",
+             "rule_cost.py", "rule_directory.py", "rule_families.py", "rule_recovery.py", "rule_sources.py")
 
 
 def read_json(path, default):
@@ -343,7 +343,8 @@ def publish_sources(registry, attempts, output, manifest, exclusions, tools, bui
                                   if (name := artifact_name(source, profile, kind)) in artifacts},
                 }
             print(f"[{source}] Validated {sum(p.get('events', 0) for p in report['profiles'].values())} detections and "
-                  f"{sum(p.get('correlations', 0) for p in report['profiles'].values())} correlations across profiles", flush=True)
+                  f"{sum(p.get('correlations', 0) for p in report['profiles'].values())} correlations across profiles, "
+                  f"{len(rules)} entries for rulesets/", flush=True)
         except BrokenExecutor:
             # A worker died, which says nothing about this source: stop, as a crash in this process would.
             raise

@@ -10,12 +10,13 @@ import re
 from re import _constants as opcodes
 from re import _parser as parser
 
-from sigma.conditions import ConditionAND, ConditionFieldEqualsValueExpression, ConditionOR
+from sigma.conditions import ConditionAND, ConditionFieldEqualsValueExpression, ConditionNOT, ConditionOR
 from sigma.types import SigmaExpansion, SigmaRegularExpression, SigmaString
 
 from rule_budget import DESCRIPTIONS
 
 COSTS = {
+    "any-event": "counts on its log source, which Zircolite does not check, to select events; run it on that log only",
     "keywords": "searches the text of whole events, which Zircolite must store a second time",
     "no-channel": "names no channel, so Zircolite cannot skip the events of other channels",
     "regex": "runs a regular expression on events that neither an event ID nor fixed text has narrowed down",
@@ -85,9 +86,21 @@ def open_regex(condition):
     return is_regex(condition) or any(open_regex(item) for item in getattr(condition, "args", []))
 
 
+def holds_for_any_event(condition):
+    """Whether a condition only refuses some values, or only asks for an absolute path, which any process has."""
+    if isinstance(condition, ConditionAND):
+        return all(map(holds_for_any_event, condition.args))
+    if isinstance(condition, ConditionOR):
+        return any(map(holds_for_any_event, condition.args))
+    return isinstance(condition, ConditionNOT) or (
+        isinstance(condition, ConditionFieldEqualsValueExpression) and isinstance(condition.value, SigmaString)
+        and str(condition.value) == "/*")
+
+
 def rule_costs(entry, condition):
     """The names of the costs of one converted detection, sorted."""
     return sorted(name for name, applies in {
+        "any-event": holds_for_any_event(condition),
         "keywords": bool(entry.get("fulltext")),
         "no-channel": entry["logsource"].get("product") == "windows" and not entry["channel"],
         # Zircolite finds the events of an ID by index, and on sample hosts these rules took milliseconds.

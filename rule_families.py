@@ -24,10 +24,9 @@ EXTRA_PROFILES = ("linux", "linux_sysmon", "other")
 LINUX_SYSMON = {"process_creation": 1, "network_connection": 3, "process_termination": 5, "raw_access_thread": 9,
                 "file_event": 11, "file_delete": 23}
 LINUX_CHANNEL = "Linux-Sysmon/Operational"
-# Categories of endpoint events. Without a product, they name no platform to map them to.
+# Categories of endpoint events, which every platform records in its own way.
 ENDPOINT = {*LINUX_SYSMON, "dns_query", "file_access", "file_change", "file_rename", "image_load", "process_access",
             "registry_event", "registry_set"}
-NO_PLATFORM = "names no platform to map its events to: category "
 # Columns with an underscore that Zircolite's field mappings create.
 MAPPED = {"Provider_Name", "Execution_ProcessID", "Execution_ThreadID"}
 
@@ -71,13 +70,14 @@ def linux_sysmon_pipeline():
     ) for category, event in LINUX_SYSMON.items()])
 
 
+def names_no_platform(logsource):
+    """Whether an endpoint rule leaves its platform open, so that no mapping applies to it as written."""
+    return logsource.get("product") in (None, "any") and logsource.get("category") in ENDPOINT
+
+
 def extra_applicable(logsource, profile):
-    """Whether a rule belongs to linux_sysmon or other, and why it is left out of rulesets/ if so."""
+    """Whether a rule belongs to linux_sysmon or other."""
     product, category = logsource.product, logsource.category
     if profile == "linux_sysmon":
-        return product == "linux" and category in LINUX_SYSMON and not logsource.service, ""
-    if product in ("windows", "linux"):
-        return False, ""
-    if product in (None, "any") and category in ENDPOINT:
-        return False, f"{NO_PLATFORM}{category!r} without a product"
-    return True, ""
+        return product == "linux" and category in LINUX_SYSMON and not logsource.service
+    return product not in ("windows", "linux") and not names_no_platform({"product": product, "category": category})

@@ -1,5 +1,6 @@
 """Conversion in parts and in worker processes, and keeping sources that would not change."""
 
+import ast
 import json
 import os
 import uuid
@@ -278,3 +279,14 @@ def test_a_revision_that_cannot_be_read_is_a_fetch_failure(tmp_path, monkeypatch
     assert run() == ["one"]
     details = json.loads((tmp_path / "published" / "release-manifest.json").read_text())["sources"]["one"]
     assert details["status"] == "stale" and details["revision"] == "a" * 40
+
+
+def test_a_change_to_any_module_that_converts_rules_rebuilds_them():
+    found, pending = set(), ["rule_conversion.py"]
+    while pending:
+        name = pending.pop()
+        found.add(name)
+        imports = {f"{node.module}.py" for node in ast.walk(ast.parse((gen_ruleset.ROOT / name).read_text()))
+                   if isinstance(node, ast.ImportFrom)}
+        pending += [module for module in imports - found if (gen_ruleset.ROOT / module).exists()]
+    assert "rule_recovery.py" in found and found <= set(gen_ruleset.GENERATOR)

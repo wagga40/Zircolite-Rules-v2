@@ -136,5 +136,46 @@
     "profiles": ["sysmon", "generic"],
     "license": "MIT",
     "license_file": "LICENSE"
+  },
+  "nebulock": {
+    "repository": "Nebulock-Inc/macos-coresigma",
+    "branch": "main",
+    "directories": ["rules"],
+    "adapter": "community",
+    "profiles": ["other"],
+    "rulesets_only": true,
+    "license": "MIT",
+    "license_file": "LICENSE"
+  },
+  "aipentest": {
+    "repository": "RedTeamRaccoon/ai-pentest-framework-indicators",
+    "branch": "main",
+    "directories": ["rules"],
+    "adapter": "community",
+    "profiles": ["sysmon", "generic"],
+    "rulesets_only": true,
+    "license": "MIT",
+    "license_file": "LICENSE"
+  },
+  "ecop": {
+    "repository": "ecop-th/detection-rules",
+    "branch": "main",
+    "directories": ["sigma", "emerging-threats"],
+    "adapter": "community",
+    "profiles": ["sysmon", "generic"],
+    "rulesets_only": true,
+    "license": "DRL-1.1",
+    "license_file": "LICENSE"
+  },
+  "scythe": {
+    "repository": "scythe-io/sigma-regression-testing",
+    "branch": "main",
+    "directories": ["sigma_rules"],
+    "exclude": ["sigma_rules/unreviewed/**"],
+    "adapter": "community",
+    "profiles": ["sysmon", "generic"],
+    "rulesets_only": true,
+    "license": "DRL-1.1",
+    "license_file": "LICENSE"
   }
 }

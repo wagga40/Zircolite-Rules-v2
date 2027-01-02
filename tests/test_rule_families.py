@@ -82,13 +82,6 @@ def test_linux_rules_for_a_service_stay_as_they_are(tmp_path, category):
     assert (rule["profiles"], rule["channel"], rule.get("cost")) == (["linux"], [], None)
 
 
-def test_endpoint_rules_without_a_product_are_reported(tmp_path):
-    _, report, rules = convert(tmp_path, {"logsource": {"category": "process_creation"}, "detection": WHOAMI})
-    assert not rules
-    assert "names no platform to map its events to: category 'process_creation' without a product" in [
-        item["reason"] for item in report["exclusions"]]
-
-
 def test_keyword_rules_are_for_rulesets_only(tmp_path):
     _, _, rules = convert(tmp_path, {"detection": {"keywords": ["mimikatz"], "condition": "keywords"}})
     assert rules and all(rule["schema_version"] == 3 and rule["cost"] == ["keywords"] for rule in rules)

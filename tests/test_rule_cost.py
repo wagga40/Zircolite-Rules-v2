@@ -59,5 +59,25 @@ def test_a_windows_rule_without_a_channel_has_a_cost(tmp_path):
     assert costs(tmp_path, logsource={"product": "windows"}, selection={"User": "evil"}) == {"no-channel"}
 
 
+@pytest.mark.parametrize("selections,condition,expected", [
+    # Written for a log source that holds nothing but the events it is about.
+    ({"a": {"Image|startswith": "/"}}, "a", {"any-event"}),
+    ({"a": {"UserId": 0}}, "not a", {"any-event"}),
+    ({"a": {"Image|startswith": "/"}, "b": {"UserId": 0}}, "a and not b", {"any-event"}),
+    ({"a": {"Image|startswith": "/"}, "b": {"User": "evil"}}, "a or b", {"any-event"}),
+    ({"a": {"Image|startswith": "/"}, "b": {"User": "evil"}}, "a and b", set()),
+    ({"a": {"Image|startswith": "/tmp/"}}, "a", set()),
+    ({"a": {"CommandLine|endswith": " "}}, "a", set()),
+])
+def test_a_rule_that_any_event_satisfies_has_a_cost(tmp_path, selections, condition, expected):
+    assert costs(tmp_path, condition, {"product": "macos", "category": "xprotect"}, **selections) == expected
+
+
+def test_the_channel_or_event_id_of_a_rule_selects_its_events(tmp_path):
+    refusing = {"a": {"UserId": 0}}
+    assert costs(tmp_path, "not a", {"product": "windows", "service": "security"}, **refusing) == set()
+    assert costs(tmp_path, "b and not a", {"product": "macos"}, b={"EventID": 1}, **refusing) == set()
+
+
 def test_every_cost_is_described():
-    assert set(COSTS) == {"keywords", "no-channel", "regex", "unbound", "noisy", "slow"} and all(COSTS.values())
+    assert set(COSTS) == {"any-event", "keywords", "no-channel", "regex", "unbound", "noisy", "slow"} and all(COSTS.values())
