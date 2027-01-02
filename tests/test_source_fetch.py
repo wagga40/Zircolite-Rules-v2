@@ -53,8 +53,10 @@ def server(monkeypatch):
             self.wfile.write(body)
         def log_message(self, *args):
             pass
+    # The server looks up its own host name, which takes seconds on some machines.
+    monkeypatch.setattr("socket.getfqdn", lambda name="": name)
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    threading.Thread(target=httpd.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start()
     monkeypatch.setattr(rule_sources, "ARCHIVE_URL",
                         f"http://127.0.0.1:{httpd.server_port}/{{repository}}/{{revision}}")
     yield responses, requests
