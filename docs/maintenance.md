@@ -112,7 +112,7 @@ Do not commit regenerated rulesets: the daily update also commits them, and CI p
 
 | Workflow | Runs | Does |
 |---|---|---|
-| `Update.yml` | Daily at 01:23 UTC, on pushes that change generation files, and on demand | Tests in a read-only job, then publishes changed sources, re-pinned exclusions, the README summary, the dashboard, and its figures |
+| `Update.yml` | Daily at 01:23 UTC, on pushes that change generation files, and on demand | Tests and generates side by side in read-only jobs. Once both succeed, a third job publishes changed sources, re-pinned exclusions, the README summary, the dashboard, and its figures |
 | `Update.yml` | Pull requests, and runs on other branches | Tests and `--verify-release`; only `main` publishes |
 | `dependency-canary.yml` | Weekly and on demand | Regenerates the published revisions twice: with the locked dependencies as a control, then with the newest allowed ones. Keeps a *Dependency canary* issue open while versions, tests, exclusions, or rules differ from the control, and proposes a drop-in upgrade on the `deps/canary-upgrade` branch. |
 | `pages.yml` | Pushes to `main` that change the documentation, after every `Update.yml` run on `main`, and on demand | Copies the pages and figures and deploys the documentation site |
@@ -121,11 +121,12 @@ A publish run:
 
 - adds a rule diff, the failures, and the exclusion baseline to the job summary;
 - leaves a failing source at its previous rules, with a warning, and keeps a *Rule source validation failures* issue open, commenting when the failures change;
-- fails only when generation crashes, the issue cannot be updated, or no source validated, in which case it commits nothing.
+- fails only when generation crashes, the release does not pass its checks, the issue cannot be updated, or no source validated, in which case it commits nothing.
 
 Security measures:
 
 - Actions are pinned to commit SHAs, and Dependabot keeps the pins current.
 - The SQLite 3.38 test build is checked against its published SHA3-256.
-- The publish job never restores an Actions cache.
+- The generate job never restores an Actions cache.
+- The converter and its packages run in jobs without write permissions. The job that pushes installs nothing: it applies the generated changes as a patch, and the standard-library `release_check.py` refuses anything but regular published files whose hashes match the manifest.
 - The canary runs new packages in a job without write permissions. The job that opens its pull request runs only the standard-library `dependency_upgrade.py` with the runner's Python; it refuses any change beyond pinned versions or a package from outside the index, and skips a lock it already proposed or that was rejected. Pull requests made with the workflow token start no workflow, so it dispatches the checks on the branch, where publishing is disabled.

@@ -1,5 +1,6 @@
 """The workflow guards that keep publishing on main and write access away from new packages."""
 
+import json
 import re
 import tomllib
 from pathlib import Path
@@ -17,17 +18,47 @@ def runs(job):
     return "\n".join(step.get("run", "") for step in job["steps"])
 
 
-def test_only_main_publishes_and_the_publish_commit_carries_exclusions():
-    publish = workflow("Update.yml")["jobs"]["publish"]
-    assert "github.ref == 'refs/heads/main'" in publish["if"]
-    assert re.search(r"git add -- [^\n]*\bexclusions\.json", runs(publish))
+def writers(jobs):
+    return {name for name, job in jobs.items() if "write" in job.get("permissions", {}).values()}
+
+
+def test_only_main_publishes_and_the_release_carries_exclusions():
+    jobs = workflow("Update.yml")["jobs"]
+    for name in ("generate", "publish"):
+        assert "github.ref == 'refs/heads/main'" in jobs[name]["if"]
+        assert "github.event_name != 'pull_request'" in jobs[name]["if"]
+    assert re.search(r"git add -- [^\n]*\bexclusions\.json", runs(jobs["generate"]))
+
+
+def test_the_job_that_publishes_runs_no_third_party_code():
+    jobs = workflow("Update.yml")["jobs"]
+    assert writers(jobs) == {"publish"}
+    publish = jobs["publish"]
+    # Tests run beside the generation, so nothing is published before both succeed.
+    assert set(publish["needs"]) == {"verify", "generate"}
+    script = runs(publish)
+    assert not re.search(r"\b(pdm|pip|uv)\b", script)
+    assert re.findall(r"\S+\.py\b(?! exited)", script) == ["release_check.py"]
+    assert script.index("git apply") < script.index("python3 -I release_check.py") < script.index("git commit")
+    actions = {step["uses"].split("@")[0] for step in publish["steps"] if "uses" in step}
+    assert actions == {"actions/checkout", "actions/download-artifact"}
+
+
+def test_the_release_check_accepts_every_path_the_release_stages():
+    from release_check import PUBLISHED
+    staged = re.search(r"git add -- ([^\n]*)", runs(workflow("Update.yml")["jobs"]["generate"]))[1]
+    tracked = json.loads((ROOT / "release-manifest.json").read_text())
+    names = {name for group in ("sources", "aggregates") for details in tracked[group].values()
+             for name in details["artifacts"]}
+    names |= {f"reports/{source}.json" for source in tracked["sources"]}
+    names |= {path.relative_to(ROOT).as_posix() for path in (ROOT / "docs" / "assets").iterdir()}
+    names |= {path for path in staged.replace("'", "").split() if not path.endswith("/") and "*" not in path}
+    assert len(names) > 100 and all(PUBLISHED.fullmatch(name) for name in names)
 
 
 def test_new_packages_never_run_with_write_access():
     jobs = workflow("dependency-canary.yml")["jobs"]
-    writers = {name for name, job in jobs.items()
-               if any(access == "write" for access in job.get("permissions", {}).values())}
-    assert writers == {"report", "upgrade-pr"}
+    assert writers(jobs) == {"report", "upgrade-pr"}
     assert jobs["report"]["permissions"] == {"issues": "write"}
     assert jobs["canary"]["permissions"] == {"contents": "read"}
     script = runs(jobs["upgrade-pr"])
