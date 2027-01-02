@@ -55,7 +55,7 @@
       "rules_windows_sysmon.json": "d2e42da6521a028225a199d16fb29f5ffb7d8d8538464e3f9d044fca8ffd4b51"
     },
     "repository": "SigmaHQ/sigma",
-    "revision": "a75d8c60219e454740c88a104b2526ad94bb03ba"
+    "revision": "86223ef5ee00a64404d07253280f726a5ec75d73"
   },
   "official_duplicates_removed": {
     "native/correlations": 0,
