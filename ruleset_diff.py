@@ -6,6 +6,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from rule_directory import DIRECTORY, verify_directory
 from rule_sources import json_bytes
 from ruleset_stats import read_release
 
@@ -16,7 +17,9 @@ LABELS = {"added": "Added", "removed": "Removed", "sql_changed": "SQL changed",
 
 def load_release(output):
     manifest, rulesets = read_release(output)
-    return manifest, {row["name"]: json.loads((output / row["name"]).read_bytes()) for row in rulesets}
+    rules = {row["name"]: json.loads((output / row["name"]).read_bytes()) for row in rulesets}
+    return manifest, {**rules, **{f"{DIRECTORY}/{name}": entries
+                                  for name, entries in verify_directory(output, manifest).items()}}
 
 
 def variants(rules):

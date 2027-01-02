@@ -18,9 +18,13 @@ from sigma.processing.transformations import FieldMappingTransformation
 
 from exclusion_records import approval, matches
 from rule_bounds import NEVER, rule_bounds
+from rule_cost import rule_costs
+from rule_families import (EXTRA_PROFILES, LINUX_SYSMON, NO_PLATFORM, column, extra_applicable, family,
+                           linux_sysmon_pipeline, naming)
 from rule_sources import adapt, later, read_documents, template_reason, validate_attack_tags
 
 LEVELS = ["informational", "low", "medium", "high", "critical"]
+FULLTEXT = "_sigma_fulltext"  # the column Zircolite fills with an event's text when a rule searches it
 CHUNK = 200  # documents converted together; enough that starting a part costs little
 # pySigma deletes control characters from these fields, so "one\ntwo" would
 # become "onetwo"; folding the breaks first keeps the words apart.
@@ -81,8 +85,10 @@ def pipeline_for(profile):
         return windows_audit_pipeline() + windows_logsource_pipeline() + windows_fields
     if profile == "native":
         return windows_fields
-    if profile == "linux":
-        return None
+    if profile == "linux_sysmon":
+        return linux_sysmon_pipeline()
+    if profile in ("linux", "other"):
+        return ProcessingPipeline()
     raise ValueError(f"Unknown profile: {profile}")
 
 
@@ -100,6 +106,8 @@ def detection_fields(detection):
 
 
 def applicable(rule, profile):
+    if profile in ("linux_sysmon", "other"):
+        return extra_applicable(rule.logsource, profile)
     product = rule.logsource.product
     if product != ("linux" if profile == "linux" else "windows"):
         return False, f"logsource product {product!r} is outside this profile"
@@ -144,8 +152,8 @@ def explain(connection, queries):
 
 
 def validate_entry(entry):
-    if entry.get("schema_version") != 2:
-        raise ValueError("Expected backend schema_version 2")
+    if entry.get("schema_version") != (3 if entry.get("fulltext") else 2):
+        raise ValueError("Expected backend schema_version 2, or 3 for a keyword search")
     if not entry.get("id") or not entry.get("title") or entry.get("level") not in LEVELS:
         raise ValueError("Invalid required rule metadata")
     if not isinstance(entry.get("required_fields"), list):
@@ -299,6 +307,88 @@ def select_rules(parsed, profile, excluded_references):
 SELECTING, CONVERTING = 0, 1
 
 
+def convert_profile(source, spec, parsed, profile, excluded_references, rename=False):
+    """Convert one part of a source for one profile, with the columns of rulesets/ if `rename`.
+
+    An entry comes with its position, whether it is a correlation, and what
+    rulesets/ adds to it.
+    """
+    failures, exclusions, converted_entries = [], [], []
+    selected, origins = [], {}
+    for position, document, result in select_rules(parsed, profile, excluded_references):
+        if isinstance(result, Exception):
+            failures.append((SELECTING, position, error_record(document, "references", profile, result)))
+        elif result[0]:
+            # Conversion rewrites a rule, so each profile converts its own copy.
+            # Parsing it again takes less time than copying the parsed one.
+            rule = parse_rule(document)
+            selected.append(rule)
+            origins[id(rule)] = position, document
+        else:
+            exclusions.append((SELECTING, position,
+                               {**document.location(), "profile": profile, "reason": result[1]}))
+    # Only selected correlations may hide their dependencies. Eligibility
+    # checks must not change the output of an otherwise standalone rule.
+    collection = SigmaCollection(selected)
+    collection.resolve_rule_references()
+    paths, rule_paths, families = {}, {}, {}
+    backend = sqliteBackend(pipeline_for(profile) + naming(paths) if rename else pipeline_for(profile),
+                            timestamp_field="SystemTime", timestamp_format="iso", event_id_field="row_id",
+                            fulltext_field=FULLTEXT)
+    backend.init_processing_pipeline("zircolite")
+    converted, reference_only = 0, 0
+    for rule in collection:
+        position, document = origins[id(rule)]
+        # Converted already: pySigma puts the rules a correlation refers to before it.
+        children = [child for child in selected if any(parent is rule for parent in child._backreferences)
+                    ] if isinstance(rule, SigmaCorrelationRule) else []
+        paths.clear()
+        try:
+            is_correlation = isinstance(rule, SigmaCorrelationRule)
+            entries = (backend.convert_correlation_rule(rule, "zircolite") if is_correlation
+                       else backend.convert_rule(rule, "zircolite"))
+            converted += 1
+            rule_paths[id(rule)] = {**paths, **{name: path for child in children
+                                                for name, path in rule_paths.get(id(child), {}).items()}}
+            families[id(rule)] = families.get(id(children[0]), "web") if children else family(
+                {key: getattr(rule.logsource, key) for key in ("product", "category")})
+            if not rule._output:
+                reference_only += 1
+                continue
+        except Exception as exc:
+            failures.append((CONVERTING, position, error_record(document, "convert", profile, exc)))
+            continue
+        bounds = [] if is_correlation else rule_bounds(rule)
+        for index, entry in enumerate(entries):
+            # One entry per condition. Such a rule detects nothing, and it
+            # switches off Zircolite's event filter for its whole ruleset.
+            if len(bounds) == len(entries) and bounds[index] is NEVER:
+                exclusions.append((CONVERTING, position, {
+                    **document.location(), "profile": profile,
+                    "reason": "can never match: contradictory Channel or EventID values in this profile"}))
+                continue
+            try:
+                # Attribution survives cross-source bundles such as rules_windows_all.json.
+                entry.update(filename=document.path, source=source, license=spec["license"])
+                validate_entry(entry)
+            except Exception as exc:
+                failures.append((CONVERTING, position, error_record(document, "validate", profile, exc)))
+                continue
+            extra = {"family": families[id(rule)]}
+            if nested := {name: path for name, path in rule_paths[id(rule)].items() if name in entry["required_fields"]}:
+                extra["field_paths"] = nested
+            costs = [] if is_correlation or len(bounds) != len(entries) else rule_costs(
+                entry, rule.detection.parsed_condition[index].parsed)
+            if profile == "linux" and not is_correlation and rule.logsource.category in LINUX_SYSMON \
+                    and not rule.logsource.service:
+                costs.append("unbound")
+            if costs:
+                extra["cost"] = costs
+            converted_entries.append((position, document, is_correlation, entry, extra))
+    return failures, exclusions, converted_entries, {
+        "eligible": len(selected), "converted": converted, "reference_only": reference_only}
+
+
 def convert_chunk(source, spec, documents, excluded_references):
     """Convert one part of a source for each profile, in a worker process or in this one.
 
@@ -312,62 +402,52 @@ def convert_chunk(source, spec, documents, excluded_references):
         except Exception as exc:
             unparsed.append((position, error_record(document, "parse", "*", exc)))
     profiles = {}
-    for profile in spec["profiles"]:
-        failures, exclusions, events, correlations = [], [], [], []
-        selected, origins = [], {}
-        for position, document, result in select_rules(parsed, profile, excluded_references):
-            if isinstance(result, Exception):
-                failures.append((SELECTING, position, error_record(document, "references", profile, result)))
-            elif result[0]:
-                # Conversion rewrites a rule, so each profile converts its own copy.
-                # Parsing it again takes less time than copying the parsed one.
-                rule = parse_rule(document)
-                selected.append(rule)
-                origins[id(rule)] = position, document
-            else:
-                exclusions.append((SELECTING, position,
-                                   {**document.location(), "profile": profile, "reason": result[1]}))
-        # Only selected correlations may hide their dependencies. Eligibility
-        # checks must not change the output of an otherwise standalone rule.
-        collection = SigmaCollection(selected)
-        collection.resolve_rule_references()
-        backend = sqliteBackend(pipeline_for(profile), timestamp_field="SystemTime",
-                                timestamp_format="iso", event_id_field="row_id")
-        backend.init_processing_pipeline("zircolite")
-        converted, reference_only = 0, 0
-        for rule in collection:
-            position, document = origins[id(rule)]
-            try:
-                is_correlation = isinstance(rule, SigmaCorrelationRule)
-                entries = (backend.convert_correlation_rule(rule, "zircolite") if is_correlation
-                           else backend.convert_rule(rule, "zircolite"))
-                converted += 1
-                if not rule._output:
-                    reference_only += 1
-                    continue
-            except Exception as exc:
-                failures.append((CONVERTING, position, error_record(document, "convert", profile, exc)))
-                continue
-            bounds = [] if is_correlation else rule_bounds(rule)
-            for index, entry in enumerate(entries):
-                # One entry per condition. Such a rule detects nothing, and it
-                # switches off Zircolite's event filter for its whole ruleset.
-                if len(bounds) == len(entries) and bounds[index] is NEVER:
+    for profile in all_profiles(spec):
+        published = profile in spec["profiles"]
+        failures, exclusions, entries, counts = convert_profile(
+            source, spec, parsed, profile, excluded_references, rename=not published)
+        events, correlations = [], []
+        if published:
+            for position, document, is_correlation, entry, _ in entries:
+                if entry["schema_version"] == 3:
                     exclusions.append((CONVERTING, position, {
                         **document.location(), "profile": profile,
-                        "reason": "can never match: contradictory Channel or EventID values in this profile"}))
-                    continue
-                try:
-                    # Attribution survives cross-source bundles such as rules_windows_all.json.
-                    entry.update(filename=document.path, source=source, license=spec["license"])
-                    validate_entry(entry)
+                        "reason": "keyword search: published in rulesets/ only"}))
+                else:
                     (correlations if is_correlation else events).append((position, entry))
-                except Exception as exc:
-                    failures.append((CONVERTING, position, error_record(document, "validate", profile, exc)))
+            if any(column(field) != field for *_, entry, _ in entries for field in columns_read(entry)):
+                more, _, entries, _ = convert_profile(source, spec, parsed, profile, excluded_references, rename=True)
+                failures += [failure for failure in more if failure not in failures]
+        else:
+            # Broken references fail in the published profiles too. Of the rules left
+            # out here, only those no profile takes are worth a line in the report.
+            failures = [item for item in failures if item[0] != SELECTING]
+            exclusions = [item for item in exclusions
+                          if item[0] != SELECTING or item[-1]["reason"].startswith(NO_PLATFORM)]
         profiles[profile] = {
             "failures": failures, "exclusions": exclusions, "events": events, "correlations": correlations,
-            "counts": {"eligible": len(selected), "converted": converted, "reference_only": reference_only}}
+            "directory": [(position, {**entry, **extra, "profiles": [profile]}) for position, *_, entry, extra in entries],
+            "counts": counts}
     return unparsed, profiles
+
+
+def all_profiles(spec):
+    """The profiles a source publishes at the top level, then those converted for rulesets/ only."""
+    return [*spec["profiles"], *(profile for profile in EXTRA_PROFILES if profile not in spec["profiles"])]
+
+
+def columns_read(entry):
+    """An entry's columns without those the backend adds itself."""
+    return set(entry["required_fields"]) - {FULLTEXT, "SystemTime", "row_id"}
+
+
+def merge_profiles(rules):
+    """One entry per rule and SQL, with every profile that converts to it."""
+    found = {}
+    for rule in rules:
+        first = found.setdefault(identity(rule), rule)
+        first["profiles"] = sorted({*first["profiles"], *rule["profiles"]})
+    return list(found.values())
 
 
 def start_source(source, spec, root, pool=None):
@@ -400,34 +480,42 @@ def start_source(source, spec, root, pool=None):
 
 
 def finish_source(source, spec, exclusions, started):
-    """Put the converted parts back in source order, and review the failures."""
+    """Put the converted parts back in source order, and review the failures.
+
+    Returns the top-level rulesets by profile, the report, and the rules for rulesets/.
+    """
     report, unadapted, parts = started
     results = [part() for part in parts]
     in_order = lambda records: [record[-1] for record in sorted(records, key=lambda item: item[:-1])]
     report["failures"] += in_order([*unadapted, *(item for unparsed, _ in results for item in unparsed)])
-    outputs = {}
-    for profile in spec["profiles"]:
+    outputs, directory = {}, []
+    for profile in all_profiles(spec):
         pieces = [profiles[profile] for _, profiles in results]
         gather = lambda key: in_order([item for piece in pieces for item in piece[key]])
         report["failures"] += gather("failures")
         report["exclusions"] += gather("exclusions")
         # In source order, so the same duplicate always survives.
-        outputs[profile] = {kind: deduplicate(gather(kind)) for kind in ("events", "correlations")}
-        report["profiles"][profile] = {
-            **{key: sum(piece["counts"][key] for piece in pieces) for key in ("eligible", "converted", "reference_only")},
-            **{kind: len(rules) for kind, rules in outputs[profile].items()},
-        }
+        rules = gather("directory")
+        directory += rules
+        report["profiles"][profile] = {key: sum(piece["counts"][key] for piece in pieces)
+                                       for key in ("eligible", "converted", "reference_only")}
+        if profile in spec["profiles"]:
+            outputs[profile] = {kind: deduplicate(gather(kind)) for kind in ("events", "correlations")}
+            report["profiles"][profile].update({kind: len(rules) for kind, rules in outputs[profile].items()})
+        else:
+            report["profiles"][profile].update(rulesets_only=len(rules))
     for failure in report["failures"]:
         failure.update(approval(source, failure, exclusions))
     report["status"] = "failed" if any(not f["approved"] for f in report["failures"]) else "validated"
     if not any(result["events"] or result["correlations"] for result in outputs.values()):
         report["status"] = "failed"
         report["error"] = "Source produced no validated rules"
-    return outputs, report
+    return outputs, report, merge_profiles(directory)
 
 
 def compile_source(source, spec, root, exclusions, pool=None):
-    return finish_source(source, spec, exclusions, start_source(source, spec, root, pool))
+    """The top-level rulesets and the report of one source."""
+    return finish_source(source, spec, exclusions, start_source(source, spec, root, pool))[:2]
 
 
 def without_channel(artifacts):

@@ -13,7 +13,7 @@ A record without a reason is a draft and approves nothing until reviewed.
 import re
 
 STAGES = ("discovery", "yaml", "adapt", "parse", "references", "convert", "validate")
-PROFILES = ("sysmon", "generic", "native", "linux")
+PROFILES = ("sysmon", "generic", "native", "linux", "linux_sysmon", "other")
 # Earlier stages fail on a file's structure, and validation on the SQL produced:
 # neither describes a capability, so each such failure is reviewed on its own.
 CLASS_STAGES = ("parse", "convert")

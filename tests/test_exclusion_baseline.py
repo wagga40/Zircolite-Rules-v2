@@ -164,43 +164,43 @@ def test_upstream_text_is_fenced_in_the_markdown():
     assert markdown.count("@someone") == 2 and "@someone" not in outside_fences(markdown)
 
 
-KEYWORDS = {"class": "fulltext-keywords", "source": "*", "stage": "convert", "profile": "*",
-            "error_pattern": r"Keyword search requires fulltext_field and a populated TEXT column; configure "
-                             r"fulltext_field and re-ingest old events\.", "reason": "No full-text column"}
+PLACEHOLDERS = {"class": "placeholders", "source": "*", "stage": "convert", "profile": "*",
+                "error_pattern": r"Attempt to convert unhandled placeholder '[^']+' into query\.",
+                "reason": "No default is safe"}
 
 
-def keyword_report(tmp_path, exclusions=()):
+def placeholder_report(tmp_path, exclusions=()):
     rule = detection(id="11111111-1111-4111-8111-111111111111",
-                     detection={"keywords": ["mimikatz"], "condition": "keywords"})
+                     detection={"selection": {"User|expand": "%admins%"}, "condition": "selection"})
     return compile_source("test", SPEC, source(tmp_path, [detection(), rule]), list(exclusions))[1]
 
 
 def test_an_any_profile_record_is_re_pinned_once_for_every_profile(tmp_path):
-    report = keyword_report(tmp_path)
+    report = placeholder_report(tmp_path)
     record = {**reviewed(report)[0], "profile": "*", "sha256": "0" * 64}
-    report = keyword_report(tmp_path, [record])
+    report = placeholder_report(tmp_path, [record])
     assert report["status"] == "validated" and all(failure["drifted"] for failure in report["failures"])
     proposal, = rebaseline([record], [report])["proposals"]
     assert (proposal["field"], proposal["profile"], proposal["new"]) == ("sha256", "*", report["failures"][0]["sha256"])
 
 
 def test_class_records_are_counted_but_never_rewritten(tmp_path):
-    report = keyword_report(tmp_path, [KEYWORDS])
-    result = rebaseline([KEYWORDS], [report])
-    assert result["class_usage"] == [{"class": "fulltext-keywords", "failures": 2}]
-    assert apply([KEYWORDS], result, prune=True) == [KEYWORDS]
-    unused = rebaseline([KEYWORDS], [compile_source("test", SPEC, source(tmp_path / "plain"), [])[1]])
-    assert [item["class"] for item in unused["unused_classes"]] == ["fulltext-keywords"]
-    assert apply([KEYWORDS], unused, prune=True) == [KEYWORDS]
+    report = placeholder_report(tmp_path, [PLACEHOLDERS])
+    result = rebaseline([PLACEHOLDERS], [report])
+    assert result["class_usage"] == [{"class": "placeholders", "failures": 2}]
+    assert apply([PLACEHOLDERS], result, prune=True) == [PLACEHOLDERS]
+    unused = rebaseline([PLACEHOLDERS], [compile_source("test", SPEC, source(tmp_path / "plain"), [])[1]])
+    assert [item["class"] for item in unused["unused_classes"]] == ["placeholders"]
+    assert apply([PLACEHOLDERS], unused, prune=True) == [PLACEHOLDERS]
 
 
 def test_records_a_class_covers_are_removed_without_changing_an_approval(tmp_path):
-    report = keyword_report(tmp_path)
-    records = [KEYWORDS, *reviewed(report)]
+    report = placeholder_report(tmp_path)
+    records = [PLACEHOLDERS, *reviewed(report)]
     result = rebaseline(records, [report])
     assert [item["index"] for item in result["redundant"]] == [1, 2]
     updated = apply(records, result, only={"redundant"})
-    assert updated == [KEYWORDS]
+    assert updated == [PLACEHOLDERS]
     assert exclusion_baseline.approval_changes(records, updated, [report]) == {
         "newly_approved": [], "no_longer_approved": [], "drift_changed": []}
 
@@ -208,10 +208,10 @@ def test_records_a_class_covers_are_removed_without_changing_an_approval(tmp_pat
 def test_compare_lists_newly_approved_failures(tmp_path, monkeypatch, capsys):
     reports = tmp_path / "reports"
     reports.mkdir()
-    (reports / "test.json").write_text(json.dumps(keyword_report(tmp_path / "source")))
+    (reports / "test.json").write_text(json.dumps(placeholder_report(tmp_path / "source")))
     old, new = tmp_path / "old.json", tmp_path / "new.json"
     old.write_text("[]")
-    new.write_text(json.dumps([KEYWORDS]))
+    new.write_text(json.dumps([PLACEHOLDERS]))
     monkeypatch.setattr(sys, "argv", ["exclusion_baseline.py", str(reports), "--exclusions", str(new),
                                       "--compare", str(old), "--exit-code"])
     assert exclusion_baseline.main() == 1

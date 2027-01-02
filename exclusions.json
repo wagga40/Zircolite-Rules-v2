@@ -8,14 +8,6 @@
     "stage": "convert"
   },
   {
-    "class": "fulltext-keywords",
-    "error_pattern": "Keyword search requires fulltext_field and a populated TEXT column; configure fulltext_field and re-ingest old events\\.",
-    "profile": "*",
-    "reason": "Fieldless keyword detections need the backend's fulltext_field (schema version 3); Zircolite has no full-text column, so they remain excluded.",
-    "source": "*",
-    "stage": "convert"
-  },
-  {
     "class": "pipe-aggregation",
     "error_pattern": "The pipe syntax in Sigma conditions has been deprecated and replaced by Sigma correlations\\. pySigma doesn't supports this syntax\\.",
     "profile": "*",

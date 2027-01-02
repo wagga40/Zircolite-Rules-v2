@@ -62,6 +62,45 @@ jq '[.[] | select(.license != "GPL-3.0")]' rules_windows_all.json > no_gpl.json
 jq '[.[] | select(.level == "high" or .level == "critical")]' rules_windows_all.json > high_plus.json
 ```
 
+## Rulesets after Zircolite 4.12
+
+`rulesets/` is for the next Zircolite version; no released version reads it yet. Zircolite 4.12 and older keep using the files above, and `-U` does not install this directory there.
+
+It holds the same rules and more: macOS, web, cloud and network rules, and keyword rules. Each log source family has one file, with a rule on each line:
+
+| File | Rules |
+|---|---|
+| `windows.json` | Windows event logs, with Sysmon or without |
+| `linux.json` | Sysmon for Linux, auditd, and other Linux logs |
+| `web.json` | Web servers, proxies, DNS, antivirus, firewalls, databases, and applications |
+| `cloud.json` | Azure, Microsoft 365, AWS, Google Cloud, Okta, GitHub, Kubernetes, and other services |
+| `network.json` | Zeek, intrusion detection, honeypots, and network appliances |
+| `macos.json` | macOS process and file events |
+| `<family>-extended.json` | The family's rules that cost more to run |
+| `correlations.json` | Correlations of every family |
+| `manifest.json` | Hashes, counts, and the sources with their revisions and licenses |
+
+A rule is published once, whichever profiles it is for. Entries have these fields in addition to those [above](#rule-fields):
+
+- `family`: the file it belongs to.
+- `profiles`: the mappings that give this SQL: `sysmon`, `generic`, `native`, `linux_sysmon` (Sysmon for Linux), `linux` (Sigma field names), or `other` (every other family, also with Sigma field names).
+- `field_paths`: for columns read from nested fields, the path in the event, such as `{"userIdentity_type": "userIdentity.type"}`. The parts of the path are joined with `_`, so `file.path` and `FilePath` stay apart. Other columns are the field's letters and digits.
+- `cost`: in `-extended` files only, why the rule is there.
+
+| Cost | The rule |
+|---|---|
+| `keywords` | searches the text of whole events, which Zircolite must store a second time. It uses schema version 3, and its SQL reads the `_sigma_fulltext` column |
+| `no-channel` | names no Windows channel, so Zircolite reads every event |
+| `regex` | runs a regular expression on events that neither an event ID nor fixed text of 3 or more characters has narrowed down |
+| `unbound` | is a Linux rule without a channel. Its variant for Sysmon for Linux is in `linux.json`; use this one for logs from another tool with the same field names |
+
+Every rule in `windows.json` names a channel and none searches keywords, so Zircolite's event filter stays on.
+
+```bash
+# SigmaHQ only, for hosts without Sysmon
+jq '[.[] | select(.source == "sigmahq" and (.profiles | index("generic")))]' rulesets/windows.json > sigmahq_generic.json
+```
+
 ## Experimental correlations
 
 `experimental/*_correlation.json` holds Sigma correlation rules: event counts, value counts, and temporal sequences.

@@ -168,6 +168,7 @@ def test_retained_legacy_variants_are_verified_but_not_advertised(tmp_path):
     details["rule_counts"][name] = 1
     gen_ruleset.write_json(output / "release-manifest.json", manifest)
     gen_ruleset.rebuild_windows_all(output)
+    gen_ruleset.rebuild_directory(output, {})
     update_readme_stats(output)
     assert name not in (output / "README.md").read_text() + dashboard(output)
     verify_release(output)

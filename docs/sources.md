@@ -38,10 +38,11 @@ Community rules get metadata fixes only; detection logic is never rewritten. Eac
 
 | Rules | Reason |
 |---|---|
-| Other platforms (macOS, cloud, network, …) and log sources with no mapping in a profile | Outside the Windows and Linux profiles |
+| Other platforms (macOS, cloud, network, …) and log sources with no mapping in a profile | Outside the Windows and Linux profiles; other platforms are in [rulesets/](rulesets.md#rulesets-after-zircolite-412) |
+| Endpoint rules that name no product, such as a bare `process_creation` | They name no platform to map their events to |
 | Status `deprecated` or `unsupported` | Retired upstream |
 | Rules that can never match in a profile, such as a `process_creation` rule on `EventID: 4688` in the Sysmon profile, which maps it to event 1 | They detect nothing and stop Zircolite from skipping irrelevant events |
-| Keyword (fieldless) detections | They need a full-text column that Zircolite does not have |
+| Keyword (fieldless) detections | One such rule makes Zircolite store the text of every event and read them all; they are in [rulesets/](rulesets.md#rulesets-after-zircolite-412) |
 | Legacy `\| count()` aggregations and collection actions | They need an authored Sigma correlation |
 | Regexes with lookarounds or repeats over 1000 | pySigma 2 checks `\|re` values with RE2 |
 | mdecrevoisier templates with `%organization_value%` placeholders | They need site-specific values |

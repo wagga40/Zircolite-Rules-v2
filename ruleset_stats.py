@@ -11,6 +11,7 @@ from html import escape
 
 from rule_bundles import WINDOWS_ALL, windows_all_files
 from rule_conversion import LEVELS
+from rule_directory import DIRECTORY, verify_directory
 from rule_sources import ATTACK_TACTICS, digest
 from ruleset_charts import THEMES, bar_chart, family_map, pipeline, status_strip
 from ruleset_charts import overview as overview_card
@@ -181,7 +182,9 @@ def pipeline_counts(manifest, rulesets, provenance):
     counts = {"sources": f"{data['sources']}", "stale": data["sources"] - data["current"],
               "documents": f"{sum(report.get('input_documents', 0) for report in reports):,}",
               "skipped": f"{sum(len(report.get('ignored', [])) for report in reports):,}",
-              "profiles": len({profile for report in reports for profile in report.get("profiles", {})}),
+              # The figure follows the top-level files, so not the profiles converted for rulesets/ only.
+              "profiles": len({profile for report in reports for profile, counts in report.get("profiles", {}).items()
+                               if "rulesets_only" not in counts}),
               "left_out": f"{len(policy | reviewed):,}", "policy": f"{len(policy):,}", "reviewed": f"{len(reviewed):,}",
               "detections": data["windows_unique"], "linux": data["linux"], "correlations": data["correlations"],
               "windows_all": data["windows_rules"]}
@@ -297,7 +300,21 @@ def render_summary(manifest, rulesets):
                       f"Every ruleset, source, severity, ATT&CK tactic, and log source: [dashboard]({DASHBOARD.as_posix()})."])
 
 
-def render_dashboard(manifest, rulesets):
+def directory_section(files):
+    """The files of rulesets/, or nothing before the first release that has them."""
+    if not files:
+        return []
+    rows = [{"source": DIRECTORY, "name": f"{DIRECTORY}/{name}", "entries": len(rules),
+             "unique_ids": len({rule["id"] for rule in rules}), "levels": Counter(rule["level"] for rule in rules)}
+            for name, rules in files.items()]
+    unique = len({rule["id"] for rules in files.values() for rule in rules})
+    return ["", "## Rulesets after Zircolite 4.12", "",
+            f"{unique:,} unique rules in one file per log source family, for the next Zircolite version; see "
+            "[rulesets.md](rulesets.md#rulesets-after-zircolite-412). Rules that cost more to run are in the "
+            "`-extended` files.", "", *ruleset_table(rows, "../")]
+
+
+def render_dashboard(manifest, rulesets, directory=None):
     prefix = "../"
     lines = ["# Ruleset dashboard", "",
              "Generated from the verified release on every update; do not edit.", "",
@@ -336,7 +353,8 @@ def render_dashboard(manifest, rulesets):
                   "Zircolite 4.1 or newer runs these; see [experimental/](../experimental/README.md).", "",
                   *ruleset_table([row for row in rulesets if row["name"].startswith("experimental/")], prefix),
                   "", "Entries are exported rule objects; SQL variants of one rule share its ID. Profiles overlap, "
-                  "so do not add counts across files. Severity columns count entries at each exact level."])
+                  "so do not add counts across files. Severity columns count entries at each exact level.",
+                  *directory_section(directory)])
     return "\n".join(lines) + "\n"
 
 
@@ -349,11 +367,11 @@ def readme_with_statistics(output, manifest, rulesets):
     return original, before + START + "\n\n" + render_summary(manifest, rulesets) + "\n\n" + END + after
 
 
-def documentation(output, release):
+def documentation(output, release, directory):
     """Current and refreshed README and dashboard text for a verified release."""
     manifest, rulesets = release
     original, readme = readme_with_statistics(output, manifest, rulesets)
-    generated = {DASHBOARD: render_dashboard(manifest, rulesets),
+    generated = {DASHBOARD: render_dashboard(manifest, rulesets, directory),
                  **figures(manifest, rulesets, read_provenance(output, manifest))}
     current = lambda name: (output / name).read_bytes().decode("utf-8") if (output / name).exists() else None
     return {Path("README.md"): (original, readme), **{name: (current(name), text) for name, text in generated.items()}}
@@ -361,7 +379,9 @@ def documentation(output, release):
 
 def update_readme_stats(output):
     """Refresh the README summary and the dashboard; files are replaced atomically."""
-    for name, (original, updated) in documentation(output, read_release(output)).items():
+    release = read_release(output)
+    directory = verify_directory(output, release[0])
+    for name, (original, updated) in documentation(output, release, directory).items():
         if original != updated:
             (output / name).parent.mkdir(parents=True, exist_ok=True)
             with tempfile.TemporaryDirectory(prefix=".stats-stage-", dir=output) as temporary:
@@ -372,8 +392,9 @@ def update_readme_stats(output):
 
 def verify_release(output):
     release = read_release(output)
+    directory = verify_directory(output, release[0])
     if (output / "README.md").exists():
-        generated = documentation(output, release)
+        generated = documentation(output, release, directory)
         for name, (original, updated) in generated.items():
             if original != updated:
                 label = "README statistics are" if name.name == "README.md" else f"{name.as_posix()} is"

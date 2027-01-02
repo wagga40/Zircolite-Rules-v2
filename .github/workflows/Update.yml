@@ -199,7 +199,7 @@ jobs:
             exit 0
           fi
           echo validated=yes >> "$GITHUB_OUTPUT"
-          git add -- 'rules_*.json' experimental/ licenses/ provenance/ reports/ release-manifest.json README.md docs/dashboard.md docs/assets/ exclusions.json
+          git add -- 'rules_*.json' rulesets/ experimental/ licenses/ provenance/ reports/ release-manifest.json README.md docs/dashboard.md docs/assets/ exclusions.json
           git diff --cached --binary --full-index > "$patch"
           if [ -s "$patch" ]; then echo changed=yes; else echo changed=no; fi >> "$GITHUB_OUTPUT"
 

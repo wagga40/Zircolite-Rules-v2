@@ -49,6 +49,8 @@ Sources are fetched at the same time, and worker processes convert them in parts
 
 A source keeps its files without being downloaded when nothing they depend on has changed: its revision and registry entry, `exclusions.json`, the SigmaHQ rules it is compared with, the generator's code, and every installed package. The manifest records these as `inputs_digest`. A new SigmaHQ revision, or any code change, therefore rebuilds every source.
 
+`rulesets/` is then built from the rules of the converted sources and, for the others, from its own published files. When two sources publish the same rule, only the first has it there, and the other's `yields_to` in `rulesets/manifest.json` records which source that was and at which revision. A source is converted again when one it yields to has changed, and every source is when the directory is missing or does not match its manifest.
+
 A source is published only when every failure has a reviewed exclusion. Otherwise its previous files stay, the manifest marks it `stale`, and `gen_ruleset.py` exits with status 3. A fetch error also keeps the previous report. An uncaught error exits with 1.
 
 ### Exclusions
@@ -56,7 +58,7 @@ A source is published only when every failure has a reviewed exclusion. Otherwis
 [exclusions.json](../exclusions.json) holds two kinds of reviewed record:
 
 - A **rule record** names one failure: source, path, content hash, document, stage, profile (`*` for every profile), and error. Line, column, and character positions in the error are ignored.
-- A **class record** approves every failure at the `parse` or `convert` stage whose error matches its `error_pattern`. Each covers a capability the backend or Zircolite lacks, such as keyword search or regexes RE2 rejects, so a new rule that needs it stays out without a record of its own.
+- A **class record** approves every failure at the `parse` or `convert` stage whose error matches its `error_pattern`. Each covers a capability the backend or Zircolite lacks, such as legacy aggregations or regexes RE2 rejects, so a new rule that needs it stays out without a record of its own.
 
 | Failure | Outcome |
 |---|---|
@@ -71,6 +73,7 @@ For sources validated in that run, the publish run also drops rule records whose
 | File | Contents |
 |---|---|
 | `release-manifest.json` | Status, revision, tool versions, hashes, counts, and inputs digest per source, plus the lineage of `rules_windows_all.json` |
+| `rulesets/manifest.json` | The same for `rulesets/`. The release manifest never lists those files, because Zircolite 4.12 and older install what it lists |
 | `reports/<source>.json` | Latest attempt: failures, exclusions, and counts per profile |
 | `provenance/<source>.json` | The report for the published files, with metadata adaptations and the SigmaHQ baseline used to remove duplicates |
 | `licenses/<source>.txt` | License text at the published revision |
@@ -82,7 +85,8 @@ Validation proves that the SQL runs, not that each rule detects what it intends 
 1. Add the source to `sources.json`, including its license file.
 2. Run `pdm run audit --sources <name>` and read `build/audit/reports/<name>.json`.
 3. Handle the failures: add reviewed records to `exclusions.json` (`pdm run draft` drafts them), or `exclude` patterns for non-rule YAML.
-4. Add the source to the table in [Sources](sources.md). The dashboard updates itself.
+4. If it has rules for a product that `rule_families.py` does not know, add the product to `CLOUD` or `NETWORK`; otherwise they go to `web.json`.
+5. Add the source to the table in [Sources](sources.md). The dashboard updates itself.
 
 ## Upgrading dependencies
 
@@ -128,5 +132,5 @@ Security measures:
 - Actions are pinned to commit SHAs, and Dependabot keeps the pins current.
 - The SQLite 3.38 test build is checked against its published SHA3-256.
 - The generate job never restores an Actions cache.
-- The converter and its packages run in jobs without write permissions. The job that pushes installs nothing: it applies the generated changes as a patch, and the standard-library `release_check.py` refuses anything but regular published files whose hashes match the manifest.
+- The converter and its packages run in jobs without write permissions. The job that pushes installs nothing: it applies the generated changes as a patch, and the standard-library `release_check.py` refuses anything but regular published files whose hashes match the manifests.
 - The canary runs new packages in a job without write permissions. The job that opens its pull request runs only the standard-library `dependency_upgrade.py` with the runner's Python; it refuses any change beyond pinned versions or a package from outside the index, and skips a lock it already proposed or that was rejected. Pull requests made with the workflow token start no workflow, so it dispatches the checks on the branch, where publishing is disabled.

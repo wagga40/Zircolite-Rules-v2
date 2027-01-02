@@ -22,6 +22,7 @@ from exclusion_records import check_exclusions
 from rule_bundles import windows_all_files
 from rule_conversion import (artifact_name, artifact_rules, finish_source, retired_artifacts, start_source,
                              without_channel)
+from rule_directory import DIRECTORY, directory_files, kept_as_is, read_directory, source_rules, unpublished
 from rule_sources import digest, fetch_source, json_bytes, local_revision, resolve_revision
 from ruleset_stats import update_readme_stats, verify_release
 
@@ -32,7 +33,8 @@ PACKAGES = ("pysigma", "pysigma-backend-sqlite", "pysigma-pipeline-sysmon", "pys
 SOURCES_FAILED = 3
 DOWNLOADS = 8  # sources fetched at the same time
 # The code that decides what a source publishes.
-GENERATOR = ("gen_ruleset.py", "exclusion_records.py", "rule_bounds.py", "rule_conversion.py", "rule_sources.py")
+GENERATOR = ("gen_ruleset.py", "exclusion_records.py", "rule_bounds.py", "rule_conversion.py", "rule_cost.py",
+             "rule_directory.py", "rule_families.py", "rule_sources.py")
 
 
 def read_json(path, default):
@@ -205,7 +207,38 @@ def unchanged_sources(registry, sources, output, manifest, exclusions, local_roo
             result |= {source for source in found if source != "sigmahq" and unchanged(source, baseline)}
         except (OSError, ValueError):
             pass
+    directory, _ = published_directory(output)
+    if directory is None:
+        result = set()
+    changed = set(sources) - result
+    result = {source for source in result if kept_as_is(source, manifest, directory, changed)}
     return result, {source: revision for source, revision in found.items() if source not in local_roots}
+
+
+def published_directory(output):
+    """The verified manifest and files of rulesets/, or (None, {}) when they have to be built from every source."""
+    try:
+        return read_directory(output)
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"rulesets/ cannot be reused: {exc}", file=sys.stderr, flush=True)
+        return None, {}
+
+
+def rebuild_directory(output, converted):
+    """Publish rulesets/ from the sources converted in this run and the published rules of the others."""
+    release = read_json(output / "release-manifest.json", {"sources": {}})
+    directory, files = published_directory(output)
+    published = {source: details["yields_to"] for source, details in (directory or {"sources": {}})["sources"].items()
+                 if source in release["sources"] and source not in converted}
+    if missing := unpublished(release, {*converted, *published}):
+        print(f"rulesets/ is not updated: it also needs {', '.join(missing)}. Run without --sources.",
+              file=sys.stderr, flush=True)
+        return
+    rules = {**converted, **{source: source_rules(files).get(source, []) for source in published}}
+    if not any(rules.values()):
+        return
+    promote(output, directory_files(release, rules, published),
+            [path.relative_to(output).as_posix() for path in (output / DIRECTORY).glob("*.json")])
 
 
 def generate(registry, sources, output, cache, exclusions, local_roots=None, revisions=None, audit=False,
@@ -230,19 +263,23 @@ def generate(registry, sources, output, cache, exclusions, local_roots=None, rev
     with worker_pool(jobs if changed else 1) as pool, ThreadPoolExecutor(DOWNLOADS) as threads:
         attempts = {source: threads.submit(attempt_source, source, registry[source], cache, local_roots.get(source),
                                            revisions.get(source), pool) for source in changed}
-        failed = publish_sources(registry, attempts, output, manifest, exclusions, tools, built_with, audit)
+        failed, converted = publish_sources(registry, attempts, output, manifest, exclusions, tools, built_with, audit)
     if not audit:
         rebuild_windows_all(output)
+        rebuild_directory(output, converted)
         if (output / "README.md").exists():
             update_readme_stats(output)
     return failed
 
 
 def publish_sources(registry, attempts, output, manifest, exclusions, tools, built_with, audit):
-    """Promote the attempted sources one at a time, so that a failure leaves the others alone."""
+    """Promote the attempted sources one at a time, so that a failure leaves the others alone.
+
+    Returns the sources that failed, and the rules of the others for rulesets/.
+    """
     manifest_path = output / "release-manifest.json"
     official, official_baseline = None, None
-    failed = []
+    failed, converted = [], {}
     for source, pending in attempts.items():
         spec = registry[source]
         previous = manifest["sources"].get(source, {})
@@ -256,7 +293,7 @@ def publish_sources(registry, attempts, output, manifest, exclusions, tools, bui
             revision = attempt.revision
             if attempt.error is not None:
                 raise attempt.error
-            outputs, report = finish_source(source, spec, exclusions, attempt.started)
+            outputs, report, rules = finish_source(source, spec, exclusions, attempt.started)
             report.update(repository=spec["repository"], revision=revision, tools=tools)
             if source != "sigmahq":
                 report["official_baseline"] = official_baseline
@@ -291,6 +328,7 @@ def publish_sources(registry, attempts, output, manifest, exclusions, tools, bui
                                  f"reports/{source}.json": json_bytes(report)},
                         set(previous.get("artifacts", {})) | retired_artifacts(source, spec["profiles"]))
                 manifest = candidate
+                converted[source] = rules
             else:
                 write_json(output / "reports" / f"{source}.json", report)
             if source == "sigmahq":
@@ -300,8 +338,8 @@ def publish_sources(registry, attempts, output, manifest, exclusions, tools, bui
                     "artifacts": {name: hashes[name] for profile in outputs for kind in outputs[profile]
                                   if (name := artifact_name(source, profile, kind)) in artifacts},
                 }
-            print(f"[{source}] Validated {sum(p['events'] for p in report['profiles'].values())} detections and "
-                  f"{sum(p['correlations'] for p in report['profiles'].values())} correlations across profiles", flush=True)
+            print(f"[{source}] Validated {sum(p.get('events', 0) for p in report['profiles'].values())} detections and "
+                  f"{sum(p.get('correlations', 0) for p in report['profiles'].values())} correlations across profiles", flush=True)
         except BrokenExecutor:
             # A worker died, which says nothing about this source: stop, as a crash in this process would.
             raise
@@ -322,7 +360,7 @@ def publish_sources(registry, attempts, output, manifest, exclusions, tools, bui
                 }
                 write_json(manifest_path, manifest)
             print(f"[{source}] FAILED: {error}; previous rules retained", file=sys.stderr, flush=True)
-    return failed
+    return failed, converted
 
 
 def manifest_revisions(path):

@@ -255,9 +255,9 @@ def test_a_fetch_failure_keeps_every_published_file_and_report(tmp_path, monkeyp
     output = tmp_path / "published"
     assert not gen_ruleset.generate(registry, list(roots), output, tmp_path / "cache", [], roots)
     def files():
-        # The manifest and the bundle's lineage record each source's status, which does change.
-        return {name: path.read_bytes() for path in output.rglob("*.json")
-                if (name := str(path.relative_to(output))) not in ("release-manifest.json", "provenance/windows_all.json")}
+        # The manifests and the bundle's lineage record each source's status, which does change.
+        return {name: path.read_bytes() for path in output.rglob("*.json") if (name := str(
+            path.relative_to(output))) not in ("release-manifest.json", "provenance/windows_all.json", "rulesets/manifest.json")}
     published = files()
     assert "reports/one.json" in published
     def fail(*args, **kwargs):
@@ -480,13 +480,14 @@ def test_regex_rejected_by_re2_is_a_reviewable_parse_failure(tmp_path):
     assert report["status"] == "validated"
 
 
-def test_keyword_rules_stay_excluded_conversion_failures(tmp_path):
+def test_keyword_rules_are_left_out_of_the_top_level_by_policy(tmp_path):
     rule = detection(id=str(uuid.uuid4()), detection={"keywords": ["mimikatz"], "condition": "keywords"})
     outputs, report = compile_source("test", SPEC, source(tmp_path, [detection(), rule]), [])
-    assert sorted((f["stage"], f["profile"]) for f in report["failures"]) == [
-        ("convert", "generic"), ("convert", "sysmon")]
-    assert all(entry["schema_version"] == 2 for kinds in outputs.values() for entries in kinds.values()
-               for entry in entries)
+    assert report["status"] == "validated" and not report["failures"]
+    assert [(item["profile"], item["reason"]) for item in report["exclusions"]] == [
+        (profile, "keyword search: published in rulesets/ only") for profile in ("sysmon", "generic")]
+    assert all(entry["schema_version"] == 2 and entry["id"] != rule["id"] for kinds in outputs.values()
+               for entries in kinds.values() for entry in entries)
 
 
 def test_conversion_never_loads_attack_or_d3fend_data(tmp_path, monkeypatch):

@@ -14,10 +14,9 @@ RECORDS = json.loads((ROOT / "exclusions.json").read_text())
 FAILURE = {"path": "rules/a.yml", "sha256": "1" * 64, "document": "0", "stage": "convert", "profile": "sysmon",
            "error": "Unbalanced parentheses or expression syntax error, found 'OR'  (at char 48), (line:1, col:49)"}
 RECORD = {**FAILURE, "source": "test", "reason": "Reviewed"}
-KEYWORDS = "Keyword search requires fulltext_field and a populated TEXT column; configure fulltext_field and " \
-           "re-ingest old events."
-CLASS = {"class": "fulltext-keywords", "source": "*", "stage": "convert", "profile": "*",
-         "error_pattern": re.escape(KEYWORDS), "reason": "Zircolite has no full-text column"}
+PLACEHOLDER = "Attempt to convert unhandled placeholder 'admins' into query."
+CLASS = {"class": "placeholders", "source": "*", "stage": "convert", "profile": "*",
+         "error_pattern": re.escape(PLACEHOLDER), "reason": "No default is safe"}
 
 
 def by_class(name):
@@ -49,26 +48,26 @@ def test_an_any_profile_record_matches_every_profile_but_not_the_reverse():
 
 def test_a_draft_approves_nothing():
     assert not matches({**RECORD, "reason": ""}, "test", FAILURE)
-    assert not matches({**CLASS, "reason": ""}, "test", {**FAILURE, "error": KEYWORDS})
+    assert not matches({**CLASS, "reason": ""}, "test", {**FAILURE, "error": PLACEHOLDER})
 
 
-def test_a_class_record_approves_new_keyword_rules_without_drift(tmp_path):
-    rule = detection(id=str(uuid.uuid4()), detection={"keywords": ["mimikatz"], "condition": "keywords"})
+def test_a_class_record_approves_new_placeholder_rules_without_drift(tmp_path):
+    rule = detection(id=str(uuid.uuid4()), detection={"selection": {"User|expand": "%admins%"}, "condition": "selection"})
     _, report = compile_source("test", SPEC, source(tmp_path, [detection(), rule]), [CLASS])
     assert report["status"] == "validated" and len(report["failures"]) == 2
     assert all(failure["approved"] and "drifted" not in failure for failure in report["failures"])
 
 
 @pytest.mark.parametrize("change", [
-    {"stage": "validate"}, {"stage": "yaml", "profile": "*"}, {"error": KEYWORDS + " (while converting)"},
-    {"error": "Note: " + KEYWORDS}, {"error": KEYWORDS + "\nsecond line"}])
+    {"stage": "validate"}, {"stage": "yaml", "profile": "*"}, {"error": PLACEHOLDER + " (while converting)"},
+    {"error": "Note: " + PLACEHOLDER}, {"error": PLACEHOLDER + "\nsecond line"}])
 def test_a_class_record_never_approves_outside_its_pattern(change):
-    assert matches(CLASS, "test", {**FAILURE, "error": KEYWORDS})
-    assert not matches(CLASS, "test", {**FAILURE, "error": KEYWORDS, **change})
+    assert matches(CLASS, "test", {**FAILURE, "error": PLACEHOLDER})
+    assert not matches(CLASS, "test", {**FAILURE, "error": PLACEHOLDER, **change})
 
 
 def test_a_class_record_is_scoped_by_source_and_profile():
-    failure = {**FAILURE, "error": KEYWORDS}
+    failure = {**FAILURE, "error": PLACEHOLDER}
     assert not matches({**CLASS, "source": "other"}, "test", failure)
     assert not matches({**CLASS, "profile": "generic"}, "test", failure)
     # A class approves what it matches; it never stands in for a rule record's drift.
@@ -93,7 +92,7 @@ def test_the_regex_classes_cover_only_what_python_accepts_and_re2_rejects():
 
 
 def test_a_class_record_subsumes_only_reviewed_records_it_matches():
-    rule = {**RECORD, "error": KEYWORDS}
+    rule = {**RECORD, "error": PLACEHOLDER}
     assert subsumes(CLASS, rule)
     assert not subsumes(CLASS, RECORD)
     assert not subsumes(CLASS, {**rule, "reason": ""})
@@ -110,7 +109,7 @@ def test_a_class_record_subsumes_only_reviewed_records_it_matches():
     ({**CLASS, "error_pattern": "("}, "invalid error_pattern"),
     ({**CLASS, "error_pattern": ".*"}, "empty error"),
     ({**CLASS, "class": "Keywords"}, "class name"),
-    ({**CLASS, "error": KEYWORDS}, "exactly the keys"),
+    ({**CLASS, "error": PLACEHOLDER}, "exactly the keys"),
     ({**RECORD, "document": 0}, "object of strings"),
 ])
 def test_malformed_records_are_rejected(record, problem):
