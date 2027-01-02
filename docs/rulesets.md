@@ -27,6 +27,7 @@ A source has no file for a profile it has no rules for. Every file contains all 
 
 - It drops exact duplicates (same ID and SQL), keeping SigmaHQ first and then sources in name order. Different SQL variants of one rule remain.
 - It excludes Linux rules and correlations.
+- It excludes the few rules that name no channel, which stay in their source's own files. Zircolite skips events no rule can match, but one such rule makes it read every event.
 - It is rebuilt after every update from each source's published files; its inputs are recorded in `provenance/windows_all.json`.
 
 ## Rule fields

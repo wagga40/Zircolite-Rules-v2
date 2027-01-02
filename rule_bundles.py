@@ -11,7 +11,12 @@ WINDOWS_ALL_PROVENANCE = "provenance/windows_all.json"
 
 
 def windows_all_files(output, manifest):
-    rules, inputs = [], {}
+    """The combined Windows ruleset and its lineage.
+
+    Zircolite can filter events early only if every rule names a channel, so the
+    rules a source lists as naming none stay in that source's own files.
+    """
+    rules, inputs, left_out, left_out_entries = [], {}, {}, 0
     for source, details in sorted(manifest["sources"].items(), key=lambda item: (item[0] != "sigmahq", item[0])):
         published = details.get("rule_counts", {})
         merged = artifact_name(source, "merged", "events")
@@ -23,6 +28,7 @@ def windows_all_files(output, manifest):
             "status": details["status"], "license": details.get("license"),
             "artifacts": {name: details["artifacts"][name] for name in names},
         }
+        unfiltered = set(details.get("without_channel", []))
         for name in names:
             if Path(name).is_absolute() or ".." in Path(name).parts:
                 raise ValueError("Unsafe artifact path")
@@ -35,7 +41,11 @@ def windows_all_files(output, manifest):
             if any(rule.get("result_type") != "event" or rule.get("logsource", {}).get("product") != "windows"
                    for rule in entries):
                 raise ValueError(f"Expected only Windows detections: {name}")
-            rules.extend(entries)
+            skipped = [rule["id"] for rule in entries if not rule["channel"] and rule["id"] in unfiltered]
+            if skipped:
+                left_out[source] = sorted({*left_out.get(source, []), *skipped})
+                left_out_entries += len(skipped)
+            rules.extend(rule for rule in entries if rule["channel"] or rule["id"] not in unfiltered)
     if not rules:
         return {}, None
     combined = deduplicate(rules)
@@ -46,8 +56,12 @@ def windows_all_files(output, manifest):
         "duplicates_removed": len(rules) - len(combined),
         "deduplication": "Same ID and SQL; prefer SigmaHQ, then source name order. Distinct SQL variants remain.",
     }
+    if left_out:
+        provenance["without_channel"] = left_out
     files = {WINDOWS_ALL: json_bytes(combined), WINDOWS_ALL_PROVENANCE: json_bytes(provenance)}
     details = {"status": status, "inputs": inputs,
                "artifacts": {name: digest(raw) for name, raw in files.items()},
                "rule_counts": {WINDOWS_ALL: len(combined)}}
+    if left_out:
+        details["without_channel"] = left_out_entries
     return files, details

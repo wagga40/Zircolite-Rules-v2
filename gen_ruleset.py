@@ -16,7 +16,7 @@ from pathlib import Path
 
 from exclusion_records import check_exclusions
 from rule_bundles import windows_all_files
-from rule_conversion import artifact_name, artifact_rules, compile_source, retired_artifacts
+from rule_conversion import artifact_name, artifact_rules, compile_source, retired_artifacts, without_channel
 from rule_sources import digest, fetch_source, json_bytes, local_revision
 from ruleset_stats import update_readme_stats, verify_release
 
@@ -161,6 +161,8 @@ def generate(registry, sources, output, cache, exclusions, local_roots=None, rev
                     "rule_counts": report["artifacts"],
                     "last_success": previous["last_success"] if unchanged else now,
                 }
+                if unfiltered := without_channel(artifacts):
+                    candidate["sources"][source]["without_channel"] = unfiltered
                 promote(output, {**files, "release-manifest.json": json_bytes(candidate),
                                  f"reports/{source}.json": json_bytes(report)},
                         set(previous.get("artifacts", {})) | retired_artifacts(source, spec["profiles"]))

@@ -40,7 +40,7 @@ Each source goes through the same pipeline:
 2. Adapt metadata.
 3. Resolve correlation references.
 4. Select rules per profile.
-5. Convert.
+5. Convert, and leave out rules whose Channel or EventID values contradict each other.
 6. Prepare every query in a fresh SQLite database with its declared fields. Regexes and ATT&CK tags are checked, and correlation plans are executed.
 
 A source is published only when every failure has a reviewed exclusion. Otherwise its previous files stay, the manifest marks it `stale`, and `gen_ruleset.py` exits with status 3. A fetch error also keeps the previous report. An uncaught error exits with 1.

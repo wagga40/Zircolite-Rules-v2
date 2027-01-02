@@ -207,8 +207,10 @@ def family_counts(manifest, rulesets):
     shared = sum(sized.get((source, "sysmon"), 0) + sized.get((source, "generic"), 0) - count
                  for (source, kind), count in sized.items() if kind == "merged")
     combined = next(row for row in rulesets if row["name"] == WINDOWS_ALL)
-    inputs = manifest["aggregates"]["windows_all"]["inputs"].values()
-    duplicates = sum(entries.get(name, 0) for details in inputs for name in details["artifacts"]) - combined["entries"]
+    aggregate = manifest["aggregates"]["windows_all"]
+    left_out = aggregate.get("without_channel", 0)
+    duplicates = sum(entries.get(name, 0) for details in aggregate["inputs"].values()
+                     for name in details["artifacts"]) - combined["entries"] - left_out
     data.update(shared=f"{shared:,}", windows_all=f"{combined['entries']:,}", unique=f"{combined['unique_ids']:,}",
                 duplicates=f"{duplicates:,}")
     data["alt"] = (
@@ -216,7 +218,8 @@ def family_counts(manifest, rulesets):
         f"{data['generic']['entries']} Generic entries in {data['generic']['files']} files merge per source into "
         f"{data['merged']['entries']} entries, {data['shared']} of them identical in both profiles. With "
         f"{data['native']['entries']} native entries they form {WINDOWS_ALL}: {data['windows_all']} entries, "
-        f"{data['unique']} unique detections, {data['duplicates']} duplicates across sources removed. Linux: "
+        f"{data['unique']} unique detections, {data['duplicates']} duplicates across sources removed"
+        + (f" and {left_out:,} without a channel left out" if left_out else "") + ". Linux: "
         f"{data['linux']['entries']} entries in {data['linux']['files']} files. Experimental correlations: "
         f"{data['correlations']['entries']} entries in {data['correlations']['files']} files.")
     return data

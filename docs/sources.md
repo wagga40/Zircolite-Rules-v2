@@ -40,6 +40,7 @@ Community rules get metadata fixes only; detection logic is never rewritten. Eac
 |---|---|
 | Other platforms (macOS, cloud, network, …) and log sources with no mapping in a profile | Outside the Windows and Linux profiles |
 | Status `deprecated` or `unsupported` | Retired upstream |
+| Rules that can never match in a profile, such as a `process_creation` rule on `EventID: 4688` in the Sysmon profile, which maps it to event 1 | They detect nothing and stop Zircolite from skipping irrelevant events |
 | Keyword (fieldless) detections | They need a full-text column that Zircolite does not have |
 | Legacy `\| count()` aggregations and collection actions | They need an authored Sigma correlation |
 | Regexes with lookarounds or repeats over 1000 | pySigma 2 checks `\|re` values with RE2 |

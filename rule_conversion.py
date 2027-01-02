@@ -17,6 +17,7 @@ from sigma.processing.pipeline import ProcessingItem, ProcessingPipeline
 from sigma.processing.transformations import FieldMappingTransformation
 
 from exclusion_records import approval, matches
+from rule_bounds import NEVER, rule_bounds
 from rule_sources import adapt, read_documents, template_reason, validate_attack_tags
 
 LEVELS = ["informational", "low", "medium", "high", "critical"]
@@ -320,7 +321,15 @@ def compile_source(source, spec, root, exclusions):
             except Exception as exc:
                 failures.append(error_record(document, "convert", profile, exc))
                 continue
-            for entry in entries:
+            bounds = [] if is_correlation else rule_bounds(rule)
+            for index, entry in enumerate(entries):
+                # One entry per condition. Such a rule detects nothing, and it
+                # switches off Zircolite's event filter for its whole ruleset.
+                if len(bounds) == len(entries) and bounds[index] is NEVER:
+                    report["exclusions"].append({
+                        **document.location(), "profile": profile,
+                        "reason": "can never match: contradictory Channel or EventID values in this profile"})
+                    continue
                 try:
                     # Attribution survives cross-source bundles such as rules_windows_all.json.
                     entry.update(filename=document.path, source=source, license=spec["license"])
@@ -341,6 +350,13 @@ def compile_source(source, spec, root, exclusions):
         report["status"] = "failed"
         report["error"] = "Source produced no validated rules"
     return outputs, report
+
+
+def without_channel(artifacts):
+    """IDs of the Windows detections that any channel's events could match."""
+    return sorted({rule["id"] for rules in artifacts.values() for rule in rules
+                   if rule["result_type"] == "event" and rule["logsource"].get("product") == "windows"
+                   and not rule["channel"]})
 
 
 def artifact_rules(source, outputs, official):

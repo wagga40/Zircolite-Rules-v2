@@ -13,7 +13,8 @@ from test_sql_execution import definitions
 
 def test_all_windows_sources_merge_without_losing_variants(tmp_path):
     extra = detection(id="8e25d1af-f393-476b-bdb3-b1ad947877c9", title="Community A")
-    native = detection(id="7c791d13-e8f4-4463-ba9d-a67bc3ad0d76", logsource={"product": "windows"})
+    native = detection(id="7c791d13-e8f4-4463-ba9d-a67bc3ad0d76", logsource={"product": "windows"},
+                       detection={"selection": {"Channel": "Security", "EventID": 4688}, "condition": "selection"})
     linux = detection(id="5514b44c-81b9-4e51-a038-7ea4999ea857", logsource={"product": "linux"})
     roots = {
         "sigmahq": source(tmp_path / "sigmahq", [detection(), linux]),
