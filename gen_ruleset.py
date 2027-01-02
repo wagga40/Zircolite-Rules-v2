@@ -3,6 +3,7 @@
 import argparse
 import importlib.metadata
 import json
+import multiprocessing
 import os
 import platform
 import re
@@ -10,14 +11,18 @@ import shutil
 import sqlite3
 import sys
 import tempfile
+from concurrent.futures import BrokenExecutor, ProcessPoolExecutor, ThreadPoolExecutor
+from contextlib import nullcontext
 from copy import deepcopy
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 from exclusion_records import check_exclusions
 from rule_bundles import windows_all_files
-from rule_conversion import artifact_name, artifact_rules, compile_source, retired_artifacts, without_channel
-from rule_sources import digest, fetch_source, json_bytes, local_revision
+from rule_conversion import (artifact_name, artifact_rules, finish_source, retired_artifacts, start_source,
+                             without_channel)
+from rule_sources import digest, fetch_source, json_bytes, local_revision, resolve_revision
 from ruleset_stats import update_readme_stats, verify_release
 
 ROOT = Path(__file__).resolve().parent
@@ -25,6 +30,9 @@ PACKAGES = ("pysigma", "pysigma-backend-sqlite", "pysigma-pipeline-sysmon", "pys
 # A source failed and kept its previous rules. Distinct from 1, which an
 # uncaught exception also exits with, so CI can tell the two apart.
 SOURCES_FAILED = 3
+DOWNLOADS = 8  # sources fetched at the same time
+# The code that decides what a source publishes.
+GENERATOR = ("gen_ruleset.py", "exclusion_records.py", "rule_bounds.py", "rule_conversion.py", "rule_sources.py")
 
 
 def read_json(path, default):
@@ -106,17 +114,136 @@ def rebuild_windows_all(output):
     promote(output, {**files, "release-manifest.json": json_bytes(manifest)}, previous.get("artifacts", {}))
 
 
-def generate(registry, sources, output, cache, exclusions, local_roots=None, revisions=None, audit=False):
+def worker_pool(jobs):
+    """Processes that convert parts of sources, or None to convert them in this one."""
+    if jobs < 2:
+        return nullcontext()
+    if "forkserver" not in multiprocessing.get_all_start_methods():
+        return ProcessPoolExecutor(jobs)
+    context = multiprocessing.get_context("forkserver")
+    # Import pySigma once rather than in every worker.
+    context.set_forkserver_preload(["rule_conversion"])
+    return ProcessPoolExecutor(jobs, mp_context=context)
+
+
+@dataclass
+class Attempt:
+    """A source fetched and converting ahead of its turn to be promoted."""
+    revision: str | None = None
+    license: bytes = b""
+    started: tuple | None = None
+    error: Exception | None = None
+
+
+def attempt_source(source, spec, cache, local_root, revision, pool):
+    attempt = Attempt()
+    try:
+        if local_root is not None:
+            root = Path(local_root).resolve()
+            attempt.revision = local_revision(root, spec)
+        else:
+            root, attempt.revision = fetch_source(spec, cache / source, revision)
+        attempt.license = (root / spec["license_file"]).read_bytes()
+        if not attempt.license.strip():
+            raise ValueError("Source license is empty")
+        attempt.started = start_source(source, spec, root, pool)
+    except Exception as exc:
+        # Raised again on the source's turn, where a failure keeps its previous rules.
+        attempt.error = exc
+    return attempt
+
+
+def environment():
+    """The code and packages that turn a source into published files."""
+    return {"python": platform.python_version(), "sqlite": sqlite3.sqlite_version,
+            "packages": sorted({f"{package.name}=={package.version}" for package in importlib.metadata.distributions()}),
+            "generator": {name: digest((ROOT / name).read_bytes()) for name in GENERATOR}}
+
+
+def inputs_digest(spec, revision, exclusions, baseline, tools):
+    """Identifies everything a source's published files depend on."""
+    return digest(json_bytes({"spec": spec, "revision": revision, "exclusions": exclusions,
+                              "official_baseline": baseline, "environment": tools}))
+
+
+def intact(output, source, spec, details):
+    """Whether a source's files are exactly those its last validated run published."""
+    report = read_json(output / "reports" / f"{source}.json", {})
+    return report.get("status") == "validated" and report.get("revision") == details["revision"] and all(
+        (output / name).is_file() and digest((output / name).read_bytes()) == expected
+        for name, expected in details["artifacts"].items()
+    ) and not any((output / name).exists() for name in retired_artifacts(source, spec["profiles"]))
+
+
+def unchanged_sources(registry, sources, output, manifest, exclusions, local_roots, revisions, tools):
+    """Sources that would publish the same files again, and the revisions read to find out."""
+    published = {source: details for source in sources if (details := manifest["sources"].get(source, {})).get(
+        "status") == "current" and details.get("inputs_digest")}
+
+    def current_revision(source):
+        try:
+            if source in local_roots:
+                return local_revision(Path(local_roots[source]).resolve(), registry[source])
+            return revisions.get(source) or resolve_revision(registry[source]["repository"], registry[source]["branch"])
+        except Exception:
+            return None  # The source is fetched, and reports the error on its turn.
+
+    with ThreadPoolExecutor(DOWNLOADS) as threads:
+        found = dict(zip(published, threads.map(current_revision, published), strict=True))
+    found = {source: revision for source, revision in found.items() if revision}
+
+    def unchanged(source, baseline):
+        return source in found and intact(output, source, registry[source], published[source]) and published[source][
+            "inputs_digest"] == inputs_digest(registry[source], found[source], exclusions, baseline, tools)
+
+    result = set()
+    # Every other source is compared with the official rules, so new ones rebuild them all.
+    if "sigmahq" not in sources or unchanged("sigmahq", None):
+        result = {"sigmahq"} & set(sources)
+        try:
+            _, baseline = existing_official(output, manifest)
+            result |= {source for source in found if source != "sigmahq" and unchanged(source, baseline)}
+        except (OSError, ValueError):
+            pass
+    return result, {source: revision for source, revision in found.items() if source not in local_roots}
+
+
+def generate(registry, sources, output, cache, exclusions, local_roots=None, revisions=None, audit=False,
+             jobs=1, full=False):
+    """Publish each source, or keep its files when it would publish the same ones again."""
     output.mkdir(parents=True, exist_ok=True)
     manifest_path = output / "release-manifest.json"
     manifest = read_json(manifest_path, {"schema_version": 1, "sources": {}})
     tools = {package: importlib.metadata.version(package) for package in PACKAGES}
     tools.update(python=platform.python_version(), sqlite=sqlite3.sqlite_version)
-    official, official_baseline = None, None
-    failed = []
+    local_roots, revisions, built_with = local_roots or {}, revisions or {}, environment()
     # Official output is the comparison baseline, including during a source-only run.
     ordered = sorted(sources, key=lambda name: (name != "sigmahq", name))
-    for source in ordered:
+    unchanged = set()
+    if not (audit or full):
+        unchanged, found = unchanged_sources(
+            registry, ordered, output, manifest, exclusions, local_roots, revisions, built_with)
+        revisions = {**found, **revisions}
+        for source in sorted(unchanged):
+            print(f"[{source}] Unchanged since its last validated run; published files kept", flush=True)
+    changed = [source for source in ordered if source not in unchanged]
+    with worker_pool(jobs if changed else 1) as pool, ThreadPoolExecutor(DOWNLOADS) as threads:
+        attempts = {source: threads.submit(attempt_source, source, registry[source], cache, local_roots.get(source),
+                                           revisions.get(source), pool) for source in changed}
+        failed = publish_sources(registry, attempts, output, manifest, exclusions, tools, built_with, audit)
+    if not audit:
+        rebuild_windows_all(output)
+        if (output / "README.md").exists():
+            update_readme_stats(output)
+    return failed
+
+
+def publish_sources(registry, attempts, output, manifest, exclusions, tools, built_with, audit):
+    """Promote the attempted sources one at a time, so that a failure leaves the others alone."""
+    manifest_path = output / "release-manifest.json"
+    official, official_baseline = None, None
+    failed = []
+    for source, pending in attempts.items():
         spec = registry[source]
         previous = manifest["sources"].get(source, {})
         revision, reported = None, False
@@ -125,15 +252,11 @@ def generate(registry, sources, output, cache, exclusions, local_roots=None, rev
         try:
             if source != "sigmahq" and official is None:
                 official, official_baseline = existing_official(output, manifest)
-            if source in (local_roots or {}):
-                root = Path(local_roots[source]).resolve()
-                revision = local_revision(root, spec)
-            else:
-                root, revision = fetch_source(spec, cache / source, (revisions or {}).get(source))
-            license_bytes = (root / spec["license_file"]).read_bytes()
-            if not license_bytes.strip():
-                raise ValueError("Source license is empty")
-            outputs, report = compile_source(source, spec, root, exclusions)
+            attempt = pending.result()
+            revision = attempt.revision
+            if attempt.error is not None:
+                raise attempt.error
+            outputs, report = finish_source(source, spec, exclusions, attempt.started)
             report.update(repository=spec["repository"], revision=revision, tools=tools)
             if source != "sigmahq":
                 report["official_baseline"] = official_baseline
@@ -146,20 +269,21 @@ def generate(registry, sources, output, cache, exclusions, local_roots=None, rev
                 reason = report.get("error") or f"{sum(not item['approved'] for item in report['failures'])} unexpected failures"
                 raise ValueError(f"{reason}; see reports/{source}.json")
             files = {name: json_bytes(rules) for name, rules in artifacts.items()}
-            files[f"licenses/{source}.txt"] = license_bytes
+            files[f"licenses/{source}.txt"] = attempt.license
             # The successful report is kept with its rules; the latest attempt is separate.
             # Drift is a pending re-pin, not provenance: re-pinning must not change it.
             files[f"provenance/{source}.json"] = json_bytes({**report, "failures": [
                 {key: value for key, value in failure.items() if key != "drifted"} for failure in report["failures"]]})
             hashes = {name: digest(data) for name, data in files.items()}
             if not audit:
-                unchanged = previous.get("revision") == revision and previous.get("artifacts") == hashes
+                same = previous.get("revision") == revision and previous.get("artifacts") == hashes
                 candidate = deepcopy(manifest)
                 candidate["sources"][source] = {
                     "status": "current", "repository": spec["repository"], "revision": revision,
                     "license": spec["license"], "tools": tools, "artifacts": hashes,
                     "rule_counts": report["artifacts"],
-                    "last_success": previous["last_success"] if unchanged else now,
+                    "last_success": previous["last_success"] if same else now,
+                    "inputs_digest": inputs_digest(spec, revision, exclusions, report.get("official_baseline"), built_with),
                 }
                 if unfiltered := without_channel(artifacts):
                     candidate["sources"][source]["without_channel"] = unfiltered
@@ -178,6 +302,9 @@ def generate(registry, sources, output, cache, exclusions, local_roots=None, rev
                 }
             print(f"[{source}] Validated {sum(p['events'] for p in report['profiles'].values())} detections and "
                   f"{sum(p['correlations'] for p in report['profiles'].values())} correlations across profiles", flush=True)
+        except BrokenExecutor:
+            # A worker died, which says nothing about this source: stop, as a crash in this process would.
+            raise
         except Exception as exc:
             failed.append(source)
             error = str(exc) or type(exc).__name__
@@ -195,10 +322,6 @@ def generate(registry, sources, output, cache, exclusions, local_roots=None, rev
                 }
                 write_json(manifest_path, manifest)
             print(f"[{source}] FAILED: {error}; previous rules retained", file=sys.stderr, flush=True)
-    if not audit:
-        rebuild_windows_all(output)
-        if (output / "README.md").exists():
-            update_readme_stats(output)
     return failed
 
 
@@ -244,6 +367,10 @@ def main():
                         help="Fetch an immutable revision instead of resolving the branch")
     parser.add_argument("--revisions-from", type=Path, metavar="MANIFEST",
                         help="Fetch the revisions a release manifest records; default sources: those pinned")
+    parser.add_argument("--jobs", type=int, default=min(8, os.process_cpu_count() or 1), metavar="N",
+                        help="Processes that convert rules (default: one per CPU, at most 8)")
+    parser.add_argument("--full", action="store_true",
+                        help="Regenerate sources whose published files are up to date as well")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--audit", action="store_true", help="Write validation reports only; never publish rules")
     mode.add_argument("--verify-release", action="store_true", help="Verify published hashes, counts, and README statistics and exit")
@@ -278,7 +405,7 @@ def main():
     exclusions = read_json(args.exclusions, [])
     check_exclusions(exclusions)
     failed = generate(registry, selected, args.output_dir.resolve(), args.cache_dir.resolve(),
-                      exclusions, roots, revisions, args.audit)
+                      exclusions, roots, revisions, args.audit, jobs=args.jobs, full=args.full)
     return SOURCES_FAILED if failed else 0
 
 

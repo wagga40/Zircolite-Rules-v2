@@ -9,7 +9,7 @@ In the generic profile, pipeline-windows 3.0 maps registry rules to Security eve
 ```bash
 pdm sync --no-self -G test
 pdm run check      # the tests, then --verify-release; set SQLITE_MIN_BINARY to a SQLite 3.38 CLI for its tests
-pdm run generate   # fetch, validate, and publish every source
+pdm run generate   # fetch, validate, and publish every source that changed
 ```
 
 ## Commands
@@ -24,6 +24,8 @@ pdm run generate   # fetch, validate, and publish every source
 | Compare the release with `build/repro` rule by rule | `pdm run diff` |
 | Refresh the README summary, dashboard, and figures | `pdm run stats` |
 | Update one source | `pdm run generate --sources hayabusa` |
+| Regenerate sources that are up to date as well | `pdm run generate --full` |
+| Convert in one process, for example to debug | `pdm run generate --full --jobs 1` |
 | Use a pinned revision | `pdm run generate --sources tsale --revision tsale=<40-character SHA>` |
 | Use a local checkout | `pdm run generate --sources sigmahq --source-root sigmahq=./sigma --output-dir build/local` |
 | Remove unused cached snapshots | `pdm run prune-cache` |
@@ -42,6 +44,10 @@ Each source goes through the same pipeline:
 4. Select rules per profile.
 5. Convert, and leave out rules whose Channel or EventID values contradict each other.
 6. Prepare every query in a fresh SQLite database with its declared fields. Regexes and ATT&CK tags are checked, and correlation plans are executed.
+
+Sources are fetched at the same time, and worker processes convert them in parts of 200 documents. A source's correlations share a part with the rules they refer to, and results return to source order, so neither the parts nor the number of processes change the output. Sources are then published one at a time. A worker that dies stops the run like any crash.
+
+A source keeps its files without being downloaded when nothing they depend on has changed: its revision and registry entry, `exclusions.json`, the SigmaHQ rules it is compared with, the generator's code, and every installed package. The manifest records these as `inputs_digest`. A new SigmaHQ revision, or any code change, therefore rebuilds every source.
 
 A source is published only when every failure has a reviewed exclusion. Otherwise its previous files stay, the manifest marks it `stale`, and `gen_ruleset.py` exits with status 3. A fetch error also keeps the previous report. An uncaught error exits with 1.
 
@@ -64,7 +70,7 @@ For sources validated in that run, the publish run also drops rule records whose
 
 | File | Contents |
 |---|---|
-| `release-manifest.json` | Status, revision, tool versions, hashes, and counts per source, plus the lineage of `rules_windows_all.json` |
+| `release-manifest.json` | Status, revision, tool versions, hashes, counts, and inputs digest per source, plus the lineage of `rules_windows_all.json` |
 | `reports/<source>.json` | Latest attempt: failures, exclusions, and counts per profile |
 | `provenance/<source>.json` | The report for the published files, with metadata adaptations and the SigmaHQ baseline used to remove duplicates |
 | `licenses/<source>.txt` | License text at the published revision |

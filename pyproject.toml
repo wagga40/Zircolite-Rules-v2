@@ -28,7 +28,7 @@ generate = {cmd = "python gen_ruleset.py", help = "Fetch, validate, and publish 
 verify = {cmd = "python gen_ruleset.py --verify-release", help = "Check published hashes, counts, the README, dashboard, and figures"}
 stats = {cmd = "python gen_ruleset.py --update-readme-stats", help = "Refresh the README summary, dashboard, and figures"}
 audit = {cmd = "python gen_ruleset.py --audit --revisions-from release-manifest.json --output-dir build/audit", help = "Report on the published revisions without publishing"}
-repro = {cmd = "python gen_ruleset.py --revisions-from release-manifest.json --output-dir build/repro", help = "Regenerate the published revisions into build/repro"}
+repro = {cmd = "python gen_ruleset.py --full --revisions-from release-manifest.json --output-dir build/repro", help = "Regenerate the published revisions into build/repro"}
 diff = {cmd = "python ruleset_diff.py . build/repro", help = "Compare the release with build/repro rule by rule"}
 baseline = {cmd = "python exclusion_baseline.py build/audit/reports", help = "Propose exclusion updates from the audit"}
 draft = {cmd = "python exclusion_baseline.py build/audit/reports --draft-new", help = "Draft records for the audit's new failures"}

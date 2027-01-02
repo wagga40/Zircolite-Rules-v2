@@ -263,6 +263,7 @@ def test_a_fetch_failure_keeps_every_published_file_and_report(tmp_path, monkeyp
     def fail(*args, **kwargs):
         raise RuntimeError("git ls-remote failed for example/rules: rate limited")
     monkeypatch.setattr(gen_ruleset, "fetch_source", fail)
+    monkeypatch.setattr(gen_ruleset, "resolve_revision", fail)
     # Every source fails before a revision is known, as when GitHub refuses them all.
     assert gen_ruleset.generate(registry, list(roots), output, tmp_path / "cache", []) == ["one", "two"]
     assert files() == published
@@ -433,7 +434,7 @@ def test_revisions_from_manifest_pins_published_sources(tmp_path, monkeypatch):
         "pinned": {"revision": pinned}, "local": {"revision": "local-sha256:" + "c" * 64},
         "removed": {"revision": other}}}))
     calls = []
-    monkeypatch.setattr(gen_ruleset, "generate", lambda *args: calls.append(args) or [])
+    monkeypatch.setattr(gen_ruleset, "generate", lambda *args, **options: calls.append(args) or [])
     def run(*extra):
         monkeypatch.setattr(gen_ruleset.sys, "argv", ["gen_ruleset.py", "--registry", str(registry),
                                                       "--revisions-from", str(manifest), *extra])
@@ -545,17 +546,17 @@ def test_failed_sources_exit_distinctly_from_a_crash(tmp_path, monkeypatch):
     registry = tmp_path / "sources.json"
     registry.write_text(json.dumps({"test": SPEC}))
     monkeypatch.setattr(gen_ruleset.sys, "argv", ["gen_ruleset.py", "--registry", str(registry)])
-    monkeypatch.setattr(gen_ruleset, "generate", lambda *args: ["test"])
+    monkeypatch.setattr(gen_ruleset, "generate", lambda *args, **options: ["test"])
     # An uncaught exception exits 1, so CI can tell retained sources from a crash.
     assert gen_ruleset.main() == gen_ruleset.SOURCES_FAILED == 3
-    monkeypatch.setattr(gen_ruleset, "generate", lambda *args: [])
+    monkeypatch.setattr(gen_ruleset, "generate", lambda *args, **options: [])
     assert gen_ruleset.main() == 0
 
 
 def test_a_message_less_exception_still_records_an_error(tmp_path, monkeypatch):
     def fail(*args, **kwargs):
         raise AssertionError
-    monkeypatch.setattr(gen_ruleset, "compile_source", fail)
+    monkeypatch.setattr(gen_ruleset, "start_source", fail)
     root = source(tmp_path / "source")
     assert gen_ruleset.generate({"test": SPEC}, ["test"], tmp_path / "out", tmp_path / "cache", [],
                                 {"test": root}) == ["test"]

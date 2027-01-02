@@ -253,6 +253,7 @@ def test_the_status_strip_writes_each_status_and_replaces_the_text_line(tmp_path
 
 
 def test_pipeline_counts_come_from_the_published_provenance(tmp_path):
+    from rule_conversion import compile_source
     from ruleset_stats import pipeline_counts, read_provenance
     docs = [detection(), detection(id=str(uuid.uuid4()), status="deprecated"),
             detection(id=str(uuid.uuid4()), logsource={"product": "linux", "category": "process_creation"})]
@@ -261,7 +262,7 @@ def test_pipeline_counts_come_from_the_published_provenance(tmp_path):
     (root / "rules" / "notes.yml").write_text("just: metadata\n")
     spec = dict(SPEC, profiles=["sysmon", "generic", "linux"])
     output = tmp_path / "published"
-    _, report = gen_ruleset.compile_source("test", spec, root, [])
+    _, report = compile_source("test", spec, root, [])
     reviewed = [{**{k: v for k, v in f.items() if k != "approved"}, "source": "test", "reason": "Reviewed"}
                 for f in report["failures"]]
     assert not gen_ruleset.generate({"test": spec}, ["test"], output, tmp_path / "cache", reviewed, {"test": root})

@@ -11,6 +11,7 @@ import time
 import uuid
 from copy import deepcopy
 from dataclasses import dataclass, field
+from functools import partial
 from hashlib import sha256
 from pathlib import Path
 
@@ -112,6 +113,9 @@ class Document:
 GIT_URL = "https://github.com/{repository}.git"
 ARCHIVE_URL = "https://codeload.github.com/{repository}/tar.gz/{revision}"
 ATTEMPTS = 3
+FILES = 250  # files read together
+# libyaml's parser, about ten times faster, where PyYAML was built with it.
+FAST_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
 def resolve_revision(repository, branch):
@@ -212,9 +216,30 @@ def local_revision(root, spec):
     return "local-sha256:" + digest(content)
 
 
-def read_documents(root, spec):
+def parse_yaml(raw):
+    """A file's documents, or the Python parser's error, whose wording reviewed exclusions record."""
+    try:
+        return list(yaml.load_all(raw, Loader=FAST_LOADER))
+    except yaml.YAMLError:
+        return list(yaml.safe_load_all(raw))
+
+
+def in_worker(function, *args):
+    """Only an error's text goes back: an exception that cannot be unpickled would break the whole pool."""
+    try:
+        return function(*args)
+    except Exception as exc:
+        raise RuntimeError(str(exc) or type(exc).__name__) from None
+
+
+def later(pool, function, *args):
+    """A call that returns the function's result, run in the pool or, without one, when called."""
+    return pool.submit(in_worker, function, *args).result if pool else partial(function, *args)
+
+
+def read_files(root, spec, paths):
     documents, failures, ignored = [], [], []
-    for path in discover(root, spec):
+    for path in paths:
         raw = path.read_bytes()
         location = {"path": path.relative_to(root).as_posix(), "sha256": digest(raw)}
         # Registry patterns skip non-rule YAML, such as CI workflows, that may not parse.
@@ -222,7 +247,7 @@ def read_documents(root, spec):
             ignored.append({**location, "document": "*", "reason": "excluded by source configuration"})
             continue
         try:
-            values = list(yaml.safe_load_all(raw))
+            values = parse_yaml(raw)
         except yaml.YAMLError as exc:
             failures.append({**location, "document": "*", "stage": "yaml",
                              "profile": "*", "error": str(exc)})
@@ -240,6 +265,13 @@ def read_documents(root, spec):
                 ignored.append({**location, "document": str(index), "reason": "not a rule"})
                 continue
             documents.append(Document(**location, document=str(index), data=value))
+    return documents, failures, ignored
+
+
+def read_documents(root, spec, pool=None):
+    paths = discover(root, spec)
+    parts = [later(pool, read_files, root, spec, paths[i:i + FILES]) for i in range(0, len(paths), FILES)]
+    documents, failures, ignored = (list(itertools.chain(*lists)) for lists in zip(*(part() for part in parts)))
     if not documents and not failures:
         raise ValueError("Source contains no detection or correlation documents")
     return documents, failures, ignored
