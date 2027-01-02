@@ -60,4 +60,4 @@ def test_a_windows_rule_without_a_channel_has_a_cost(tmp_path):
 
 
 def test_every_cost_is_described():
-    assert set(COSTS) == {"keywords", "no-channel", "regex", "unbound"} and all(COSTS.values())
+    assert set(COSTS) == {"keywords", "no-channel", "regex", "unbound", "noisy", "slow"} and all(COSTS.values())

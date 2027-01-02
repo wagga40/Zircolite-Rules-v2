@@ -1,0 +1,159 @@
+name: Rule costs
+
+# Runs the published Windows rules over logs of normal activity, and proposes a
+# costs.json that moves rules matching or reading too many events to
+# rulesets/windows-extended.json. Also checks that the rules still detect the
+# sample logs SigmaHQ publishes with them. It never commits to main.
+on:
+  schedule:
+    - cron: '41 4 * * 2'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: rule-cost
+  cancel-in-progress: true
+
+env:
+  ZIRCOLITE_REF: 3e05cb93ef5bcec86781db4b40f6fbebe24cbcd5 # v4.12.0
+  BASELINE_URL: https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5
+
+jobs:
+  # Runs Zircolite and its packages on downloaded logs, so it holds no write permission.
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.measure.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: false
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: wagga40/Zircolite
+          ref: ${{ env.ZIRCOLITE_REF }}
+          path: build/zircolite
+          persist-credentials: false
+
+      - uses: pdm-project/setup-pdm@544d7237314ee09c256785bd360f6b30add38b37 # v4.6
+        with:
+          python-version: '3.14'
+          version: '2.29.2'
+
+      - name: Install Zircolite's locked dependencies
+        run: pdm sync --project build/zircolite --prod --no-self
+
+      # evtx-baseline (Apache 2.0): ordinary use of Windows machines, with Sysmon and audit logs.
+      - name: Download logs of normal activity
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          while read -r hash archive host; do
+            curl --fail --silent --show-error --location --retry 3 "$BASELINE_URL/$archive" --output "$RUNNER_TEMP/$archive"
+            echo "$hash  $RUNNER_TEMP/$archive" | sha256sum --check
+            mkdir "$RUNNER_TEMP/logs/$host"
+            tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/logs/$host" --no-same-owner
+          done <<'EOF'
+          d48f1b328d48db6c6dfaa9b6e232dbb454d93e833c6e1248efc0faf690b6808e win10-client.tgz win10-client
+          29406757f9761b56372d40550c9bef4eb2bf82ec21ba15115910742b03c4aab2 win2022-evtx.tgz win2022
+          dde89557c8dd19756d1fb4797f566aaa94509847c2740968bf04b5bea0b34ec1 win2022-ad.tgz win2022-ad
+          EOF
+
+      - name: Measure the published rules
+        id: measure
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/costs"
+          build/zircolite/.venv/bin/python measure_costs.py --zircolite build/zircolite \
+            --logs "$RUNNER_TEMP"/logs/* --output "$RUNNER_TEMP/costs/costs.json" > "$RUNNER_TEMP/costs.md"
+          { echo '## Rule costs'; echo; cat "$RUNNER_TEMP/costs.md"; } >> "$GITHUB_STEP_SUMMARY"
+          if cmp --silent costs.json "$RUNNER_TEMP/costs/costs.json"; then echo changed=no; else echo changed=yes; fi >> "$GITHUB_OUTPUT"
+
+      - name: Upload the proposed costs
+        if: steps.measure.outputs.changed == 'yes'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rule-costs
+          path: ${{ runner.temp }}/costs/costs.json
+          if-no-files-found: error
+
+      # SigmaHQ publishes a log for many of its rules, at the revision the rulesets come from.
+      - name: Detect SigmaHQ's sample logs
+        if: always() && steps.measure.outcome != 'skipped'
+        shell: bash
+        run: |
+          revision=$(jq -er '.sources.sigmahq.revision | select(test("^[0-9a-f]{40}$"))' release-manifest.json)
+          mkdir "$RUNNER_TEMP/sigma"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://codeload.github.com/SigmaHQ/sigma/tar.gz/$revision" --output "$RUNNER_TEMP/sigma.tgz"
+          tar -xzf "$RUNNER_TEMP/sigma.tgz" -C "$RUNNER_TEMP/sigma" --no-same-owner --strip-components=1
+          # The tool does not store the event text that keyword rules (schema version 3) search.
+          jq -s 'add | map(select(.schema_version == 2))' rulesets/windows.json rulesets/windows-extended.json \
+            > "$RUNNER_TEMP/windows.json"
+          # It exits 1 for any failed sample; the check below decides which of them count.
+          build/zircolite/.venv/bin/python build/zircolite/tools/sigma-regression.py \
+            --regression-data "$RUNNER_TEMP/sigma/regression_data" --rules "$RUNNER_TEMP/windows.json" \
+            --report "$RUNNER_TEMP/samples" > "$RUNNER_TEMP/samples.log" || [ -s "$RUNNER_TEMP/samples.json" ]
+          missed=0
+          {
+            echo '## Sample logs'
+            echo
+            jq -r '"\(.passed) of \(.total) detected, \(.skipped) skipped."' "$RUNNER_TEMP/samples.json"
+            echo
+            # An EVTX file starts with a 4096-byte header, so a shorter one holds no event.
+            while IFS=$'\t' read -r file rule; do
+              if [ "$(stat -c %s "$file")" -ge 4096 ]; then
+                echo "- Not detected: \`$rule\`"
+                missed=$((missed + 1))
+              else
+                echo "- Empty sample: \`$rule\`"
+              fi
+            done < <(jq -r '.failed_tests[] | [.data_file, .rule_id] | @tsv' "$RUNNER_TEMP/samples.json")
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$missed" -gt 0 ]; then
+            echo "::error::$missed sample logs are no longer detected; the job summary lists their rules."
+            exit 1
+          fi
+
+  # Installs nothing: it checks the proposed records against the published rules
+  # with the standard library. Merging the pull request is what moves a rule.
+  propose:
+    needs: measure
+    if: always() && needs.measure.outputs.changed == 'yes' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: rule-costs
+          path: ${{ runner.temp }}/costs
+
+      - name: Open or update the pull request
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          proposed="$RUNNER_TEMP/costs/costs.json"
+          if [ "$(stat -c %s "$proposed")" -gt 1000000 ]; then
+            echo "::error::The proposed costs.json is too large." && exit 1
+          fi
+          {
+            echo "The [weekly measurement]($RUN_URL) ran the published Windows rules over logs of normal activity. Merging this moves the rules below between \`rulesets/windows.json\` (-) and \`rulesets/windows-extended.json\` (+) at the next update:"
+            echo
+            python3 -I rule_budget.py --check "$proposed"
+          } > "$RUNNER_TEMP/body.md"
+          marker="rule-costs: $(sha256sum "$proposed" | cut -d' ' -f1)"
+          cp "$proposed" costs.json
+          .github/scripts/propose.sh costs/measured 'Update the measured rule costs' "$marker" "$RUNNER_TEMP/body.md" costs.json

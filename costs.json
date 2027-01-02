@@ -1,0 +1,419 @@
+[
+  {
+    "sql": "821c4ea39894d78c824947defef521d105ed5d8336bb0fa7504a8d4b5e7790a8",
+    "id": "71f5c149-281e-446b-a9c9-f31fc7102126",
+    "source": "hatchepsoute",
+    "title": "CVE-2025-29824 Windows CLFS LPE - Suspicious SYSTEM Process from User Context (STRICT)",
+    "cost": [
+      "noisy"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 1092,
+        "steps": 177261
+      },
+      "win2022": {
+        "matched": 4675,
+        "steps": 3014872
+      },
+      "win2022-ad": {
+        "matched": 7083,
+        "steps": 989082
+      }
+    }
+  },
+  {
+    "sql": "f0a2bacaa234293abcd7dd4c104119685e6e8e6909a27ee73ce2fdb36f8882e4",
+    "id": "3b8d0d19-f8ba-45cd-aa19-0dc945d2b493",
+    "source": "hatchepsoute",
+    "title": "Windows Kernel LPE - User Context to SYSTEM Without Standard Elevation (STRICT)",
+    "cost": [
+      "noisy"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 917,
+        "steps": 232097
+      },
+      "win2022": {
+        "matched": 4473,
+        "steps": 3204850
+      },
+      "win2022-ad": {
+        "matched": 6753,
+        "steps": 1438263
+      }
+    }
+  },
+  {
+    "sql": "95b8a72eb16f699429004167f15d68279ebcfd3d449da181f34761faeea4b6cb",
+    "id": "8b8db936-172e-4bb7-9f84-ccc954d51d93",
+    "source": "hayabusa",
+    "title": "DLL Loaded (Noisy)",
+    "cost": [
+      "noisy",
+      "slow"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 117977,
+        "steps": 5308893
+      },
+      "win2022": {
+        "matched": 246617,
+        "steps": 138101787
+      },
+      "win2022-ad": {
+        "matched": 372875,
+        "steps": 16778999
+      }
+    }
+  },
+  {
+    "sql": "52e80a8b9865b45dfbb18ef72390a5c06bfc189b55539d9bc7fa850b6df6b27e",
+    "id": "8a76bcd8-dec2-4c8a-995d-a4600aad8fe2",
+    "source": "hayabusa",
+    "title": "File Created",
+    "cost": [
+      "noisy"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 143368,
+        "steps": 4729926
+      },
+      "win2022": {
+        "matched": 12790,
+        "steps": 7161353
+      },
+      "win2022-ad": {
+        "matched": 26263,
+        "steps": 865171
+      }
+    }
+  },
+  {
+    "sql": "5f9edc9311236c0e828025513fb8d6e5acab4beb7823232ad8485c36d87190b9",
+    "id": "60338f41-0384-4469-a4f9-e6acaae1e091",
+    "source": "hayabusa",
+    "title": "File Deleted",
+    "cost": [
+      "noisy"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 15150,
+        "steps": 575141
+      },
+      "win2022": {
+        "matched": 5109,
+        "steps": 2857933
+      },
+      "win2022-ad": {
+        "matched": 12241,
+        "steps": 464670
+      }
+    }
+  },
+  {
+    "sql": "3f95b3c9fcbf30e2d5351948cbed971e22cddf10e9469dc80caa8bebfcc43eab",
+    "id": "a87defd7-1f87-4a34-8864-415ccb2ef21c",
+    "source": "hayabusa",
+    "title": "Net Conn",
+    "cost": [
+      "noisy"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 2285,
+        "steps": 98195
+      },
+      "win2022": {
+        "matched": 273,
+        "steps": 148679
+      },
+      "win2022-ad": {
+        "matched": 8247,
+        "steps": 354034
+      }
+    }
+  },
+  {
+    "sql": "68de0510cd6d619247e5a7240b0b394f6d92c01b21775426e145d849b02ad02a",
+    "id": "558798b0-2cf6-42c0-8323-6001b4508e04",
+    "source": "hayabusa",
+    "title": "Pipe Conn",
+    "cost": [
+      "noisy"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 3949,
+        "steps": 130076
+      },
+      "win2022": {
+        "matched": 4919,
+        "steps": 2750554
+      },
+      "win2022-ad": {
+        "matched": 8915,
+        "steps": 292078
+      }
+    }
+  },
+  {
+    "sql": "276c95b6c918d7d7fef3e256d35851b894620d7e5674b07df3a4fb65218203aa",
+    "id": "79dbbdb1-3272-4518-a633-d38db0527dfc",
+    "source": "hayabusa",
+    "title": "Pipe Created",
+    "cost": [
+      "noisy"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 2090,
+        "steps": 68864
+      },
+      "win2022": {
+        "matched": 4514,
+        "steps": 2527537
+      },
+      "win2022-ad": {
+        "matched": 6839,
+        "steps": 225697
+      }
+    }
+  },
+  {
+    "sql": "a83b1600f63291f2a99caa60c51433488bbaca16ff81e2b5bcb84b7aefbdd5f5",
+    "id": "f03e34c4-6432-4a30-9ae2-76ae6329399a",
+    "source": "hayabusa",
+    "title": "Possible Timestomping",
+    "cost": [
+      "noisy"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 5778,
+        "steps": 172160
+      },
+      "win2022": {
+        "matched": 603,
+        "steps": 334527
+      },
+      "win2022-ad": {
+        "matched": 1708,
+        "steps": 50892
+      }
+    }
+  },
+  {
+    "sql": "1d4aea5cb44c5891f06e8bebc677648547b4057ea756fff8362239fa7e3bdbf3",
+    "id": "39503291-25e2-4d79-86d4-fb18804c5f21",
+    "source": "hayabusa",
+    "title": "Proc Access",
+    "cost": [
+      "noisy"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 43694,
+        "steps": 2533935
+      },
+      "win2022": {
+        "matched": 25292,
+        "steps": 14669624
+      },
+      "win2022-ad": {
+        "matched": 53205,
+        "steps": 3223922
+      }
+    }
+  },
+  {
+    "sql": "2a9348306379d7f765187db58f398b7d41bc4a8bcd9507da8c3417e947d792e1",
+    "id": "85790e3e-e270-499f-a6ad-f8afe85c35f1",
+    "source": "hayabusa",
+    "title": "Proc Exec",
+    "cost": [
+      "noisy"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 2825,
+        "steps": 146654
+      },
+      "win2022": {
+        "matched": 5262,
+        "steps": 2944663
+      },
+      "win2022-ad": {
+        "matched": 8318,
+        "steps": 431479
+      }
+    }
+  },
+  {
+    "sql": "dadb94c87ada066112ec6c60ddc87c7205c05eb45a78172ca031bb4a2d623e1d",
+    "id": "ac933178-c222-430d-8dcf-17b4f3a2fed8",
+    "source": "hayabusa",
+    "title": "Proc Exec",
+    "cost": [
+      "noisy"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 99,
+        "steps": 2551
+      },
+      "win2022": {
+        "matched": 5352,
+        "steps": 2973572
+      },
+      "win2022-ad": {
+        "matched": 8380,
+        "steps": 292078
+      }
+    }
+  },
+  {
+    "sql": "39c2667ec484a1f9af4b5607c662a29bd56356ebed8e1f9d1fbb44d8c91b8f1d",
+    "id": "02353fdd-522c-48f8-9243-28d4830ebc1e",
+    "source": "hayabusa",
+    "title": "Proc Terminated",
+    "cost": [
+      "noisy"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 2802,
+        "steps": 3736501
+      },
+      "win2022": {
+        "matched": 5055,
+        "steps": 5893455
+      },
+      "win2022-ad": {
+        "matched": 8003,
+        "steps": 223484
+      }
+    }
+  },
+  {
+    "sql": "1e0bb89faf70e09f680432d6ab9dbb391a25b6badcad5b26bc239bd07989ba81",
+    "id": "b021180b-ea62-4709-94ce-05a75637eec5",
+    "source": "hayabusa",
+    "title": "Raw Access Read",
+    "cost": [
+      "noisy"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 5726,
+        "steps": 159407
+      },
+      "win2022": {
+        "matched": 458,
+        "steps": 251928
+      },
+      "win2022-ad": {
+        "matched": 1626,
+        "steps": 44254
+      }
+    }
+  },
+  {
+    "sql": "2c77d9f2836a3ab6edb897530cbbf7e9fc85ff565c77efd80d444f6da31715ad",
+    "id": "1703ba97-b2c2-4071-a241-a16d017d25d3",
+    "source": "hayabusa",
+    "title": "Reg Key Create/Delete (Noisy)",
+    "cost": [
+      "noisy",
+      "slow"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 332123,
+        "steps": 10959554
+      },
+      "win2022": {
+        "matched": 119926,
+        "steps": 67157306
+      },
+      "win2022-ad": {
+        "matched": 200366,
+        "steps": 6611585
+      }
+    }
+  },
+  {
+    "sql": "80e93e2facc0d8e0a1c3354462c5d710e928e45676bb34f28fd7429185280d60",
+    "id": "9f5663ce-6205-4753-b486-fb8498d1fae5",
+    "source": "hayabusa",
+    "title": "Reg Key Value Set (Noisy)",
+    "cost": [
+      "noisy",
+      "slow"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 275629,
+        "steps": 9370584
+      },
+      "win2022": {
+        "matched": 275171,
+        "steps": 154092998
+      },
+      "win2022-ad": {
+        "matched": 231321,
+        "steps": 7863980
+      }
+    }
+  },
+  {
+    "sql": "28564f6d7bb200731173781f3a56b0d9fc16ed156884885d725c529456d6044a",
+    "id": "f208d6d8-d83a-4c2c-960d-877c37da84e5",
+    "source": "huntress",
+    "title": "Process with No Name",
+    "cost": [
+      "noisy"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 2802,
+        "steps": 142829
+      },
+      "win2022": {
+        "matched": 5262,
+        "steps": 2940533
+      },
+      "win2022-ad": {
+        "matched": 8318,
+        "steps": 422628
+      }
+    }
+  },
+  {
+    "sql": "a06a10a021fe3e1fd03028597a8d2863e48eab65662436754680b9839a87f1c6",
+    "id": "f208d6d8-d83a-4c2c-960d-877c37da84e5",
+    "source": "huntress",
+    "title": "Process with No Name",
+    "cost": [
+      "noisy"
+    ],
+    "per_million_events": {
+      "win10-client": {
+        "matched": 91,
+        "steps": 2551
+      },
+      "win2022": {
+        "matched": 5348,
+        "steps": 2985962
+      },
+      "win2022-ad": {
+        "matched": 8368,
+        "steps": 316418
+      }
+    }
+  }
+]

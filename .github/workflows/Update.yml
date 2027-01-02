@@ -9,6 +9,7 @@ on:
       - 'tests/**'
       - 'sources.json'
       - 'exclusions.json'
+      - 'costs.json'
       - 'pyproject.toml'
       - 'pdm.lock'
       - '.github/workflows/Update.yml'

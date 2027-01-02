@@ -296,44 +296,13 @@ jobs:
           done
           python3 -I dependency_upgrade.py --check "$RUNNER_TEMP/upgrade" > "$RUNNER_TEMP/changes.md"
           marker="canary-lock: $(sha256sum "$RUNNER_TEMP/upgrade/pdm.lock" | cut -d' ' -f1)"
-          # Only this repository's own pull requests from the bot count: a fork can
-          # open one from a branch of the same name.
-          ours='.[] | select((.isCrossRepository | not) and (.author.login | ltrimstr("app/")) == "github-actions")'
-          # This exact lock was proposed before: open, merged, or rejected.
-          if gh pr list --state all --head "$branch" --json body,isCrossRepository,author \
-              --jq "$ours | .body" | grep -qF "$marker"; then
-            echo "Already proposed: $marker"
-            exit 0
-          fi
-          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
-            authors=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$branch" --jq '.commits[].commit.author.email')
-            if [ -n "$authors" ] && grep -qvx '41898282+github-actions\[bot\]@users.noreply.github.com' <<< "$authors"; then
-              echo "::warning::$branch has commits by people; it is left alone."
-              exit 0
-            fi
-          fi
-          git switch --quiet -C "$branch"
-          cp "$RUNNER_TEMP/upgrade/pyproject.toml" "$RUNNER_TEMP/upgrade/pdm.lock" .
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit --quiet -m 'Update dependencies the canary validated' -- pyproject.toml pdm.lock
-          git push --quiet --force origin "$branch"
           {
             echo "The [dependency canary]($RUN_URL) reported that, with these versions, its tests passed and the published revisions regenerate with the same exclusions and rules. It ran unreviewed packages, so trust the checks on this branch, not that report."
             echo
             cat "$RUNNER_TEMP/changes.md"
             echo
             echo "Its checks run as a dispatched *Validate and publish Zircolite rules* run on \`$branch\`, which never publishes. Review the lock diff before merging."
-            echo
-            echo "<!-- $marker -->"
           } > "$RUNNER_TEMP/body.md"
-          number=$(gh pr list --state open --head "$branch" --json number,isCrossRepository,author \
-            --jq "[$ours | .number][0] // empty")
-          if [ -n "$number" ]; then
-            gh pr edit "$number" --body-file "$RUNNER_TEMP/body.md"
-          else
-            gh pr create --base main --head "$branch" --title 'Update dependencies the canary validated' \
-              --body-file "$RUNNER_TEMP/body.md"
-          fi
-          # Pull requests and pushes made with this token start no workflow.
-          gh workflow run Update.yml --ref "$branch"
+          cp "$RUNNER_TEMP/upgrade/pyproject.toml" "$RUNNER_TEMP/upgrade/pdm.lock" .
+          .github/scripts/propose.sh "$branch" 'Update dependencies the canary validated' "$marker" \
+            "$RUNNER_TEMP/body.md" pyproject.toml pdm.lock

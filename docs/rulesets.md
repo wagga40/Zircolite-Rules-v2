@@ -92,9 +92,11 @@ A rule is published once, whichever profiles it is for. Entries have these field
 | `keywords` | searches the text of whole events, which Zircolite must store a second time. It uses schema version 3, and its SQL reads the `_sigma_fulltext` column |
 | `no-channel` | names no Windows channel, so Zircolite reads every event |
 | `regex` | runs a regular expression on events that neither an event ID nor fixed text of 3 or more characters has narrowed down |
+| `noisy` | matched more than 0.5% of the events of a computer with normal activity. Most log every event of a kind, such as each registry change |
+| `slow` | took SQLite more than 50 steps per event there |
 | `unbound` | is a Linux rule without a channel. Its variant for Sysmon for Linux is in `linux.json`; use this one for logs from another tool with the same field names |
 
-Every rule in `windows.json` names a channel and none searches keywords, so Zircolite's event filter stays on.
+Every rule in `windows.json` names a channel and none searches keywords, so Zircolite's event filter stays on. `noisy` and `slow` are [measured](maintenance.md#measured-costs), for Windows rules only.
 
 ```bash
 # SigmaHQ only, for hosts without Sysmon

@@ -10,6 +10,7 @@ lists.
 import json
 from collections import Counter
 
+from rule_budget import with_measured
 from rule_conversion import deduplicate, identity
 from rule_cost import COSTS
 from rule_families import FAMILIES
@@ -108,11 +109,12 @@ def source_rules(files):
     return result
 
 
-def directory_files(release, rules, yielded=None):
+def directory_files(release, rules, yielded=None, measured=None):
     """The files of rulesets/ for each source's rules, SigmaHQ's first wherever two sources publish the same one.
 
     `yielded` holds the recorded `yields_to` of sources whose rules come from
     the published files, which no longer contain the rules they left out.
+    `measured` holds the costs of the rules over the budget, by SQL.
     """
     ordered = sorted(rules, key=lambda source: (source != "sigmahq", source))
     owner, yields = {}, {source: {} for source in ordered}
@@ -123,6 +125,7 @@ def directory_files(release, rules, yielded=None):
                 yields[source][first] = release["sources"][first].get("revision")
     grouped = {}
     for rule in deduplicate(rule for source in ordered for rule in rules[source]):
+        rule = with_measured(rule, measured or {})
         grouped.setdefault(file_name(rule), []).append(rule)
     files = {name: rule_lines(entries) for name, entries in sorted(grouped.items())}
     counts = {source: {} for source in ordered}

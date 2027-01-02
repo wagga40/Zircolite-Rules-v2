@@ -3,13 +3,15 @@ import json
 import pytest
 import yaml
 from test_generation import detection, source
-from test_parallel_generation import files, identifier, publish
+from test_parallel_generation import files, identifier, publish, started  # noqa: F401
 
 import gen_ruleset
+from rule_budget import sql_key
 from rule_directory import LAYOUT, rule_lines, verify_directory
 from rule_sources import digest
 from ruleset_stats import verify_release
 
+OTHER = detection(id=identifier(3), detection={"selection": {"Image|endswith": "\\other.exe"}, "condition": "selection"})
 AWS = {"logsource": {"product": "aws"}, "detection": {"selection": {"eventName": "X"}, "condition": "selection"}}
 
 
@@ -44,7 +46,7 @@ def published(tmp_path):
     """Two sources sharing a rule, which the first one publishes, each with one of its own."""
     shared = detection()
     roots = {"one": source(tmp_path / "one", [shared, detection(id=identifier(1))]),
-             "two": source(tmp_path / "two", [shared, detection(id=identifier(2), **AWS), detection(id=identifier(3))])}
+             "two": source(tmp_path / "two", [shared, detection(id=identifier(2), **AWS), OTHER])}
     assert not publish(tmp_path, roots)
     return tmp_path, roots, tmp_path / "published"
 
@@ -79,7 +81,7 @@ def test_a_partial_run_publishes_what_a_full_run_does(published, change):
     root, roots, output = published
     shared, own = detection(), detection(id=identifier(1))
     write(roots["one"], *{"dropped": [own], "edited": [detection(title="Updated"), own], "none": [shared, own],
-                          "gained": [shared, own, detection(id=identifier(3))]}[change])
+                          "gained": [shared, own, OTHER]}[change])
     assert not publish(root, roots)
     verify_release(output)
     partial = directory(output)
@@ -112,6 +114,25 @@ def test_a_run_interrupted_before_the_directory_was_written_is_caught_up(publish
         (output / name).write_bytes(raw)
     assert not publish(root, roots)
     assert directory(output) == after
+
+
+def test_measured_costs_move_rules_without_converting_anything(published, started):
+    root, roots, output = published
+    before = directory(output)
+    noisy = next(rule for rule in rules(output) if rule["id"] == identifier(3))
+    costs = [{"sql": sql_key(noisy), "cost": ["noisy"]}]
+    started()
+    assert not publish(root, roots, costs=costs)
+    assert started() == []
+    # Its variant for the other profile reads other events.
+    assert [rule["profiles"] for rule in rules(output) if rule["id"] == noisy["id"]] not in ([], [noisy["profiles"]])
+    assert rules(output, "windows-extended.json") == [{**noisy, "cost": ["noisy"]}]
+    verify_release(output)
+    partial = directory(output)
+    assert not publish(root, roots, costs=costs, full=True)
+    assert directory(output) == partial
+    assert not publish(root, roots)
+    assert directory(output) == before
 
 
 def test_a_failed_source_keeps_its_rules(published):

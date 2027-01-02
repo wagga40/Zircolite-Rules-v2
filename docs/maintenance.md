@@ -80,6 +80,22 @@ For sources validated in that run, the publish run also drops rule records whose
 
 Validation proves that the SQL runs, not that each rule detects what it intends on every log schema.
 
+### Measured costs
+
+Some rules are only known to be costly once they run. Every week, `rule-cost.yml` runs the published Windows rules over the logs of three computers with normal activity, from [evtx-baseline](https://github.com/NextronSystems/evtx-baseline) (Apache 2.0), with a pinned Zircolite release. Per million events, a rule may match 5,000 of them and take SQLite 50 million steps. A rule over either limit on any computer gets a record in [costs.json](../costs.json), which moves it to `rulesets/windows-extended.json`. The workflow proposes changes to the records in a pull request, so no rule moves without a review.
+
+- The limits count work instead of time, so a measurement gives the same result on any machine. On these logs, matched events and steps explain 95 to 98% of the differences in time between rules. Time spent inside a regular expression is not counted.
+- A record names a rule by its SQL. An upstream edit puts the rule back in the default file until the next measurement.
+- The limits are in `rule_budget.py`. A change to them or to `costs.json` converts no source again.
+
+To measure a local change, use the environment of a Zircolite checkout:
+
+```bash
+../Zircolite/.venv/bin/python measure_costs.py --zircolite ../Zircolite --logs <one directory per computer> --output costs.json
+```
+
+The workflow also checks that the published rules still detect the sample logs SigmaHQ keeps with its rules, at the published revision. It fails when one is missed.
+
 ## Adding a source
 
 1. Add the source to `sources.json`, including its license file.
@@ -119,6 +135,7 @@ Do not commit regenerated rulesets: the daily update also commits them, and CI p
 | `Update.yml` | Daily at 01:23 UTC, on pushes that change generation files, and on demand | Tests and generates side by side in read-only jobs. Once both succeed, a third job publishes changed sources, re-pinned exclusions, the README summary, the dashboard, and its figures |
 | `Update.yml` | Pull requests, and runs on other branches | Tests and `--verify-release`; only `main` publishes |
 | `dependency-canary.yml` | Weekly and on demand | Regenerates the published revisions twice: with the locked dependencies as a control, then with the newest allowed ones. Keeps a *Dependency canary* issue open while versions, tests, exclusions, or rules differ from the control, and proposes a drop-in upgrade on the `deps/canary-upgrade` branch. |
+| `rule-cost.yml` | Weekly and on demand | Measures the published Windows rules on logs of normal activity, checks them against SigmaHQ's sample logs, and proposes changes to `costs.json` on the `costs/measured` branch |
 | `pages.yml` | Pushes to `main` that change the documentation, after every `Update.yml` run on `main`, and on demand | Copies the pages and figures and deploys the documentation site |
 
 A publish run:
@@ -133,4 +150,5 @@ Security measures:
 - The SQLite 3.38 test build is checked against its published SHA3-256.
 - The generate job never restores an Actions cache.
 - The converter and its packages run in jobs without write permissions. The job that pushes installs nothing: it applies the generated changes as a patch, and the standard-library `release_check.py` refuses anything but regular published files whose hashes match the manifests.
+- `rule-cost.yml` runs Zircolite at a pinned commit, on logs pinned by SHA-256, in a job without write permissions. The job that opens its pull request runs only the standard-library `rule_budget.py`, which refuses records of anything but published rules.
 - The canary runs new packages in a job without write permissions. The job that opens its pull request runs only the standard-library `dependency_upgrade.py` with the runner's Python; it refuses any change beyond pinned versions or a package from outside the index, and skips a lock it already proposed or that was rejected. Pull requests made with the workflow token start no workflow, so it dispatches the checks on the branch, where publishing is disabled.

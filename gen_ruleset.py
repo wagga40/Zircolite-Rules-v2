@@ -19,6 +19,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from exclusion_records import check_exclusions
+from rule_budget import check_costs, measured_costs
 from rule_bundles import windows_all_files
 from rule_conversion import (artifact_name, artifact_rules, finish_source, retired_artifacts, start_source,
                              without_channel)
@@ -224,8 +225,11 @@ def published_directory(output):
         return None, {}
 
 
-def rebuild_directory(output, converted):
-    """Publish rulesets/ from the sources converted in this run and the published rules of the others."""
+def rebuild_directory(output, converted, costs=()):
+    """Publish rulesets/ from the sources converted in this run and the published rules of the others.
+
+    The measured costs apply here to all of them, so a change to costs.json converts nothing again.
+    """
     release = read_json(output / "release-manifest.json", {"sources": {}})
     directory, files = published_directory(output)
     published = {source: details["yields_to"] for source, details in (directory or {"sources": {}})["sources"].items()
@@ -237,12 +241,12 @@ def rebuild_directory(output, converted):
     rules = {**converted, **{source: source_rules(files).get(source, []) for source in published}}
     if not any(rules.values()):
         return
-    promote(output, directory_files(release, rules, published),
+    promote(output, directory_files(release, rules, published, measured_costs(costs)),
             [path.relative_to(output).as_posix() for path in (output / DIRECTORY).glob("*.json")])
 
 
 def generate(registry, sources, output, cache, exclusions, local_roots=None, revisions=None, audit=False,
-             jobs=1, full=False):
+             jobs=1, full=False, costs=()):
     """Publish each source, or keep its files when it would publish the same ones again."""
     output.mkdir(parents=True, exist_ok=True)
     manifest_path = output / "release-manifest.json"
@@ -266,7 +270,7 @@ def generate(registry, sources, output, cache, exclusions, local_roots=None, rev
         failed, converted = publish_sources(registry, attempts, output, manifest, exclusions, tools, built_with, audit)
     if not audit:
         rebuild_windows_all(output)
-        rebuild_directory(output, converted)
+        rebuild_directory(output, converted, costs)
         if (output / "README.md").exists():
             update_readme_stats(output)
     return failed
@@ -399,6 +403,7 @@ def main():
     parser.add_argument("--cache-dir", type=Path, default=ROOT / ".cache" / "rule-sources")
     parser.add_argument("--registry", type=Path, default=ROOT / "sources.json")
     parser.add_argument("--exclusions", type=Path, default=ROOT / "exclusions.json")
+    parser.add_argument("--costs", type=Path, default=ROOT / "costs.json")
     parser.add_argument("--source-root", action="append", default=[], metavar="SOURCE=PATH",
                         help="Explicit local input override, recorded with a content hash")
     parser.add_argument("--revision", action="append", default=[], metavar="SOURCE=SHA",
@@ -442,8 +447,10 @@ def main():
     # A malformed record must stop the run, not quietly approve or block a source.
     exclusions = read_json(args.exclusions, [])
     check_exclusions(exclusions)
+    costs = read_json(args.costs, [])
+    check_costs(costs)
     failed = generate(registry, selected, args.output_dir.resolve(), args.cache_dir.resolve(),
-                      exclusions, roots, revisions, args.audit, jobs=args.jobs, full=args.full)
+                      exclusions, roots, revisions, args.audit, jobs=args.jobs, full=args.full, costs=costs)
     return SOURCES_FAILED if failed else 0
 
 

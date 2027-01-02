@@ -1,7 +1,8 @@
 """What a rule costs Zircolite, judged from its converted condition.
 
 A few rules take most of a run's time. Those with any of these costs are
-published apart, in the -extended file of their family.
+published apart, in the -extended file of their family. rule_budget.py adds
+the costs that only show on real logs.
 """
 
 import re
@@ -12,11 +13,14 @@ from re import _parser as parser
 from sigma.conditions import ConditionAND, ConditionFieldEqualsValueExpression, ConditionOR
 from sigma.types import SigmaExpansion, SigmaRegularExpression, SigmaString
 
+from rule_budget import DESCRIPTIONS
+
 COSTS = {
     "keywords": "searches the text of whole events, which Zircolite must store a second time",
     "no-channel": "names no channel, so Zircolite cannot skip the events of other channels",
     "regex": "runs a regular expression on events that neither an event ID nor fixed text has narrowed down",
     "unbound": "also matches the Sysmon events that its variant in the default file reports",
+    **DESCRIPTIONS,
 }
 # Shorter text occurs in too many events to narrow them down. Zircolite's literal index draws the same line.
 LITERAL = 3

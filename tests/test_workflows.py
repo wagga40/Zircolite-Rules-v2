@@ -68,6 +68,29 @@ def test_new_packages_never_run_with_write_access():
     assert "refs/heads/main" in jobs["upgrade-pr"]["if"]
 
 
+def test_measured_costs_are_proposed_without_running_zircolite_or_its_packages():
+    jobs = workflow("rule-cost.yml")["jobs"]
+    assert writers(jobs) == {"propose"}
+    assert jobs["measure"]["permissions"] == {"contents": "read"}
+    propose = jobs["propose"]
+    assert "refs/heads/main" in propose["if"]
+    assert re.findall(r"\S+\.py", runs(propose)) == ["rule_budget.py"] and "python3 -I rule_budget.py" in runs(propose)
+    assert {step["uses"].split("@")[0] for step in propose["steps"] if "uses" in step} == {
+        "actions/checkout", "actions/download-artifact"}
+    checkouts = [step["with"] for step in jobs["measure"]["steps"] if step.get("uses", "").startswith("actions/checkout@")]
+    assert all(step["persist-credentials"] is False for step in checkouts)
+    assert re.fullmatch(r"[0-9a-f]{40}", workflow("rule-cost.yml")["env"]["ZIRCOLITE_REF"])
+    # Every downloaded log is pinned by its hash.
+    assert len(re.findall(r"^[0-9a-f]{64} \S+\.tgz \S+$", runs(jobs["measure"]), re.M)) == 3
+
+
+def test_proposals_share_a_script_that_runs_nothing_it_proposes():
+    script = (ROOT / ".github/scripts/propose.sh").read_text()
+    assert not re.search(r"\b(python3?|pdm|pip|uv|bash|sh|source|eval)\b(?!\n# )", script.partition("set -euo")[2])
+    for name, job in (("dependency-canary.yml", "upgrade-pr"), ("rule-cost.yml", "propose")):
+        assert ".github/scripts/propose.sh" in runs(workflow(name)["jobs"][job])
+
+
 def test_every_pdm_shortcut_runs_a_file_that_exists():
     scripts = tomllib.loads((ROOT / "pyproject.toml").read_text())["tool"]["pdm"]["scripts"]
     for name, script in scripts.items():
